@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-11-29T20:03:07.147587094",
+    "build_time": "2026-11-29T22:14:00.878440469",
     "data": {},
-    "latest_commit": "8e80cfc",
+    "latest_commit": "e1acf23",
     "name": "spectrumworx",
     "project_repo": "https://github.com/surge-synthesizer/SpectrumWorx",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "e1acf23",
+            "date": "2026-11-29T16:56:21-05:00",
+            "message": "Fix the editor scale and a timer crash on Linux (#284)"
+        },
         {
             "author": "Paul",
             "commit": "8e80cfc",
@@ -28,20 +34,14 @@
             "commit": "0fb74be",
             "date": "2026-11-28T15:51:02-05:00",
             "message": "Fix the MSVC Release divide-by-zero warning on Windows arm (#280)"
-        },
-        {
-            "author": "Paul",
-            "commit": "ea9d7aa",
-            "date": "2026-11-28T13:08:34-05:00",
-            "message": "clap-wrapper 0.18.0, and Windows arm64 and arm64ec builds (#279)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.0-nightly-2026-11-29-8e80cfcf.zip",
-        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.0-nightly-2026-11-29-8e80cfcf.dmg",
+        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.0-nightly-2026-11-29-e1acf231.zip",
+        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.0-nightly-2026-11-29-e1acf231.dmg",
         "other": "https://github.com/surge-synthesizer/SpectrumWorx/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-11-29-8e80cfcf.exe",
-        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-11-29-8e80cfcf.zip"
+        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-11-29-e1acf231.exe",
+        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-11-29-e1acf231.zip"
     },
     "version": "main"
 }
