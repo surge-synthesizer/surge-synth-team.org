@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-11-29T22:14:00.878440469",
+    "build_time": "2026-11-30T16:53:56.350636326",
     "data": {},
-    "latest_commit": "e1acf23",
+    "latest_commit": "350a3a0",
     "name": "spectrumworx",
     "project_repo": "https://github.com/surge-synthesizer/SpectrumWorx",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "350a3a0",
+            "date": "2026-11-30T11:35:15-05:00",
+            "message": "Stop the Linux standalone spinning a core on plugin timers (#285)"
+        },
         {
             "author": "Paul",
             "commit": "e1acf23",
@@ -28,20 +34,14 @@
             "commit": "4c1ae6b",
             "date": "2026-11-28T22:31:31+01:00",
             "message": "Mouse navigation for the sidechain box and the preset browser (#281)"
-        },
-        {
-            "author": "Paul",
-            "commit": "0fb74be",
-            "date": "2026-11-28T15:51:02-05:00",
-            "message": "Fix the MSVC Release divide-by-zero warning on Windows arm (#280)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.0-nightly-2026-11-29-e1acf231.zip",
-        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.0-nightly-2026-11-29-e1acf231.dmg",
+        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.0-nightly-2026-11-30-350a3a01.zip",
+        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.0-nightly-2026-11-30-350a3a01.dmg",
         "other": "https://github.com/surge-synthesizer/SpectrumWorx/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-11-29-e1acf231.exe",
-        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-11-29-e1acf231.zip"
+        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-11-30-350a3a01.exe",
+        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-11-30-350a3a01.zip"
     },
     "version": "main"
 }
