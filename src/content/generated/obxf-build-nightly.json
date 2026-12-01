@@ -1,10 +1,22 @@
 {
-    "build_time": "2026-11-28T21:53:49.229829201",
+    "build_time": "2026-12-01T16:14:18.160658144",
     "data": {},
-    "latest_commit": "7a5a548",
+    "latest_commit": "6ae74ad",
     "name": "ob-xf",
     "project_repo": "https://github.com/surge-synthesizer/OB-Xf",
     "recent_commits": [
+        {
+            "author": "EvilDragon",
+            "commit": "6ae74ad",
+            "date": "2026-12-01T16:56:39+01:00",
+            "message": "Add 128 patches which conform to General MIDI (#751)"
+        },
+        {
+            "author": "Xeonacid",
+            "commit": "56a73a5",
+            "date": "2026-12-01T23:32:52+08:00",
+            "message": "Include <fmt/format.h> in Utils.h for fmt::format (#750)"
+        },
         {
             "author": "EvilDragon",
             "commit": "7a5a548",
@@ -22,26 +34,14 @@
             "commit": "bd3b546",
             "date": "2026-11-28T14:36:33+01:00",
             "message": "Make sure patch mutator default state is all sections ticked (#746)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "e5b9422",
-            "date": "2026-11-27T13:17:20+01:00",
-            "message": "Update BP and Push button x positions in vector skins (#745)"
-        },
-        {
-            "author": "Paul",
-            "commit": "02687b3",
-            "date": "2026-11-23T08:41:39-05:00",
-            "message": "Prefer ~/Music for user data on macOS (#743)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-11-28-7a5a548.deb",
-        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-11-28-7a5a548.dmg",
+        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-01-6ae74ad.deb",
+        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-01-6ae74ad.dmg",
         "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-11-28-7a5a548.exe",
-        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-11-28-7a5a548.zip"
+        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-01-6ae74ad.exe",
+        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-01-6ae74ad.zip"
     },
     "version": "main"
 }
