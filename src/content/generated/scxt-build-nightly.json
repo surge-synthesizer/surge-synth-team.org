@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-11-30T19:42:20.643740596",
+    "build_time": "2026-12-04T00:28:02.080082059",
     "data": {},
-    "latest_commit": "9a98426",
+    "latest_commit": "24f9b06",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "24f9b06",
+            "date": "2026-12-03T18:56:41-05:00",
+            "message": "Update README.md (#2847)"
+        },
         {
             "author": "Paul",
             "commit": "9a98426",
@@ -28,20 +34,14 @@
             "commit": "b79b0c4",
             "date": "2026-11-29T16:53:10-05:00",
             "message": "Add a Menu Size setting for larger popup menus (#2840)"
-        },
-        {
-            "author": "Paul",
-            "commit": "98fd807",
-            "date": "2026-11-29T16:35:56-05:00",
-            "message": "Fix a Linux VST3 crash closing the editor, and scale the editor on Linux (#2839)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-11-30-9a98426.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-11-30-9a98426.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-03-24f9b06.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-03-24f9b06.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-11-30-9a98426.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-11-30-9a98426.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-03-24f9b06.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-03-24f9b06.zip"
     },
     "version": "main"
 }
