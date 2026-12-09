@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-08T22:47:32.694052652",
+    "build_time": "2026-12-09T01:31:50.279910264",
     "data": {},
-    "latest_commit": "aac1fda",
+    "latest_commit": "562a2a5",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "EvilDragon",
+            "commit": "562a2a5",
+            "date": "2026-12-09T01:57:45+01:00",
+            "message": "Point the About screen's Discord link at the #introduction invite (#2852)"
+        },
         {
             "author": "Paul",
             "commit": "aac1fda",
@@ -28,20 +34,14 @@
             "commit": "f69db34",
             "date": "2026-12-06T17:55:17+01:00",
             "message": "Fix interpolation window wrapping for loops without crossfade (#2789)"
-        },
-        {
-            "author": "Paul",
-            "commit": "24f9b06",
-            "date": "2026-12-03T18:56:41-05:00",
-            "message": "Update README.md (#2847)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-08-aac1fda.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-08-aac1fda.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-09-562a2a5.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-09-562a2a5.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-08-aac1fda.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-08-aac1fda.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-09-562a2a5.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-09-562a2a5.zip"
     },
     "version": "main"
 }
