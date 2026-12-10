@@ -1,10 +1,22 @@
 {
-    "build_time": "2026-12-09T01:31:50.279910264",
+    "build_time": "2026-12-10T00:23:27.510207495",
     "data": {},
-    "latest_commit": "562a2a5",
+    "latest_commit": "cf74f90",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "cf74f90",
+            "date": "2026-12-09T18:55:25-05:00",
+            "message": "SFZ default_path keeps the slashes in its value (#2855)"
+        },
+        {
+            "author": "Paul",
+            "commit": "649a054",
+            "date": "2026-12-09T13:38:36-05:00",
+            "message": "About screen covers the whole window, header included (#2853)"
+        },
         {
             "author": "EvilDragon",
             "commit": "562a2a5",
@@ -22,26 +34,14 @@
             "commit": "7f61928",
             "date": "2026-12-08T10:46:54-05:00",
             "message": "Drag browser favorites to reorder them (#2850)"
-        },
-        {
-            "author": "Paul",
-            "commit": "2a5ce74",
-            "date": "2026-12-08T09:25:26-05:00",
-            "message": "Escape closes the About screen (#2849)"
-        },
-        {
-            "author": "Giorgio Gamba",
-            "commit": "f69db34",
-            "date": "2026-12-06T17:55:17+01:00",
-            "message": "Fix interpolation window wrapping for loops without crossfade (#2789)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-09-562a2a5.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-09-562a2a5.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-09-cf74f90.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-09-cf74f90.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-09-562a2a5.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-09-562a2a5.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-09-cf74f90.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-09-cf74f90.zip"
     },
     "version": "main"
 }
