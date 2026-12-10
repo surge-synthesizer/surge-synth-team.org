@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-09T00:39:19.621759586",
+    "build_time": "2026-12-10T22:01:46.538106499",
     "data": {},
-    "latest_commit": "2692126",
+    "latest_commit": "6c1d73f",
     "name": "ob-xf",
     "project_repo": "https://github.com/surge-synthesizer/OB-Xf",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "6c1d73f",
+            "date": "2026-12-10T16:41:46-05:00",
+            "message": "Update JUCE to surge-8.0.18-security and the sst libraries (#756)"
+        },
         {
             "author": "EvilDragon",
             "commit": "2692126",
@@ -28,20 +34,14 @@
             "commit": "fc876d2",
             "date": "2026-12-07T14:04:26+01:00",
             "message": "Apply toOSCase to menu scaling entries, not to section headers (#752)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "6ae74ad",
-            "date": "2026-12-01T16:56:39+01:00",
-            "message": "Add 128 patches which conform to General MIDI (#751)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-09-2692126.deb",
-        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-09-2692126.dmg",
+        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-10-6c1d73f.deb",
+        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-10-6c1d73f.dmg",
         "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-09-2692126.exe",
-        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-09-2692126.zip"
+        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-10-6c1d73f.exe",
+        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-10-6c1d73f.zip"
     },
     "version": "main"
 }
