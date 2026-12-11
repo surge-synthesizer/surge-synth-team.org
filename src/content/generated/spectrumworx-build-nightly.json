@@ -1,10 +1,22 @@
 {
-    "build_time": "2026-12-09T00:57:02.006821434",
+    "build_time": "2026-12-11T13:31:11.96687118",
     "data": {},
-    "latest_commit": "76252ef",
+    "latest_commit": "1ed6a7d",
     "name": "spectrumworx",
     "project_repo": "https://github.com/surge-synthesizer/SpectrumWorx",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "1ed6a7d",
+            "date": "2026-12-11T08:16:26-05:00",
+            "message": "Slim CI down to a regular pull request burn test (#291)"
+        },
+        {
+            "author": "Paul",
+            "commit": "817ad41",
+            "date": "2026-12-10T17:21:38-05:00",
+            "message": "Update JUCE to 8.0.18-security and the sst libraries (#290)"
+        },
         {
             "author": "EvilDragon",
             "commit": "76252ef",
@@ -22,26 +34,14 @@
             "commit": "1664e6b",
             "date": "2026-12-07T14:54:03+01:00",
             "message": "Increase undo history to 100 steps (#287)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "b2cc0b5",
-            "date": "2026-12-07T14:04:39+01:00",
-            "message": "Case menu entries per OS with toOSCase (#286)"
-        },
-        {
-            "author": "Paul",
-            "commit": "350a3a0",
-            "date": "2026-11-30T11:35:15-05:00",
-            "message": "Stop the Linux standalone spinning a core on plugin timers (#285)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.0-nightly-2026-12-09-76252efa.zip",
-        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.0-nightly-2026-12-09-76252efa.dmg",
+        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.0-nightly-2026-12-11-1ed6a7d6.zip",
+        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.0-nightly-2026-12-11-1ed6a7d6.dmg",
         "other": "https://github.com/surge-synthesizer/SpectrumWorx/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-12-09-76252efa.exe",
-        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-12-09-76252efa.zip"
+        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-12-11-1ed6a7d6.exe",
+        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-12-11-1ed6a7d6.zip"
     },
     "version": "main"
 }
