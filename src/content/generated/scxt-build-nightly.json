@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-10T23:25:13.254113219",
+    "build_time": "2026-12-11T16:05:01.045100542",
     "data": {},
-    "latest_commit": "08ec2ea",
+    "latest_commit": "c87bf21",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "c87bf21",
+            "date": "2026-12-11T09:34:23-05:00",
+            "message": "Zone table view in the mapping pane, with editing (#2859)"
+        },
         {
             "author": "Paul",
             "commit": "08ec2ea",
@@ -28,20 +34,14 @@
             "commit": "649a054",
             "date": "2026-12-09T13:38:36-05:00",
             "message": "About screen covers the whole window, header included (#2853)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "562a2a5",
-            "date": "2026-12-09T01:57:45+01:00",
-            "message": "Point the About screen's Discord link at the #introduction invite (#2852)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-10-08ec2ea.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-10-08ec2ea.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-11-c87bf21.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-11-c87bf21.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-10-08ec2ea.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-10-08ec2ea.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-11-c87bf21.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-11-c87bf21.zip"
     },
     "version": "main"
 }
