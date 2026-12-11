@@ -1,0 +1,315 @@
+---
+/*
+ * A split band of copy beside a screenshot, the image on either side. The copy is the slot, so a page writes it as markup rather than as an
+ * array of HTML strings.
+ *
+ * Given several images, they crossfade in a loop with a pause button. Given an
+ * animation, it plays over the image, which stands in for it when paused and
+ * without JavaScript.
+ */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Block from "./Block.astro";
+import Cell from "./Cell.astro";
+
+interface Props {
+    /** Several frames must share one size and framing, or the fade jumps. */
+    image: ImageMetadata | ImageMetadata[];
+    /** An animated image the same size and framing as a single `image`. */
+    animation?: ImageMetadata;
+    /** Encoder quality for the band's images; Astro's default runs an animation large. */
+    quality?: number;
+    /** Describes the whole set; the frames after the first are decorative. */
+    alt: string;
+    surface?: string;
+    side?: "left" | "right";
+    /** Which edge of the screenshot survives when the band crops it vertically. */
+    align?: "top" | "center" | "bottom";
+    /**
+     * "cover" fills the cell, cropping as needed; "natural" centres the image
+     * at its own size, never upscaled, which suits a screenshot too small to
+     * fill half a wide window.
+     */
+    fit?: "cover" | "natural";
+    /** CSS colour painted around a natural-size image, e.g. the plugin's own panel grey. */
+    backdrop?: string;
+    /** Pixels added to the band's height at md and up, split above and below the copy. */
+    extraHeight?: number;
+    /** Pixels to nudge the image from where `align` puts it; positive is right and down. */
+    offsetX?: number;
+    offsetY?: number;
+    id?: string | undefined;
+}
+
+const {
+    image,
+    animation,
+    quality,
+    alt,
+    surface = "base",
+    side = "right",
+    align = "center",
+    fit = "cover",
+    backdrop,
+    extraHeight = 0,
+    offsetX = 0,
+    offsetY = 0,
+    id,
+} = Astro.props;
+
+// The animation rides as the last frame; the script tells the two modes apart.
+const frames = [...(Array.isArray(image) ? image : [image]), ...(animation ? [animation] : [])];
+const natural = fit === "natural";
+
+// A cover image is cropped by its own box, so it moves by object-position. A
+// natural one is not cropped; it is translated, and the panel clips it.
+const anchorY = { top: "0%", center: "50%", bottom: "100%" }[align];
+const frameStyle = natural
+    ? offsetX || offsetY
+        ? `translate: ${offsetX}px ${offsetY}px`
+        : undefined
+    : `object-position: calc(0% + ${offsetX}px) calc(${anchorY} + ${offsetY}px)`;
+---
+
+<Block id={id} surface={surface} layout="split">
+    {
+        /* order-last: on one column the picture goes below the copy it
+           illustrates, whichever side it takes at md. */
+    }
+    <Cell
+        padded={false}
+        class:list={[
+            "relative order-last",
+            !natural && "h-48 md:h-auto",
+            side === "left" ? "md:order-first" : "md:order-last",
+        ]}>
+        {
+            /* Natural size: the image sits in the flow, so it gives the band its
+               height rather than being cropped to the copy's. The stack is left
+               unpositioned so the pause button lands in the panel's corner,
+               not the image's. */
+        }
+        <div
+            class:list={[
+                natural && "relative flex flex-1 items-center justify-center overflow-hidden",
+            ]}
+            style={backdrop ? `background: ${backdrop}` : undefined}>
+            <div
+                data-animated={animation ? "" : undefined}
+                class:list={[
+                    "feature-frames",
+                    natural ? "feature-natural grid" : "absolute inset-0",
+                ]}>
+                {
+                    frames.map((frame, index) => (
+                        <Image
+                            src={frame}
+                            {...(quality === undefined ? {} : { quality })}
+                            alt={index === 0 ? alt : ""}
+                            data-state={index === 0 ? "current" : undefined}
+                            style={frameStyle}
+                            class:list={[
+                                "feature-frame",
+                                natural ? "h-auto max-w-full" : "h-full w-full object-cover",
+                            ]}
+                        />
+                    ))
+                }
+
+                {
+                    frames.length > 1 && (
+                        <button
+                            type="button"
+                            class="feature-pause"
+                            aria-label="Pause animations"
+                            aria-pressed="false"
+                            hidden>
+                            <svg viewBox="0 0 16 16" aria-hidden="true" class="icon-pause">
+                                <rect x="4" y="3" width="3" height="10" />
+                                <rect x="9" y="3" width="3" height="10" />
+                            </svg>
+                            <svg viewBox="0 0 16 16" aria-hidden="true" class="icon-play">
+                                <path d="M5 3l8 5-8 5z" />
+                            </svg>
+                        </button>
+                    )
+                }
+            </div>
+        </div>
+    </Cell>
+
+    {/* On the copy, since a cover-fit image cell is absolutely filled and adds no height. */}
+    <Cell>
+        <div
+            style={extraHeight ? `--feature-extra: ${extraHeight}px` : undefined}
+            class="md:py-[calc(var(--feature-extra,0px)/2)]">
+            <slot />
+        </div>
+    </Cell>
+</Block>
+
+<style>
+    .feature-frame {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+    }
+
+    /* Stacked in one grid cell instead of absolutely, so the frames keep
+       their size in the flow. */
+    .feature-natural .feature-frame {
+        position: relative;
+        inset: auto;
+        grid-area: 1 / 1;
+    }
+
+    /* The incoming frame fades in over the outgoing one, which stays opaque
+       beneath it until the next tick. Fading both at once would dip through
+       to the band's background halfway. */
+    .feature-frame[data-state="current"] {
+        z-index: 2;
+        opacity: 1;
+        transition: opacity 600ms ease-in-out;
+    }
+
+    .feature-frame[data-state="previous"] {
+        z-index: 1;
+        opacity: 1;
+    }
+
+    .feature-pause {
+        position: absolute;
+        right: 0.5rem;
+        bottom: 0.5rem;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 9999px;
+        background: rgb(0 0 0 / 0.55);
+        color: #ffffff;
+        cursor: pointer;
+        opacity: 0.6;
+        transition: opacity 150ms;
+    }
+
+    /* The display above would otherwise beat the attribute; the script
+       unhides it only once the loop is actually running. */
+    .feature-pause[hidden] {
+        display: none;
+    }
+
+    .feature-pause:hover,
+    .feature-pause:focus-visible {
+        opacity: 1;
+    }
+
+    .feature-pause svg {
+        width: 0.875rem;
+        height: 0.875rem;
+        fill: currentColor;
+    }
+
+    .feature-pause[aria-pressed="false"] .icon-play,
+    .feature-pause[aria-pressed="true"] .icon-pause {
+        display: none;
+    }
+</style>
+
+<script>
+    const HOLD_MS = 2000;
+
+    type Player = { play(): void; pause(): void };
+
+    // One state for every band, so a single press stills the whole page. It
+    // outlives ClientRouter navigations, which keep this module loaded.
+    // prefers-reduced-motion is not honoured on purpose: Windows reports it
+    // whenever its own animation effects are off, which would still the page
+    // for many who never asked; the button covers WCAG 2.2.2.
+    let paused = false;
+    const players = new Map<HTMLElement, Player>();
+
+    function apply() {
+        for (const [root, player] of players) {
+            if (!root.isConnected) {
+                players.delete(root);
+                continue;
+            }
+            if (paused) player.pause();
+            else player.play();
+            root.querySelector(".feature-pause")?.setAttribute("aria-pressed", String(paused));
+        }
+    }
+
+    function crossfade(frames: HTMLElement[]): Player {
+        let current = 0;
+        let timer: number | undefined;
+
+        const advance = () => {
+            const next = (current + 1) % frames.length;
+
+            for (const frame of frames) delete frame.dataset.state;
+            frames[current]!.dataset.state = "previous";
+            frames[next]!.dataset.state = "current";
+
+            current = next;
+        };
+
+        return {
+            play() {
+                window.clearInterval(timer);
+                timer = window.setInterval(advance, HOLD_MS);
+            },
+            pause() {
+                window.clearInterval(timer);
+            },
+        };
+    }
+
+    // The still fades in over the animation on pause, and back out on play.
+    function animation(still: HTMLElement, anim: HTMLElement): Player {
+        return {
+            play() {
+                still.dataset.state = "previous";
+                anim.dataset.state = "current";
+            },
+            pause() {
+                anim.dataset.state = "previous";
+                still.dataset.state = "current";
+            },
+        };
+    }
+
+    function wire(root: HTMLElement) {
+        // ClientRouter fires astro:page-load on every navigation, and a page
+        // it brings back from its cache keeps the elements already wired.
+        if (root.dataset.wired) return;
+        root.dataset.wired = "true";
+
+        const frames = [...root.querySelectorAll<HTMLElement>(".feature-frame")];
+        const button = root.querySelector<HTMLButtonElement>(".feature-pause");
+        if (frames.length < 2 || !button) return;
+
+        players.set(
+            root,
+            root.hasAttribute("data-animated")
+                ? animation(frames[0]!, frames.at(-1)!)
+                : crossfade(frames),
+        );
+
+        button.addEventListener("click", () => {
+            paused = !paused;
+            apply();
+        });
+        button.hidden = false;
+    }
+
+    function init() {
+        for (const root of document.querySelectorAll<HTMLElement>(".feature-frames")) wire(root);
+        apply();
+    }
+
+    init();
+    document.addEventListener("astro:page-load", init);
+</script>

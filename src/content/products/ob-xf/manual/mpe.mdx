@@ -1,0 +1,73 @@
+---
+title: MPE
+sidebar:
+  order: 8
+---
+
+OB-Xf supports MPE (MIDI Polyphonic Expression), which gives every note its own pitch bend, pressure and timbre adjustments.
+The MPE settings live on a second page of the [Global](../global) section.
+
+{/* ![Illustration 1: Global section showing the MPE page, with the Strike gesture selected](INSERT-IMAGE-PATH-HERE) */}
+
+## Enabling MPE
+
+The **MPE** button at the bottom of the Global section, between **Menu** and **Learn**, switches MPE mode on and off.
+
+MPE mode can also be switched remotely: an MPE Configuration Message received on MIDI channel 1 turns it on, or off if it declares zero member channels.
+OB-Xf supports the lower MPE zone only, so channel 1 is the global channel and channels 2-16 carry the notes.
+
+With MPE enabled, pitch bend messages received on channels 2-16 bend only the notes played on that channel, while pitch bend messages from channel 1 still bend every note
+(using the [Pitch Bend](../control/#pitch-bend) Up and Down ranges).
+
+The MPE on/off state is saved along with your DAW project.
+
+## MPE Page
+
+Clicking the small **cogwheel** button below the **MPE** button swaps the Global section controls for the MPE page. Click it again to return.
+The **Menu**, **MPE** and **Learn** buttons remain available on both pages.
+
+### Gesture Buttons
+
+The four buttons at the top of the page select which gesture's routings are shown below them:
+
+- **Strike:** Note on velocity.
+- **Lift:** Note-off (release) velocity.
+- **Press:** Channel pressure (aftertouch).
+- **Slide:** MIDI CC 74. This gesture is bipolar - a CC value of 64 means no modulation.
+
+Each gesture has two routings, each consisting of a **destination** menu and an **amount** knob. The amount knob is bipolar, ranging from -100% to 100%,
+so a gesture can also push its destination down.
+
+An amount of 100% sweeps the destination across its full range, following that parameter's own curve. Pitch destinations are the exception:
+they swing up to 48 semitones up or down from the value set in the patch.
+
+These routings are saved in the patch. They also work with MPE mode switched off: channel pressure and CC 74 then affect all held notes, while
+Strike and Lift remain per-note as always.
+
+### Destinations
+
+All four gestures can be routed to the following destinations:
+
+- **Osc Pitch** (both oscillators), **Osc 1 Pitch**, **Osc 2 Pitch**
+- **Osc 2 Detune**, **Unison Detune**
+- **Osc Pulsewidth**, **Osc 2 Pulsewidth Offset**
+- **Cross Modulation**
+- **Osc 1 Volume**, **Osc 2 Volume**, **Ring Mod Volume**, **Noise Volume**
+- **Filter Cutoff**, **Filter Resonance**
+- **LFO 1 Mod 1 Amount**, **LFO 1 Mod 2 Amount**
+- **LFO 2 Rate**, **LFO 2 Mod 1 Amount**, **LFO 2 Mod 2 Amount**
+
+In addition, **Strike** can be routed to **Filter Env Attack** and **Amp Env Attack**, and **Lift** can be routed to **Filter Env Release** and **Amp Env Release**.
+
+### MPE Glide Range
+
+This menu sets the per-note pitch bend range used by MPE, from 0 to 96 semitones (default: 48). It should match the setting of your MPE controller.
+
+The range can also be set remotely by sending RPN 0 (Pitch Bend Sensitivity) on any of the channels 2-16.
+
+MPE Glide Range is saved along with your DAW project.
+
+## Glide Smoothing
+
+Per-note pitch bend coming from an MPE controller can be stepped or jittery. Smoothing it is set in **Menu → MPE → Glide Smoothing**,
+with options of **None**, **25 ms**, **50 ms** (default) and **100 ms**. This setting is saved with your DAW project.

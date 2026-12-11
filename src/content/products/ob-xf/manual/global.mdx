@@ -6,6 +6,8 @@ sidebar:
 
 The Global section contains parameters that affect the entire synthesizer.
 
+This section has a second page containing the MPE settings, which is opened by the small cogwheel button below the **MPE** button. See [MPE](../mpe) for details.
+
 ## Poly
 
 This value sets the maximum number of voices that can be played simultaneously, from 1 to 32.
@@ -18,7 +20,7 @@ Enables the layering of multiple voices per note. The number of voices is set by
 
 ## (Unison) Voices
 
-This value controls the number of voices played per note, from 1 to 32. 
+This value controls the number of voices played per note, from 1 to 32.
 
 - Only enabled when [Unison](#unison) is switched on.
 - Higher values create a thicker sound, but will reduce resulting polyphony.
@@ -26,18 +28,20 @@ This value controls the number of voices played per note, from 1 to 32.
 
 ## Detune
 
-Adjusts the amount of pitch variation between voices from 0 to 100 cents. Increasing this control adds imperfection in the tuning between notes, better representing an analog synth that is not perfectly (or desperatly needs to be!) calibrated. Particularly effective when [Unison](#unison) is enabled.
+Adjusts the amount of pitch variation between voices from 0 to 100 cents. Increasing this control adds imperfection in the tuning between notes, better representing an analog synth that is not perfectly (or desperately needs to be!) calibrated. Particularly effective when [Unison](#unison) is enabled.
 
 
 ## HQ (High Quality)
 Enables 2x oversampling of the whole voice structure. This improves audio quality at the cost of increased CPU usage.
 
+The small padlock button next to **HQ** locks its current setting, so that it is kept when loading other patches. The lock is saved with your DAW project, not with the patch.
+
 
 ## Glide
 
-Sets the duration it takes for the pitch to continuously glide from one note to another. 
+Sets the duration it takes for the pitch to continuously glide from one note to another.
 
-- The pitch gliding approximatively follows a logarithmic curve.
+- The pitch gliding approximately follows a logarithmic curve.
 - This value can be set to vary per voice with its associated control in the [Voice Variation](/ob-xf/manual/voice-variation/) section.
 
 
@@ -60,38 +64,67 @@ Sets which note is prioritized either when the maximum number of voices is reach
 - **High:** The highest note is prioritized.
 
 
+## Voice Reassign
+
+The small button at the bottom right of the **Note Priority** menu changes how voices are assigned to notes.
+By default, each new note takes the next available voice in turn. With **Voice Reassign** enabled, playing a key which already has a voice assigned to it
+(for example, a note that is still in its release stage) reuses that same voice instead.
+
+
+## MPE
+
+Switches MPE mode on and off. See [MPE](../mpe) for details.
+
+
 ## Learn
 
 Enables MIDI learn mode. When enabled, clicking on a parameter will focus it for receiving a MIDI CC message.
 Once you tweak your wanted MIDI controller, you can click on another parameter to repeat the procedure.
 If you want to remove an assignment, click the X button to the left of the MIDI CC number shown.
 
-**NOTE:** The following MIDI CCs are disallowed for MIDI learn: 0, 1, 64, 74, 120, 123.
+**NOTE:** The following MIDI CCs are disallowed for MIDI learn: 0, 1, 6, 38, 64, 74, 100, 101, 120, 123.
 
 
 ## Menu
 
-This button opens a menu with the following options:
-
-### File
-- **Initialize Patch**: Resets the synthesizer to its default state.
-- **Import Patch**: Opens a file dialog to import a patch from a `.fxp` file.
-- **Import Bank**: Opens a file dialog to import a bank of patches from a `.fxb` file.
-- **Export Patch**: Opens a file dialog to export the current patch to a `.fxp` file.
-- **Export Bank**: Opens a file dialog to export the current bank of patches to a `.fxb` file.
-- **Copy Patch**: Copies the current patch to the clipboard.
-- **Paste Patch**: Pastes a patch from the clipboard to the synthesizer.
-- **Open User Directory**: Opens the user directory where patches, banks and themes are stored.
+This button opens a menu with the following options.
 
 ### MIDI Mapping
-- **Clear MIDI Mapping**: Clears all MIDI CC assignments.
-- **Save MIDI Mapping...**: Stores the current MIDI CC assignments to a file for later recall.
+- <oscase>Clear MIDI Mapping</oscase>: Clears all MIDI CC assignments.
+- <oscase>Save MIDI Mapping…</oscase>: Stores the current MIDI CC assignments to a file for later recall.
+- Previously saved MIDI mappings are listed below these two options. Selecting one loads it.
+
+### MPE
+
+Contains the <oscase>Glide Smoothing</oscase> options. See [MPE](../mpe/#glide-smoothing) for details.
 
 ### Themes
 
-This submenu contains a list of all available Factory and User themes. User themes can be added to the user directory (see [Open User Directory](#file) above).
+This submenu contains a list of all available Factory and User themes. The two default themes (**Default** and **Default Vector**) are always listed first.
+User themes can be added to the user data folder (see [Open User Data Folder](#open-user-data-folder) below). The list is refreshed every time the menu is opened,
+so newly added themes show up without restarting OB-Xf.
+
+On Windows, this submenu also contains the <oscase>Use Software Renderer</oscase> option, which can help if the user interface does not display correctly on your system.
+Changing this option takes effect after OB-Xf is reloaded.
 
 ### Zoom
 
 This submenu contains options to adjust the zoom level of the interface, from 75% to 400%. Some zoom settings may not be available depending on your screen resolution.
-There is also a submenu containing options for context menu scaling.
+If the window was resized freely, the current zoom level is shown as a custom zoom level.
+
+- **Zoom to Default Level**: Returns to the default zoom level.
+- **Set … as Default Zoom Level**: Makes the current zoom level the default for all new OB-Xf instances.
+- <oscase>Menu Scaling</oscase>: Sets whether context menus are scaled along with the interface (**Enabled**), or not (**Disabled**).
+  On Windows and Linux, there is an additional option to scale context menus according to the host's or operating system's display scaling.
+
+### Open User Data Folder
+
+Opens the user data folder where patches, themes and MIDI mappings are stored.
+
+### Open Manual
+
+Opens this user manual in your web browser.
+
+### About OB-Xf
+
+Opens the About screen. This can also be done by clicking on the OB-Xf logo in the top left of the user interface.

@@ -4,10 +4,19 @@ title: Frequently Asked Questions
 
 import FaqItem from "~/components/FaqItem.astro";
 
-<FaqItem q="Is SpectrumWorx free?">
+<FaqItem q="If I make sounds or songs with SpectrumWorx, can I distribute, sell or commercially license them?">
 
-Yes. It is free and open source. The source is GPL-3.0-or-later, and released binaries link JUCE 8
-under its AGPLv3 arm, so they are distributed under the AGPL v3 or later.
+Yes.
+
+SpectrumWorx is free and open source software. Its licenses - GPL3 for the source code, AGPL v3 for
+the binaries we release - govern what happens if you modify the source code or distribute a binary
+of it. They do not constrain your use of SpectrumWorx in your music in any way.
+
+If you make songs, samples, sounds, glitches, noise bombs, soundscapes, videos, movies, dog beats or
+any other intellectual property by processing audio with SpectrumWorx, you own it, and you need no
+license or permission from us or anyone else. That applies whether your sounds are given away for
+free or commercially licensed and sold, and whether you started from scratch or from one of the
+factory presets. The output of SpectrumWorx is yours to do with as you want.
 
 </FaqItem>
 
@@ -19,18 +28,40 @@ works on what the one above it produced.
 
 </FaqItem>
 
-<FaqItem q="Is it finished?">
+<FaqItem q="Where is SpectrumWorx installed on Windows?">
 
-Not yet. There has been no stable release since SpectrumWorx was open sourced, and the download on
-the [SpectrumWorx page](/spectrumworx) is a nightly build of the current code. Use a limiter while
-experimenting - see the [nightly builds page](/spectrumworx/nightly) for what that means.
+SpectrumWorx installs to the default VST3 and CLAP plugin paths:
+
+- VST3 - `C:\Program Files\Common Files\VST3\Surge Synth Team\`
+- CLAP - `C:\Program Files\Common Files\CLAP\Surge Synth Team\`
+
+We advise you not to move the plugin to any other folder on your system, or bad things will happen.
 
 </FaqItem>
 
-<FaqItem q="Which systems and plugin formats are supported?">
+<FaqItem q="Where is VST2?">
 
-Windows, macOS 10.15 or later, and Linux, all 64-bit. SpectrumWorx runs as a CLAP or VST3 plugin, as
-an Audio Unit on macOS, and as a standalone application.
+VST2 is not free and open source software, and Steinberg, the copyright owner of VST2, no longer
+makes licenses available to developers, so we do not distribute SpectrumWorx as a VST2. Use it as a
+CLAP or VST3 plugin, or as an Audio Unit on macOS.
+
+</FaqItem>
+
+<FaqItem q="I am a Pro Tools user. What about us?">
+
+Unfortunately, since AVID binds their AAX plugin format to the iLok copy protection mechanism and a
+signing procedure, both of which are closed source, we cannot support the AAX plugin format at all.
+
+You can, however, use a third party plugin host or chainer such as Blue Cat Patchwork or Kushview
+Element to load the SpectrumWorx plugin in a roundabout fashion.
+
+</FaqItem>
+
+<FaqItem q="SpectrumWorx doesn't show up in Ableton Live!">
+
+First, make sure you are running at least Live 10.1, since Live did not support VST3 plugins before
+that version. Second, make sure Preferences > Plug-ins > Use VST3 Plug-In System Folders is set to
+On.
 
 </FaqItem>
 
@@ -39,5 +70,40 @@ an Audio Unit on macOS, and as a standalone application.
 SpectrumWorx was a commercial plugin from Little Endian, who open sourced it in 2024. It is now
 maintained by the Surge Synth Team on
 [GitHub](https://github.com/surge-synthesizer/SpectrumWorx).
+
+</FaqItem>
+
+<FaqItem q="I got a 404 when downloading!">
+
+Every download of SpectrumWorx is a nightly, and nightlies come at you fast around here. We build a
+new one for each commit, and uploading the binaries to GitHub takes a couple of minutes. If you are
+unlucky enough to try to download while the upload is still going on, you will get a 404. Try again
+in a few minutes and you should be fine.
+
+</FaqItem>
+
+<FaqItem q="How do I make a feature request?">
+
+Feature requests are the source of some of the best ideas in our plugins and we love to have them.
+But SpectrumWorx also has a lot of features, so what you want may already be there.
+
+The best mechanism for a feature request is to suggest it on our
+[Discord](https://discord.gg/spGANHw) and see whether someone says "oh, you can already do that",
+or "oh, that's totally impossible for reason XYZ", or "oh, we already have that as a feature
+request". If it is none of those, please open a [GitHub
+issue](https://github.com/surge-synthesizer/SpectrumWorx/issues/new/choose) with the feature
+request, and perhaps a synopsis of the Discord conversation. We will add it to an upcoming
+milestone, depending on complexity and the various other priorities we constantly juggle.
+
+</FaqItem>
+
+<FaqItem q="I have a question and need help. What should I do?">
+
+Join our [Discord server](https://discord.gg/spGANHw), hop into the `#❓help` channel and ask. Bugs
+go on the [issue tracker](https://github.com/surge-synthesizer/SpectrumWorx/issues).
+
+To make things quicker: share your OS and your DAW if you are using one, be as specific as possible,
+and let us know whether you are using a screen reader. Finally, just ask - no need to ask whether
+you can ask.
 
 </FaqItem>

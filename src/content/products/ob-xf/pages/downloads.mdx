@@ -1,0 +1,47 @@
+---
+title: Downloads
+---
+
+import stable from "~/content/generated/obxf-build-stable.json";
+import { version } from "~/version";
+
+Direct links to our production downloads, plus where to find older versions and nightlies.
+
+{/* A JSX heading, for a stable id: a markdown heading carrying an expression is slugged from the expression as written. */}
+
+<h2 id="stable-version">Stable version: OB-Xf {version(stable.version)}</h2>
+
+This is the version we recommend for music making in a normal production environment. It is tested,
+widely used, and available for the following platforms.
+
+{/* JSX anchors rather than markdown links: MDX does not evaluate an expression written as a link destination. */}
+
+{/* The old site renders this list as the Downloads component does: flex, spaced, and a size up. */}
+
+<ul class="flex flex-col gap-4 text-lg font-bold">
+    <li>
+        <a href={stable.releases.win64}>&#8681; Windows 64-bit (Standalone, CLAP, VST3)</a>
+    </li>
+    <li>
+        <a href={stable.releases.win64zip}>&#8681; Windows 64-bit, installerless ZIP</a>
+    </li>
+    <li>
+        <a href={stable.releases.macos}>
+            &#8681; macOS Intel/ARM universal (Standalone, AU, CLAP, VST3)
+        </a>
+    </li>
+    <li>
+        <a href={stable.releases.linux64}>&#8681; Linux x64 (Standalone, CLAP, LV2, VST3)</a> - as a
+        .deb
+    </li>
+    <li>
+        <a href={stable.releases.other}>
+            &#8681; Other formats (Windows on ARM, Linux on aarch64, ZIPs)
+        </a>
+    </li>
+</ul>
+
+## Other versions
+
+- [All older OB-Xf release builds](https://github.com/surge-synthesizer/OB-Xf/releases)
+- [OB-Xf nightly builds](/ob-xf/nightly)

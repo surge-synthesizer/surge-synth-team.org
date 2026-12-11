@@ -2,6 +2,8 @@ import mdx from "@astrojs/mdx";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import rehypeKeys from "./src/plugins/rehype-keys";
+import rehypeOSCase from "./src/plugins/rehype-oscase";
 import { nightlyIn, pagesIn } from "./src/sidebar";
 
 /*
@@ -37,19 +39,13 @@ export default defineConfig({
     site: "https://surge-synth-team.org",
     vite: { plugins: [tailwindcss()] },
     redirects: {
-        ...latestChangelog("surge-xt"),
+        // Surge XT's doc-set roots are not here: src/pages/surge-xt/[...set].astro
+        // redirects them, resolving old #fragment links on the way.
         ...latestChangelog("ob-xf"),
         ...nightlyChangelog("surge-xt"),
         ...nightlyChangelog("ob-xf"),
-        // The changelog moved under its product when content went product-first.
         "/ob-xf/manual/": "/ob-xf/manual/getting-started/",
-        "/surge-xt/manual/": "/surge-xt/manual/getting-started/",
-        "/surge-xt/manual-nightly/": "/surge-xt/manual-nightly/getting-started/",
-        "/surge-xt/manual-rack/": "/surge-xt/manual-rack/getting-started/",
-        "/surge-xt/microtuning-guide/": "/surge-xt/microtuning-guide/introduction/",
-        // The 1.9 manual was one page at this URL until it was split. Keep it
-        // resolving: both manuals link here, and so does anything outside.
-        "/surge-xt/manual/archive/1.9/": "/surge-xt/manual/archive/1.9/getting-started/",
+        // The changelog moved under its product when content went product-first.
         "/ob-xf-changelog": "/ob-xf/changelog/",
         "/spectrumworx/manual/": "/spectrumworx/manual/getting-started/",
         "/shortcircuit-xt/manual/": "/shortcircuit-xt/manual/getting-started/",
@@ -272,10 +268,6 @@ export default defineConfig({
                     items: [
                         { label: "Getting Started", slug: "spectrumworx/manual/getting-started" },
                         {
-                            label: "To Update for 3.0",
-                            slug: "spectrumworx/manual/to-update-for-3-0",
-                        },
-                        {
                             label: "Installing SpectrumWorx",
                             slug: "spectrumworx/manual/installing",
                         },
@@ -285,11 +277,14 @@ export default defineConfig({
                         { label: "Module Bank", slug: "spectrumworx/manual/module-bank" },
                         { label: "Settings", slug: "spectrumworx/manual/settings" },
                         { label: "Presets", slug: "spectrumworx/manual/presets" },
+                        {
+                            label: "Controls and Shortcuts",
+                            slug: "spectrumworx/manual/controls-and-shortcuts",
+                        },
                         // One page: the nine categories are sections of it, so
-                        // they and their 50 modules belong in the contents
+                        // they and their 57 modules belong in the contents
                         // panel rather than the sidebar.
                         { label: "Modules", slug: "spectrumworx/manual/modules" },
-                        { label: "Credits", slug: "spectrumworx/manual/credits" },
                     ],
                 },
                 {
@@ -362,6 +357,7 @@ export default defineConfig({
         mdx(),
     ],
     markdown: {
+        rehypePlugins: [rehypeKeys, rehypeOSCase],
         shikiConfig: {
             themes: {
                 light: "dark-plus",

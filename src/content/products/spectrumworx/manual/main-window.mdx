@@ -1,65 +1,97 @@
 ---
 title: Main Window
 sidebar:
-  order: 5
+  order: 4
 ---
 
-We've already briefly discussed the main plug-in window, but a little more detail might be in
-order. As we've said, many of the components that occupy the main plug-in window change to
-reflect the selected module and module parameter's settings. For instance, a module's knobs will
-give you an idea of how they are set, but the details of those settings are revealed in the main
-plug-in window.
+Some of the main window's controls are always there, and the rest follow whichever module and
+parameter you have selected. A module's own knobs show roughly how they are set, and the main
+window shows the details.
 
 ![The SpectrumWorx main window](./images/main-window.png)
 
-## In, out, mix
+## In, Out, Mix
 
-These knobs are always in view, and they tell us pretty much what we'd expect, given their
-names. The **input** knob is used to control the signal level coming into SpectrumWorx, while
-the **output** knob adjusts the gain of the outgoing signal. The **mix** knob controls the ratio
-of the "dry" and "wet" (unprocessed and processed) signal output. A value of 0% produces an
-entirely unprocessed signal, while 100% will allow us to hear only the processed audio. A 100%
-wet signal is desired when SpectrumWorx is used on a mixer's auxiliary "send" - though you can
-certainly crank it up to full-blast whenever you like!
+These three knobs are always in view.
+
+- **In** sets the level of the signal going into SpectrumWorx.
+- **Out** sets the level coming out. It applies to the whole output, dry signal included.
+- **Mix** sets the balance between the dry (unprocessed) and wet (processed) signal. At 0% you
+  hear only the dry signal, and at 100% only the processed one. Use 100% when SpectrumWorx sits
+  on an auxiliary send.
+
+**In** and **Out** run from -60 dB to about +6 dB, and default to 0 dB. **Mix** defaults to 100%.
 
 ## Module name, parameter name and value
 
-As we said earlier, the top-most field in the main plug-in view reveals the name of the
-currently selected module. Here, it is the Slicer module. Below that is a parameter field which
-tells you the name of the currently selected parameter on that module. In this case, "Slice
-time". Just below that is the value of that parameter.
+The top line of the main window shows the name of the selected module, the line below it the
+selected parameter, and the line below that its value. In the screenshot, the Slicer module is
+selected, and its Slice Time parameter is showing.
+
+When the selected parameter is modulated by its LFO, the value line reads "Controlled by LFO".
 
 ## Module gain, wetness and frequency range
 
-These three controls are available for every module. They are shown only if a module is
-selected.
+Every module has these three controls, and they appear only while a module is selected.
 
-- **Gain** controls the gain applied to the signal at module output.
-- **Wet** specifies how module input and output signals are to be mixed.
-- **Frequency range** specifies exactly what the name says: the frequency range inside which the
-  module operates. Outside the range, the signal stays unchanged.
+- **Gain** is applied to the module's output, from -20 to +20 dB.
+- **Wet** sets how the module's input and output are mixed, from 0 to 100%.
+- **Frequency Range** sets the band the module works in, with a handle for the start frequency
+  and one for the stop frequency. Outside the band, the signal passes through unchanged. Hold
+  <kbd>Alt</kbd> while dragging to move both handles together.
 
-All four parameters - gain, wetness, start frequency, and stop frequency - are controllable by
-the LFO too.
+All four - gain, wet, start frequency and stop frequency - can be modulated by an LFO.
 
-## External audio
+Each module also has a **Bypass** switch on its strip in the module bank. See
+[Module Bank](/spectrumworx/manual/module-bank/).
 
-Many SpectrumWorx modules work by processing and combining main audio input with side channel
-audio. These side channel files are loaded (and unloaded) via left (and right) mouse click in
-the "External audio" area of the main plug-in window.
+## Sidechain source
 
-There are a few known limitations:
+Many modules combine the main input with a second signal, the sidechain. The box under the LFO
+section chooses where that signal comes from. Click it to open its menu, which offers three kinds
+of source:
 
-- Audio files are not streamed, but are fully loaded into memory, hence their length is limited
-  by available memory.
-- 8 bit, 16 bit and packed 24 bit sample resolutions are supported.
-- Mono and stereo channel configurations are supported.
-- All plugin programs share the same sample.
-- SpectrumWorx automatically tries to resample the external sample to match the main channel's
-  sample rate. However, the resampling will only work if the target sample rate is 48 kHz or
-  lower.
-- Changing the active sample rate (in your host) does not automatically resample a loaded
-  sample; it has to be manually reloaded.
+- **Audio Input**
+  - **Main Input** feeds the main input into the sidechain as well, so a module combines the
+    signal with itself.
+  - **Sidechain Input** reads the host's sidechain input. See your host's manual for how to route
+    audio into a plugin's sidechain.
+- **Audio File** - **Load...** opens a file browser.
+- **Factory Samples** - 17 samples built into SpectrumWorx, to experiment with.
 
-One final important note to remember is that a loaded external audio file takes precedence over
-the signal received from a side channel input.
+Turning the mouse wheel over the box steps through the inputs and the factory samples.
+
+If the chosen source is not available, SpectrumWorx falls back to the main input, never to
+silence. That happens when the host offers no sidechain input at all, or when an audio file
+saved with a project or preset cannot be found. In the second case the box shows the file's name
+followed by "(not loaded)". The project keeps the name, so it finds the file again once the file
+is back where it was.
+
+The sidechain source is part of the preset and of your project. It is not a host parameter, so
+it cannot be automated.
+
+### The lock
+
+The padlock beside the sidechain source stops presets from bringing their own audio files with
+them. With the lock closed, loading a preset leaves the current file alone, and saving a preset
+does not store the file. This is useful when you want to try presets with your own audio. A
+preset can still switch the source between the main input and the sidechain input.
+
+### Audio files
+
+SpectrumWorx reads WAV, AIFF, FLAC, Ogg Vorbis and MP3 files on every system, plus the formats
+macOS or Windows can decode natively. Any bit depth and sample rate will do: the file is resampled
+to the project's sample rate, and decoded again when that rate changes.
+
+- The whole file is loaded into memory, up to 100 million sample frames.
+- The sidechain is always stereo. A mono file is used on both channels, and a file with more than
+  two channels uses its first two.
+- The file plays in a loop, independently of your song's position, and starts again from the top
+  whenever the transport starts.
+
+### Mono and stereo
+
+SpectrumWorx always has two inputs, main and sidechain, and one output. Whether they are mono or
+stereo is up to the host and the track it is on. Stereo is two channels on each input and two
+out, mono is one on each. Mono uses about half the CPU, and some phase vocoder modules sound
+better on separate mono tracks than on a stereo pair.

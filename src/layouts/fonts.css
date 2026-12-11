@@ -103,6 +103,42 @@
     font-display: block;
 }
 
+/* Code everywhere, so it renders alike on every OS rather than in whatever
+   the system stack lands on. Weights match the product body and heading
+   weights inline code inherits. Not preloaded, so swap rather than block - code text should not
+   go invisible on a page that only loads this late. */
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/IBMPlexMono-300.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/IBMPlexMono-400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/IBMPlexMono-600.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/IBMPlexMono-700.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
 @layer base {
     /* Weights come from --weight-body / --weight-heading, which tokens.css sets
        per product; this is only where the body one is applied. Headings read

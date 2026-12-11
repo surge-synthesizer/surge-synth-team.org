@@ -8,8 +8,8 @@ A zone plays one sample, a choice of samples called variants, or no sample at al
 
 ## The sample
 
-The **SAMPLE** tab of the mapping pane edits the lead zone's sample. Double-click the lead zone
-on the map to open it, and double-click the waveform to go back to **MAPPING**.
+The **SAMPLE** tab of the mapping pane edits the lead zone's sample. Double click the lead zone
+on the map to open it, and double click the waveform to go back to **MAPPING**.
 
 Each sample has:
 
@@ -19,7 +19,7 @@ Each sample has:
 - **∞** to turn looping on, loop **Start** and **End**, **XF** crossfade length, and the crossfade
   curve
 - Reverse, which also draws the waveform reversed
-- **SRC**: interpolation, **Sinc**, **Linear**, **Zero-Order Hold (Anti-Aliased)** or **Zero Order
+- **SRC**: interpolation, **Sinc**, **Cubic**, **Linear**, **Vintage** (an antialiased zero order hold) or **Zero Order
   Hold**
 - Volume, pan and tuning
 
@@ -36,15 +36,15 @@ Drag the handles on the waveform to set start and end, at the bottom, and loop p
 top. Edits reach notes that are already playing.
 
 - Markers snap to slices from WAV cue markers when dragged close to one.
-- Hold **Shift** while dragging a marker to snap it to a zero crossing near the mouse.
-- Right-click the waveform for the **Zero Crossings** items, which move one marker, or all of them
+- Hold <kbd>Shift</kbd> while dragging a marker to snap it to a zero crossing near the mouse.
+- Right click the waveform for the **Zero Crossings** items, which move one marker, or all of them
   with **Snap All to Zero Crossings**, to the nearest zero crossing. A stereo sample crosses where
   the sum of its channels does.
 
 ## The loop crossfade
 
 **XF** fades the end of the loop into the material before the loop start. With looping on, each
-loop marker has a fade node on the waveform. Drag a node, or Alt-drag a loop marker, to set the
+loop marker has a fade node on the waveform. Drag a node, or <kbd>Alt</kbd> + drag a loop marker, to set the
 crossfade length by moving sideways and its curve by moving up and down.
 
 The curve runs from 0% (linear) through 100% (equal power, the default) to 150%. It shapes
@@ -74,7 +74,7 @@ Each is a single undo step.
 ## The variants
 
 A zone holds up to 16 variants, shown as numbered tabs. Drop a sample on **+** to add one, or on a
-tab or the waveform to replace it. To make a zone from several files at once, hold Alt while
+tab or the waveform to replace it. To make a zone from several files at once, hold <kbd>Alt</kbd> while
 dropping them on the map.
 
 The **Variants** menu and **EDIT ALL** appear once a zone has two or more variants.
@@ -91,18 +91,18 @@ Each variant has its own copy of the sample controls above. **EDIT ALL** applies
 variant, except start, end, loop points, crossfade and normalization, which stay per variant. With
 **EDIT ALL** on, the menu actions above reach every variant.
 
-Right-click a variant tab to copy, paste, delete or normalize it. Paste puts the copy after the
+Right click a variant tab to copy, paste, delete or normalize it. Paste puts the copy after the
 variant clicked, or at the end from **+**, and can go into another zone. With the variant display
-focused, Cmd/Ctrl+C copies the variant shown, Cmd/Ctrl+X cuts it and Cmd/Ctrl+V pastes after it.
+focused, <kbd>Ctrl+C</kbd> copies the variant shown, <kbd>Ctrl+X</kbd> cuts it and <kbd>Ctrl+V</kbd> pastes after it.
 
 ## Empty zones
 
 An empty zone has a range but no sample. Create one by:
 
-- right-clicking a group in the tree and choosing **Create Empty Zone**, which maps keys 48 to 72
-- right-clicking empty space on the map and choosing **Create Empty Zone**, which fills the gap
+- right clicking a group in the tree and choosing **Create Empty Zone**, which maps keys 48 to 72
+- right clicking empty space on the map and choosing **Create Empty Zone**, which fills the gap
   around the click
-- Cmd/Ctrl-dragging on empty space on the map
+- <kbd>Ctrl</kbd> + dragging on empty space on the map
 
 An empty zone still plays a voice for each note, running its envelopes, modulators and
 processors. With a processor from the **Generators** category, such as Virtual Analog or Sine +,

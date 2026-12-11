@@ -24,13 +24,20 @@ To select a group instead of a patch using the direct access buttons, click on t
 
 As mentioned earlier, clicking on the **Browse** menu will open the patch browser, which will outline Factory and User patches, as well as a few housekeeping functions described below:
 
-- **Initialize Patch:** Resets the current state of the synthesizer to the internally specified initial patch, which will output a basic, unfiltered sawtooth waveform. Also available via the **Init** button directly on the user interface.
-- **Load Patch...:** Opens an OS dialog for loading `.fxp` files created by OB-Xf. It is also possible to load `.fxp` files created by OB-Xf simply by drag-and-dropping them onto the OB-Xf user interface.
-- **Save Patch...:** Opens a dialog for loading `.fxp` files created by OB-Xf. Also available via the **Save** button directly on the user interface.
-- **Delete Patch:** Deletes the currently selected User patch and refreshes the Patch Browser. Note that Factory patches cannot be deleted, an error dialog will remind you about this!
-- **Copy Patch:** Copies the current state of the synthesizer into the clipboard.
-- **Paste Patch:** Pastes the synthesizer state stored in the clipboard, as the current state of the synthesizer.
-- **Refresh Patch Browser:** In case you've brought in additional patches from third parties _while_ OB-Xf was running, you will need to execute this command in order to be able to browse through those patches.
+- <oscase>Initialize Patch</oscase>: Resets the current state of the synthesizer to the internally specified initial patch, which will output a basic, unfiltered sawtooth waveform. Also available via the **Init** button directly on the user interface.
+- <oscase>Set Current Patch as Default</oscase>: Makes the current patch the one that is loaded whenever a new instance of OB-Xf is opened.
+- <oscase>Load Patch…</oscase>: Opens a dialog for loading `.fxp` files created by OB-Xf or OB-Xd. OB-Xd patches are converted to OB-Xf automatically.
+- <oscase>Save Patch…</oscase>: Opens the [Save Patch dialog](#save-patch-dialog). Also available via the **Save** button directly on the user interface.
+- **Import OB-Xd Bank…:** Opens a dialog for importing an OB-Xd bank (`.fxb` file). Every patch in the bank is converted and saved as a User patch.
+  Init patches found in the bank are skipped, and the bank's filename is used as the **Project** of the imported patches, so they end up in their own folder.
+  Once done, a dialog reports how many patches were imported.
+- <oscase>Delete Patch</oscase>: Deletes the currently selected User patch after asking for confirmation, then refreshes the Patch Browser. This option is only shown when a User patch is selected.
+- <oscase>Copy Patch</oscase>: Copies the current state of the synthesizer into the clipboard.
+- <oscase>Paste Patch</oscase>: Pastes the synthesizer state stored in the clipboard, as the current state of the synthesizer.
+- <oscase>Refresh Patch Browser</oscase>: In case you've brought in additional patches from third parties _while_ OB-Xf was running, you will need to execute this command in order to be able to browse through those patches.
+
+Patches and banks can also be loaded by drag&dropping them onto the OB-Xf user interface: dropping an `.fxp` file loads that patch (both OB-Xf and OB-Xd patches are supported),
+while dropping an `.fxb` file imports it as an OB-Xd bank, as described above.
 
 ## Save Patch Dialog
 
@@ -38,14 +45,33 @@ As mentioned earlier, clicking on the **Browse** menu will open the patch browse
 
 This dialog allows you to specify the **Name** of your patch, your own name as patch **Author**, sound **Category** of the patch, which **License** you'd like to assign to your patch, and the **Project** to which your patch belongs to (entirely optionally).
 
-**Project** is simply an additional folder level inside of which you can store your patches, with categorization by sound type, or without, as you wish. For example, you are working on different songs, you may want to name your project according to the different song names. Or, you are preparing a live gig and you don't want to mix those patches up with any of your produced songs. Or, you have several very different live gigs going on, and you want to group patches according to those. There are likely many more possible usecases for this field, and you're in control here.
+**Project** is simply an additional folder level inside of which you can store your patches, with categorization by sound type, or without, as you wish. For example, you are working on different songs, you may want to name your project according to the different song names. Or, you are preparing a live gig and you don't want to mix those patches up with any of your produced songs. Or, you have several very different live gigs going on, and you want to group patches according to those. There are likely many more possible use cases for this field, and you're in control here.
 
 **Category** menu offers a fixed list of sound categories to choose from, but also allows none to be selected. In this case, no subfolder will be created when saving the patch.
 
+Holding **Ctrl (⌘ on macOS)** while clicking the **Save** button saves the patch right away, using the current name, author, category and project, without opening the dialog.
+
 ## Other Facilities
 
-- **Patch Name:** Text entry field which displays the current patch name, **left clicking** it will allow renaming.
-- **Prev/Next:** These buttons allow you to cycle through all available patches sequentially.
-- **Undo:** Backtracks through your parameter edits. Note that loading a different patch is not directly undoable (all parameter changes which happen upon a patch change will become traversable undo steps)!
+- **Patch Name:** Text entry field which displays the current patch name, **left clicking** it will allow renaming. **Hovering** above it shows the patch's category,
+  as well as its author and project, if set. **Right clicking** it opens the Patch Browser.
+- **Prev/Next:** These buttons allow you to cycle through all available patches sequentially. The **+** and **-** keys (on the main keyboard or the numeric keypad) do the same.
+- **Undo:** Backtracks through your edits, including parameter changes, patch mutations, MPE routings and the various lock buttons. Note that loading a different patch is not directly undoable (all parameter changes which happen upon a patch change will become traversable undo steps)!
 - **Init:** Initializes the current patch to a basic saw wave sound.
-- **Rand:** Mildly randomizes almost all parameters of the synthesizer, which can lead to unexpected results. Note that Master section, Polyphony, High Quality Unison Voices parameters are **not** randomized!
+- **Rand:** Mutates the current patch by replacing whole sections of it with the corresponding sections of other patches. Each section is taken from a different,
+  randomly chosen patch from your Factory and User patches, which tends to produce usable results far more often than randomizing individual parameters.
+  **Right clicking** the button opens a panel for choosing which sections are mutated (all are enabled by default):
+    - **Oscillators:** Everything in the [Oscillators](../oscillators) section, plus the **Osc 2 Only** pitch bend option.
+    - **Mixer:** Everything in the [Mixer](../mixer) section.
+    - **Filter:** Everything in the [Filter](../filter) section.
+    - **LFOs:** Both [LFOs](../lfo), plus the [Vibrato](../control/#vibrato) settings.
+    - **Envelopes:** Both [envelopes](../envelopes).
+    - **Voice:** Poly, Unison, Detune, Glide, Env Legato, Note Priority and Voice Reassign from the [Global](../global) section, plus everything in the [Voice Variation](../voice-variation) section.
+
+  The Master section, HQ, Unison Voices, pitch bend ranges and MPE routings are never mutated. Which sections are enabled is saved with your DAW project.
+
+## MIDI Program Changes
+
+OB-Xf can switch patches when it receives MIDI Program Change messages. These select patches from a folder named `MIDI Programs`, which you need to create
+inside the User patches folder: program change 0 loads the first patch in that folder, 1 the second one, and so on.
+Sending Bank Select MSB with a value of 1 beforehand reaches patches 128 to 255 in that folder.

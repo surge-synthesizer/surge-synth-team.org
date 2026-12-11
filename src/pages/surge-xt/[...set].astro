@@ -1,0 +1,47 @@
+---
+import { pagesIn } from "../../sidebar";
+
+/*
+ * The root of each Surge doc set that once was a single page. A fragment never
+ * reaches the server, so links like /manual-xt/#oscillators, compiled into every
+ * Surge XT before 1.4, are resolved here in the browser against anchors.json,
+ * which scripts/anchor-map.mjs writes into dist/ after the build. Without a
+ * fragment, or without the table, this is the plain redirect it replaced.
+ */
+export function getStaticPaths() {
+    const newest = (directory: string) => `/${pagesIn(directory)[0]!.slug}/`;
+
+    return [
+        ["manual", "/surge-xt/manual/getting-started/"],
+        ["manual-nightly", "/surge-xt/manual-nightly/getting-started/"],
+        ["manual-rack", "/surge-xt/manual-rack/getting-started/"],
+        ["manual/archive/1.9", "/surge-xt/manual/archive/1.9/getting-started/"],
+        ["microtuning-guide", "/surge-xt/microtuning-guide/introduction/"],
+        ["changelog", newest("surge-xt/changelog")],
+        ["changelog/archive", newest("surge-xt/changelog/archive")],
+    ].map(([set, fallback]) => ({ params: { set }, props: { fallback: fallback! } }));
+}
+
+const { fallback } = Astro.props;
+const base = `/surge-xt/${Astro.params.set}/`;
+---
+
+<!doctype html>
+<title>Redirecting to: {fallback}</title>
+<meta name="robots" content="noindex" />
+<link rel="canonical" href={new URL(fallback, Astro.site)} />
+<noscript><meta http-equiv="refresh" content={`0;url=${fallback}`} /></noscript>
+<script is:inline define:vars={{ base, fallback }}>
+    const anchor = decodeURIComponent(location.hash.slice(1));
+    const go = (to) => location.replace(to);
+
+    if (!anchor) go(fallback);
+    else
+        fetch(base + "anchors.json")
+            .then((response) => response.json())
+            .then((table) =>
+                go(Object.hasOwn(table, anchor) ? table[anchor] : fallback + location.hash),
+            )
+            .catch(() => go(fallback + location.hash));
+</script>
+<body><a href={fallback}>Continue to <code>{fallback}</code></a></body>

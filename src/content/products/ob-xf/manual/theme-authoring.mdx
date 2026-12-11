@@ -1,7 +1,7 @@
 ---
 title: Theme Authoring
 sidebar:
-  order: 14
+  order: 16
 ---
 
 This guide explains how to create a custom skin (theme) for OB-Xf. A theme lives in its own
@@ -22,7 +22,9 @@ assets inside it.
 ### Default Bitmap Theme - Installed Location
 
 The built-in **Default** bitmap theme is installed by the OB-Xf installer and is a good
-reference for bitmap-based skins. After running the installer you will find it at:
+reference for bitmap-based skins. The installer also provides the **Vintage Wood** bitmap theme,
+which sits next to it in the same `Themes` folder. After running the installer you will find
+the Default theme at:
 
 | Platform | Path |
 |----------|------|
@@ -38,8 +40,10 @@ reference for bitmap-based skins. After running the installer you will find it a
 
 ### Vector Theme - Downloading from GitHub
 
-The **VectorTheme** is the reference for SVG-based skins. It lives in the OB-Xf source
-repository on GitHub. You can download it without cloning the entire repo using `git
+The **VectorTheme** is the reference for SVG-based skins. It is built into OB-Xf itself,
+where it can be selected as **Default Vector** in the Themes menu, but its files are not
+installed anywhere on disk. To get editable copies, download them from the OB-Xf source
+repository on GitHub. You can do so without cloning the entire repo using `git
 sparse-checkout`, or simply browse and download the folder directly from GitHub.
 
 **Option 1 - Download the folder via the GitHub web UI:**
@@ -95,6 +99,7 @@ The root element is `<obxf-theme>`. Each child `<widget>` element describes one 
 | `d`       | knobs (PNG filmstrip) | Diameter of the knob in pixels. Also used as the track length for SVG layered sliders (see below). |
 | `fh`      | sliders, labels | Frame height - the height of a single frame within the filmstrip. |
 | `pic`     | most widgets | Filename of the asset to use, **without extension**. |
+| `color`   | text widgets | Text color in `AARRGGBB` hexadecimal format (e.g. `FFFF0000` for opaque red). Applies to the patch name, the MTS-ESP status display and the text fields of the Save Patch dialog. |
 
 ### Widget Types
 
@@ -132,8 +137,9 @@ horizontal; if `h > w` it is vertical.
 
 #### Menus
 
-Menus use `w` and `h` but do **not** use a `pic` attribute - their appearance is drawn by the
-host/OS. You only control their position and size:
+Menus use `w` and `h` but do **not** use a `pic` attribute - each menu always uses its own
+hardcoded `menu-*` asset (see the asset checklists below), which draws the LCD-style display.
+You only control their position and size:
 
 ```xml
 <widget name="polyphonyMenu" x="56" y="235" w="31" h="31" />
@@ -147,6 +153,37 @@ optionally `fh`:
 ```xml
 <widget name="osc1TriangleLabel" x="299" y="170" w="16" h="10" pic="label-osc-triangle" />
 ```
+
+### Sections With Two Pages
+
+The Master and Global sections each have a second page, holding the [MTS-ESP](../mts-esp) and
+[MPE](../mpe) settings respectively. Only one page of a section is visible at a time, so
+widgets of both pages are normally placed over the same area, and often at the exact same
+coordinates - for example, `mpeGlideRangeMenu` sits where `unisonVoicesMenu` does. When moving
+a widget on one page, check whether its counterpart on the other page should move too.
+
+Which widgets belong to which page is fixed by OB-Xf, not by `theme.xml`:
+
+- **Master page:** `volumeKnob`, `transposeKnob`, `tuneKnob`
+- **MTS-ESP page:** `mtsStatusLabel`, `mtsDynamicButton`
+- **Global page:** `polyphonyMenu`, `hqModeButton`, `lockHQButton`, `unisonVoicesMenu`,
+  `portamentoKnob`, `unisonButton`, `unisonDetuneKnob`, `envLegatoModeMenu`,
+  `notePriorityMenu`, `voiceReassignButton`
+- **MPE page:** `mpeLinesLabel`, the four `mpe...SelectButton` widgets, `mpeGlideRangeMenu`,
+  and the destination menus and amount knobs of the currently selected gesture
+  (`mpeStrikeDestination1Menu`, `mpeStrikeAmount1Knob` and so on)
+
+Everything else, including the page buttons themselves (`mtsSettingsButton`,
+`mpeSettingsButton`) and the `mainMenu`, `mpeButton` and `midiLearnButton` buttons, stays
+visible on both pages.
+
+A few labels change their frame depending on the page shown, so their assets need more than
+one frame:
+
+- `label-bg-master` and `label-bg-global`: 2 frames - the regular page first, then the
+  MTS-ESP or MPE page.
+- `label-mpe-lines`: 4 frames - one for each of the Strike, Lift, Press and Slide gestures,
+  in that order.
 
 ### The `pic` Attribute and Default Names
 
@@ -230,7 +267,7 @@ Most buttons are simple on/off toggles. Their filmstrip has **4 frames**:
 
 #### Multi-State Buttons (N states, N×2 frames)
 
-Some buttons cycle through more than two states. The noise colour button
+Some buttons cycle through more than two states. The noise color button
 (`button-slim-noise`) is the primary example - it has **3 states** (e.g. white noise,
 pink noise, off) and therefore **6 frames**.
 
@@ -375,6 +412,14 @@ button-dual-alt.svg
 button-group-patch.svg
 button-slim-noise.svg
 button-slim-vibrato-wave.svg
+button-cogwheel.svg
+button-tuning.svg
+button-lock.svg
+button-keytrack.svg
+button-reassign.svg
+label-bg-master.svg
+label-bg-global.svg
+label-mpe-lines.svg
 label-osc-triangle.svg
 label-osc-pulse.svg
 label-lfo-wave2.svg
@@ -393,6 +438,10 @@ menu-pitch-bend.svg
 menu-patch.svg
 menu-categories.svg
 menu-xpander.svg
+menu-mpe-pitch-bend.svg
+menu-mpe-targets.svg
+menu-mpe-targets-strike.svg
+menu-mpe-targets-lift.svg
 ```
 
 
@@ -415,9 +464,12 @@ menu-xpander.svg
 5. **SVG canvas size.** Set the SVG `width`/`height` to match the logical pixel size of the
    widget. For knob layers, both SVGs must be the same size.
 
-6. **Test at multiple zoom levels.** Run OB-Xf at 100%, 200%, and 400% UI scale to verify
+6. **Reload with F5.** Pressing **F5** while the OB-Xf window has focus reloads the current
+   theme, so changes to `theme.xml` and assets can be checked without reopening the plugin.
+
+7. **Test at multiple zoom levels.** Run OB-Xf at 100%, 200%, and 400% UI scale to verify
    that PNG assets look sharp and SVG assets render correctly at all sizes.
 
-7. **The `pic` attribute is optional for most widgets.** If you omit it, OB-Xf falls back to
+8. **The `pic` attribute is optional for most widgets.** If you omit it, OB-Xf falls back to
    the hardcoded default filename. You only need `pic` when you want to use a custom name or
    share one asset across multiple widgets.

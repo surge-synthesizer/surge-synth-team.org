@@ -4,8 +4,6 @@ sidebar:
   order: 2
 ---
 
-# Installing OB-Xf
-
 It is as easy as downloading the installer from the [product page](https://surge-synth-team.org/ob-xf/) and running it!
 
 
@@ -28,7 +26,26 @@ macOS 10.14 or later is required.
 On Linux, the Debian package provides options for installing the VST3, CLAP and LV2 formats, as well as standalone application.
 Individual components are available packaged in a ZIP file
 
+Both the Debian package and the ZIP file are available for x86-64 and ARM64 platforms, separately.
+
 The distribution package is built on Ubuntu 22.04. A list of required packages is listed in the source code and in the .deb itself.
+
+
+## User Data Folder
+
+OB-Xf stores your patches, themes and MIDI mappings in its user data folder, which can be opened directly from **Menu → Open User Data Folder…**.
+Its default location is:
+
+| Platform | Path |
+|----------|------|
+| **Windows** | `Documents\Surge Synth Team\OB-Xf\` |
+| **macOS** | `~/Music/Surge Synth Team/OB-Xf/` |
+| **Linux** | `~/Documents/Surge Synth Team/OB-Xf/` |
+
+- On macOS, an existing `~/Documents/Surge Synth Team/OB-Xf/` folder from an earlier installation is still used, so existing users don't need to move anything.
+- On Linux, the Documents folder configured via XDG is used. An existing `Documents/OB-Xf/` folder from an earlier installation is still used as well.
+
+Inside the user data folder, patches are stored in the `Patches` subfolder, themes in `Themes`, and MIDI mappings in `MIDI Mappings`.
 
 
 ## Standalone

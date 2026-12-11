@@ -7,7 +7,7 @@ sidebar:
 Surge XT offers a basic real-time waveform and spectrum display to help with your sound design. After opening the Oscilloscope window,
 you can choose between either a **Waveform Display** (oscilloscope) or **Spectrum Display**.
 
-In both modes, you can select to view only the left or right stereo channels or both simultaneously using the **L** and **R** buttons
+In both modes, you can choose to view only the left or right stereo channels or both simultaneously using the **L** and **R** buttons
 towards the top-right of the display. If both are selected, the results are averaged between the two channels. If neither are selected,
 the scope will be frozen in its current position until a channel is selected.
 
@@ -19,7 +19,7 @@ The waveform display is based on the well-known oscilloscope plugin s(M)exoscope
 
 The oscilloscope has five trigger modes:
 
--   **Freerun** - Enabled by the default. The display never erases and immediately starts writing again at the left as soon as the waveform reaches the right side of the display area.
+-   **Freerun** - Enabled by default. The display never erases and immediately starts writing again at the left as soon as the waveform reaches the right side of the display area.
 
 -   **Rising Edge** This mode retriggers the display every time a waveform peak rises past a certain level. This level is set with the **Trigger Level** slider. Drag this slider to set the retrigger level above or below the zero crossing. The retrigger level will be indicated by a horizontal white line on the display.
 
@@ -33,7 +33,7 @@ The oscilloscope has five trigger modes:
 
     -   **Cycles** - How many periods of the tracked note fill the display, from 1 to 16.
 
-    Since the time base comes from the played note and the Cycles slider, the **Time Scaling** slider has nothing to say in this mode and is grayed out. Until a note has been played, the display free-runs rather than sitting blank.
+    Since the time base comes from the played note and the Cycles slider, the **Time Scaling** slider has nothing to say in this mode and is grayed out. Until a note has been played, the display runs freely rather than sitting blank.
 
 In the two edge modes, the **Retrigger Threshold** slider determines how soon the display can be retriggered after the last trigger. This threshold is measured in samples, from 1 to 10000.
 For example, if the Retrigger Threshold is set to 450, then the display will not retrigger unless at least 450 samples have passed through the display since the last retrigger. This is useful if you absolutely need to see a certain number of samples in your waveform before it refreshes.

@@ -26,6 +26,9 @@
 
 @theme {
     --font-sans: var(--font-product);
+    --font-mono:
+        "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
 
     --color-surge-orange: #ff9900;
     --color-surge-orange-bright: color-mix(in srgb, var(--color-surge-orange) 80%, white);
@@ -139,6 +142,32 @@
         --font-product: "Rubik", "Lato", sans-serif;
         --weight-body: 300;
         --weight-heading: 600;
+        /* Off the plugin itself: `console` is its panel grey, `abyss` that grey
+           running into a darkened brand blue, `shore` that blue breaking into
+           light paper. All are fixed at either theme polarity, so each spells
+           out its own foreground. */
+        --surface-console-bg: #2b2b2b;
+        --surface-console-fg: #ffffff;
+        --surface-console-link: #80c5db;
+        --surface-console-solid: #2b2b2b;
+
+        --surface-chassis-bg: #231f20;
+        --surface-chassis-fg: #ffffff;
+        --surface-chassis-link: #80c5db;
+        --surface-chassis-solid: #231f20;
+
+        --surface-abyss-bg: linear-gradient(to bottom right in oklab, #2b2b2b, #0a4a60);
+        --surface-abyss-fg: #ffffff;
+        --surface-abyss-link: #ffffff;
+        --surface-abyss-solid: #2b2b2b;
+
+        /* Abyss mirrored: its blue in the top right, light raised paper in the
+           bottom left, under a FeatureBand's left-hand screenshot. The 65% hint
+           holds the blue under the copy and pools the paper behind the image. */
+        --surface-shore-bg: linear-gradient(to bottom left in oklab, #0a4a60, 65%, #e5e1da);
+        --surface-shore-fg: #ffffff;
+        --surface-shore-link: #ffffff;
+        --surface-shore-solid: #0a4a60;
     }
 
     /* The org pages speak for the team rather than a product, so they wear the
@@ -200,6 +229,9 @@
     [data-project="ob-xf"] {
         --color-product: #727882;
 
+        /* The Default Vector skin's panel grey, for backdrops around
+                                               screenshots so their edges disappear. Never behind text. */
+        --color-obxf-panel: #737882;
         --font-product: "Saira", "Lato", sans-serif;
         --weight-body: 300;
         --weight-heading: 600;
@@ -234,9 +266,64 @@
         --surface-walnut-link: #ffffff;
         --surface-walnut-solid: #795336;
 
+        /* The plugin's near-black panel running into ember. Both stops carry
+                                               white at AAA, so unlike Surge's sunset no corner is off limits. */
+        --surface-dusk-bg: linear-gradient(to bottom right in oklab, #1b1d20, #7f282a);
+        --surface-dusk-fg: #ffffff;
+        --surface-dusk-link: #ffffff;
+        --surface-dusk-solid: #1b1d20;
+
+        /* Walnut into ember: white is at the walnut's 6.77:1 in the top corner
+                                               and AAA at the red end, so the band shares the walnut's AA exception. */
+        --surface-hearth-bg: linear-gradient(to bottom right in oklab, #795336, #7f282a);
+        --surface-hearth-fg: #ffffff;
+        --surface-hearth-link: #ffffff;
+        --surface-hearth-solid: #795336;
+
+        /* The hero's dark-theme ground into slate, dark in both themes: following
+                                               var(--paper) would put white text on near-white in the light one. */
+        --surface-smoke-bg: linear-gradient(to right in oklab, #171717, #6b717a);
+        --surface-smoke-fg: #ffffff;
+        --surface-smoke-link: #ffffff;
+        --surface-smoke-solid: #6b717a;
+
+        /* The four voice LEDs at 75%, one per corner of the copy column; the
+                                               left half is under the screenshot. Layer order matters: yellow under
+                                               red keeps the red corner red, and over cyan keeps cyan's long reach
+                                               from turning the yellow corner lime. Below AA where the copy meets
+                                               the red, and kept anyway: see scripts/check-contrast.mjs. */
+        --surface-leds-bg:
+            radial-gradient(in oklab 60% 90% at 50% 0%, #ba181e, transparent),
+            radial-gradient(in oklab 60% 90% at 100% 0%, #dcbc28, transparent),
+            radial-gradient(in oklab 90% 180% at 100% 100%, #68d8d8, transparent),
+            radial-gradient(in oklab 60% 120% at 50% 100%, #12ba2a, transparent), #849952;
+        --surface-leds-fg: #000000;
+        --surface-leds-link: #000000;
+        --surface-leds-solid: #dcbc28;
         --surface-ink-link: #adb3bd;
     }
 
+    /* Stacked below md, the copy spans the band above FeatureBand's 12rem
+       (h-48) screenshot, so the corners move out to the copy's own. */
+    @media (width < 48rem) {
+        [data-project="ob-xf"] {
+            --surface-leds-bg:
+                radial-gradient(in oklab 70% 90% at 0% 0%, #ba181e, transparent),
+                radial-gradient(in oklab 70% 90% at 100% 0%, #dcbc28, transparent),
+                radial-gradient(
+                    in oklab 100% 180% at 100% calc(100% - 12rem),
+                    #68d8d8,
+                    transparent
+                ),
+                radial-gradient(in oklab 70% 120% at 0% calc(100% - 12rem), #12ba2a, transparent),
+                #849952;
+        }
+    }
+
+    /* Saira 300 thins out on a light, busy ground. */
+    [data-project="ob-xf"] [data-surface="leds"] {
+        font-weight: 400;
+    }
     /* Carried over from the site this replaces, at their exact values by
        request. `ocean` is AA rather than AAA - recorded as an exception in
        scripts/check-contrast.mjs, since AAA costs a fifth of its lightness and

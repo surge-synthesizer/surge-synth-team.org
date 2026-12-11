@@ -1,25 +1,50 @@
 ---
 title: Module Bank
 sidebar:
-  order: 7
+  order: 6
 ---
 
-The Module Bank is designed to hold modules. You can have five modules at any given time. The
-signal flows from the left-most module to the right.
+The module bank holds up to five modules. The signal flows through them from left to right.
 
 ![The module bank with the module menu open](./images/module-bank.png)
 
-## Loading modules
+## Adding modules
 
-Modules are loaded by clicking the arrow at the left of the Module Bank and selecting a module
-from the categories shown in the pop-up menu.
+Click the arrow in the first empty slot to open the module menu, and choose a module from one of
+its nine categories: Combine, Loudness, Phase, Phase Vocoder, Pitch, Timbre, Time, Space and
+Miscellaneous.
 
-## Muting, deleting and rearranging
+You can also right-click anywhere in the bank to open the same menu. Where you click decides what
+the module you choose does, and the menu's heading says which:
 
-In addition to the individual parameters, each module has a **mute** switch, which takes the
-form of a blue LED at the bottom. On the very top of each module is an **x** used to delete that
-module from the Module Bank. Deleting a module to the left of any other modules will cause the
-remaining modules to slide over to occupy the deleted module's former position in the Bank.
+- On a module, the new one **replaces** it.
+- On the border between two modules, the new one is **inserted** there, and the modules to its
+  right move along one slot.
+- Past the last module, the new one is **added** at the end.
 
-Any module can be dragged and dropped, making rearranging a sound a snap. Dragging a module into
-a new position most often results in an entirely new sound!
+A full bank has no room to insert into, so right-clicking anywhere on a full bank replaces a
+module.
+
+## Bypassing and removing
+
+The blue switch at the bottom of each module is its **Bypass**. The **X** at the top removes the
+module from the bank, and the modules to its right slide over to close the gap.
+
+## Rearranging
+
+Drag a module by its name or by the row with the **X** to move it. While you drag, the bank shows
+where it will land:
+
+- Drop it on the middle of another module to **swap** the two.
+- Drop it on the border between two modules, or at either end of the bank, to **insert** it
+  there.
+
+Changing the order of the modules often changes the sound completely, so it is worth trying.
+
+Modules slide into place with a short animation. Its speed, or whether there is one at all, is
+the **Module Animations** setting on the [GUI](/spectrumworx/manual/settings/#gui) tab.
+
+## Automating the bank
+
+Each slot is also a host parameter, **Module 1** to **Module 5**, whose value is the module loaded
+in it. A host can automate which module is in each slot, just as it would any other parameter.

@@ -1,19 +1,22 @@
 ---
 title: Control
 sidebar:
-  order: 7
+  order: 9
 ---
 
 The Control section contains a few options that affect how OB-Xf responds to certain incoming MIDI data.
 
 ## Pitch Bend
 
-- **Down** and **Up:** These menus set the pitch bend amount in semitones, from 0 to 48, separately for positive and negative values of MIDI Pitch Bend messages. 
+- **Down** and **Up:** These menus set the pitch bend amount in semitones, from 0 to 48, separately for positive and negative values of MIDI Pitch Bend messages.
+  Both can also be set at once by sending RPN 0 (Pitch Bend Sensitivity) on MIDI channel 1.
+- **Lock:** The small padlock button between the **Down** and **Up** menus locks the current pitch bend ranges, so that they are kept when loading other patches.
+  The lock is saved with your DAW project, not with the patch.
 - **Osc 2 Only:** Toggling this button makes the pitch bend wheel affect only Oscillator 2. This can be very useful for hard sync sounds.
 
 ## Vibrato
 
-This is a dedicated global LFO that modulates the pitch of both oscillators across all voices simultaneously. Vibrato amount is controlled by the modulation wheel (MIDI CC #1).
+This is a dedicated global LFO that modulates the pitch of both oscillators across all voices simultaneously. Vibrato amount is controlled by the modwheel (MIDI CC #1).
 
 - **Rate:** Sets the speed of the vibrato LFO.
-- **Shape:** Sets the LFO waveform to a triangle or a unipolar square.
+- **Shape:** Sets the LFO waveform to a sine or a unipolar square.

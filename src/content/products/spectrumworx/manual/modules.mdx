@@ -1,15 +1,11 @@
 ---
 title: Modules
 sidebar:
-  order: 11
+  order: 10
 ---
 
-Modules are the heart and soul of SpectrumWorx! Fifty-seven of them provide you with countless
-ways of creating effects. As we already said, each module is a sophisticated audio processor in
-and of itself, with its own, unique selection of adjustable parameters. The following pages
-describe each module in some detail.
-
-Modules are grouped into nine categories in the load menu:
+Modules are the heart and soul of SpectrumWorx. Each one is a complete audio processor with its
+own set of parameters, and there are 57 of them, in nine categories:
 
 | Category | Count | What's in it |
 | --- | --- | --- |
@@ -19,472 +15,447 @@ Modules are grouped into nine categories in the load menu:
 | [Space](#space) | 3 | Frequency domain echo and reverb |
 | [Phase](#phase) | 4 | Flattening, randomizing and flipping phase |
 | [Loudness](#loudness) | 5 | Gain, dynamics and noise |
-| [Combine](#combine) | 10 | Everything that mixes main with side channel |
-| [Phase Vocoder](#phase-vocoder) | 9 | True-frequency versions of the pitch and eximploder modules |
+| [Combine](#combine) | 10 | Everything that mixes the main input with the sidechain |
+| [Phase Vocoder](#phase-vocoder) | 9 | True-frequency versions of the pitch and exploder modules |
 | [Miscellaneous](#miscellaneous) | 5 | The ones that fit nowhere else |
 
-Remember that every module also has its own Gain, Wet and Frequency range controls in the
-[main window](/spectrumworx/manual/main-window/), and that almost every module parameter can be
-driven by [its own LFO](/spectrumworx/manual/lfo/).
+Every module also has its own **Gain**, **Wet** and **Frequency Range** controls in the
+[main window](/spectrumworx/manual/main-window/), and a **Bypass** switch on its strip. Every
+module parameter apart from Bypass can be driven by [its own LFO](/spectrumworx/manual/lfo/).
+
+Modules that read the sidechain say so below. To choose what feeds it, see
+[Sidechain source](/spectrumworx/manual/main-window/#sidechain-source).
 
 ## Pitch
 
 ### Pitch Shifter
 
-This module is as straightforward as it gets. It shifts the pitch of the incoming signal in
-semitones and cents. You can go anywhere between two octaves higher and two octaves lower than
-the original signal. It can also act upon a selected frequency range; any frequencies that fall
-outside of this range will not be affected. The selected band of frequencies is determined by
-the **Frequency range** slider located in the Main window.
+This module is as straightforward as it gets. It shifts the pitch of the incoming signal by up
+to two octaves up or down: **Coarse** in semitones (±24) and **Fine** in cents (±100). To shift
+only part of the spectrum, narrow the module's **Frequency Range**: frequencies outside it are not
+affected.
 
 ### Pitch Follower
 
-The main channel is pitch-shifted to the dominant frequency detected in the side channel (via
-**External audio** or via **Settings / Input mode**). The **Speed** parameter determines how
-quickly the pitch-shifting to the target frequency should be done, in order to provide a
-smoother result.
+Pitch Follower reads the sidechain. The main input is pitch-shifted to the dominant frequency
+detected in the sidechain. **Speed** sets how quickly it glides to the target pitch, from 0 to
+60 semitones per second, so you can make the result smoother.
 
 ### TuneWorx
 
-You know the sound: it's the classic Autotune effect. The main channel's pitch is detected and
-shifted to the nearest selected semitone. If all semitones are selected, you'll get a chromatic
-scale. Check out the Autotune subfolder in the Presets browser for some musical scale presets!
+You know the sound: it's the classic Autotune effect. The main input's pitch is detected and
+shifted to the nearest allowed semitone. **Key** sets the root of the scale, and the twelve
+switches **1** to **12** choose which semitones, counted from the key, are allowed. With all of
+them on, you get a chromatic scale. The Autotune bank in the preset browser has presets for a
+range of musical scales.
 
 ### Pitch Magnet
 
-This one forces the input channel pitch to the pitch selected with the **Target** knob. The
-**Strength** knob determines the speed with which to reach the target pitch.
+This one pulls the input's pitch toward the frequency set by **Target**, from 20 to 2000 Hz.
+**Strength** sets how fast it gets there, from 0 to 60 semitones per second.
 
 ### Sumo Pitch
 
-What happens when your channels are pitted against one another like Sumo wrestlers? The input
-signal and side channel are analyzed with the internal pitch detector. Both are then
-pitch-shifted towards each other and towards a center pitch. The speed of the shift is
-selectable with the **Speed** knob. After both signals have been shifted, they are blended
-together. The amount of blending is controlled with the **Blend** knob: when set to 0, only the
-main channel is output; a setting of 100% sends only the side channel to the output.
+What happens when your signals are pitted against one another like Sumo wrestlers? Sumo Pitch
+reads the sidechain. The main input and the sidechain are both analyzed with the internal pitch
+detector, then shifted toward each other and toward a center pitch. **Speed** sets how fast they
+shift. Afterwards they are blended together: at a **Blend** of 0% you hear only the main input,
+and at 100% only the sidechain.
 
 ### Pitch Spring
 
-This is a pitch oscillator. You can choose the **Depth** and **Period** (rate) of the
-oscillation. There is also a direction combo box where you can select how the "spring"
-oscillates:
+This is a pitch oscillator. **Depth** sets how far the pitch swings, up to 2400 cents, and
+**Period** how long one swing takes, from 10 ms to 10 seconds. **Direction** sets how the
+"spring" oscillates:
 
-- **Up** will cause the spring to oscillate between the incoming pitch and a positive (higher)
-  pitch determined by the Depth knob's setting.
-- **Down** will cause it to swing from the incoming pitch to a negative (lower) pitch as
-  determined by the Depth knob.
-- **Symmetric** will result in the pitch oscillating back and forth from a negative pitch,
-  through the original pitch of the incoming signal, and towards a positive pitch.
+- **Symmetric** swings the pitch back and forth from below the original, through it, to above
+  it.
+- **Up** swings between the original pitch and a higher one.
+- **Down** swings between the original pitch and a lower one.
 
 ### Octaver
 
-This is an octaver effect: it adds two (or just one) octaves onto the original signal. It can
-add an octave that is two octaves down or one octave down from the original signal (to turn your
-guitar into a bass, for example), or it can add two or one octave up from the original sound to
-achieve a kind of harmonizer effect (a 12 string guitar, for example). It can also mix down and
-up octaves. Each octave has a gain control, and both octaves share a common cut-off frequency to
-limit the operation to only the low-passed signal. Fun!
+This is an octaver: it adds one or two octaves to the original signal. **Octave 1** and
+**Octave 2** each choose an octave from two down to two up, and setting one to 0 turns it off.
+Adding an octave or two below turns a guitar into a bass, adding one above gives a 12-string
+guitar, and you can mix one down with one up. **Gain 1** and **Gain 2** set the level of each
+octave, and **Lowpass** sets a shared cutoff frequency, so that only the low end of the signal is
+transposed. Fun!
 
 ## Timbre
 
 ### Bandpass
 
-This is a simple bandpass filter with a variable range. An **Attenuation** knob controls how
-much of the signal is filtered. **Start frequency** and **Stop frequency** controls (located in
-the Main window) control the lower and upper range of the bandpass.
+A simple bandpass filter. The module's **Frequency Range** in the main window sets the band, and
+**Attenuation** sets how much the signal outside it is reduced, up to 60 dB.
 
 ### Bandstop
 
-A simple bandstop or "notch" filter. The user controls attenuation and the start and stop
-frequencies that will be suppressed. It's the exact opposite of the Bandpass module.
+A simple bandstop or "notch" filter, the exact opposite of Bandpass: the **Frequency Range** sets
+the band to suppress, and **Attenuation** how much.
 
 ### Ah-ah
 
-This is sort of like a wah-wah. It filters a region with a variable center frequency. You must
-use an LFO to modulate the **Center frequency** knob for the intended effect. We recommend an
-LFO with a period of 0.5 seconds and a range from 300 to 1300 Hz. **Width** determines the width
-of the moving region, and **Gain** controls how much gain is applied to it.
+This is something like a wah-wah. It filters a region around a variable center frequency. You
+need an LFO on **Center** for the intended effect. We recommend a period of 0.5 seconds and a
+range from 300 to 1300 Hz. **Width** sets the width of the moving region, and **Strength** how
+much it is boosted or cut, up to ±24 dB.
 
 ### Smoother
 
-Smooths the frequency spectrum of the incoming signal, causing it to lose sharpness and detail
-for a blurred image.
+Smooths the spectrum of the incoming signal, so it loses sharpness and detail for a blurred
+image. **Smoothness** sets how wide a stretch of the spectrum is averaged, from 0 to 2000 Hz.
 
 ### Sharper
 
-The opposite of the above module: this one sharpens the spectrum. The smoothed signal is
-subtracted from the original to arrive at the sharpened signal. The amount of sharpening is
-controlled by the **Sharpness** knob, which represents the length of the averaging filter in Hz.
-The sharpness is increased with the **Intensity** knob and then hard-limited with the **Limit**
-control to make it more stable.
+The opposite of Smoother: this one sharpens the spectrum, by subtracting a smoothed version of
+the signal from the original. **Sharpness** is the width of that smoothing in Hz. **Intensity**
+increases the sharpening, and **Limit** hard-limits it to keep it stable.
 
 ### Centroid
 
-Centroid is an adaptive, self-tuning bandpass filter which follows the center frequency with a
-controllable symmetric band curve (**Border slope**). The module determines the time-variable
-center frequency with different processing modes:
+Centroid is an adaptive, self-tuning bandpass filter that follows the center of the spectrum.
+**Filter Center** chooses how that center is found:
 
 - **Centroid** finds the weighted center frequency.
 - **Peak** finds the highest peak in the spectrum.
 - **Dominant** estimates the dominant pitch.
 
-Frequencies outside the **Bandwidth** region around the centroid frequency are removed; the rest
-inside the band is smoothed with the Border slope from center to borders.
+Frequencies outside the **Bandwidth** around that center are removed, and inside it the band is
+shaped by **Border Slope**, which falls off from the center toward the edges.
 
 ### Tonal
 
-This one lets through only highly tonal frequencies. First the module finds peaks in the
-spectrum, then it estimates the peak strength (how strong the peak is when compared to its
-neighbors), and if the strength is above the value determined by the **Peak strength** knob, and
-if the peak is stronger than that determined by the **Global threshold** or **Local threshold**
-settings, the peak will be passed through. The rest of the signal is attenuated by the
-**Attenuation** control.
+This one lets through only strongly tonal frequencies. The module finds the peaks in the
+spectrum and estimates how strong each one is compared to its neighbors. A peak passes through
+if its strength is above **Peak Strength**, and if it is louder than **Global Threshold** or
+**Local Threshold**. The rest of the signal is reduced by **Attenuation**.
 
 ### Atonal
 
-Similar to the Tonal module described above, but instead it attenuates the peaks and allows the
-non-peak components to pass through.
+The opposite of Tonal, with the same controls: it reduces the peaks and lets everything else
+through.
 
 ## Time
 
 ### Freeze
 
-A module with an attitude! Freeze is a time freezer: press the **Freeze** button and the
-incoming sound will freeze in its current state, and will stay that way until another **Freeze**
-or until it is sent back to normal state via the **Melt** button. The transition from one frozen
-state to the next, and from frozen to normal state, is controlled with the **Transition time**
-knob - this enables the transition to be smooth and gradual.
+A module with an attitude! Press **Freeze** and the sound freezes in its current state, and stays
+that way until you press **Freeze** again, or return it to normal with **Melt**. **Transition**
+sets how long each change takes, from one frozen state to the next or from frozen back to
+normal, up to 10 seconds, so it can be smooth and gradual.
 
 ### Slicer
 
 ![The Slicer module](./images/slicer-module.png)
 
-This is one of the coolest modules in the collection. It slices the signal into chunks that are
-alternated with one of three different options, defined by the combo box on the module's face:
+This is one of the coolest modules in the collection. It slices the signal into chunks, and
+alternates them with something else, chosen by **Slice Content**:
 
-- **Sample & Hold** fills the gaps with a "frozen" sample of the last frame from the main input
-  before the slice began.
-- **Silence**.
-- **Side channel** or external audio.
+- **Sample&Hold** fills the gaps with a frozen copy of the last frame before the slice began.
+- **Silence** fills them with silence.
+- **Sidechain** fills them with the sidechain, which makes Slicer read it.
 
-The **On time** knob determines the length of the main input slices (normal mode), and the
-**Slice time** knob controls the length of the silence, Sample & Hold or side channel slices.
-Some very cool effects can be obtained by using very small values.
+**On Time** sets the length of the chunks of main input, and **Slice Time** the length of the
+gaps, both from 10 to 1000 ms. Very short values give some very cool effects.
 
 ### Wobbler
 
-As you can probably guess, this module creates a sinusoidal-based "wobbling" sound by changing
-the amplitudes of the input frequencies. The **Amplitude** knob defines the intensity of the
-wobbling (or how much the sound seems to go up and down). An **Offset** parameter is provided so
-that you can shift the whole input down before the wobbling stage - it might therefore be
-advisable to start with a negative Offset value that reflects the positive setting of the
-Amplitude setting. The **Period** function defines the rate of wobbling.
+This module creates a sine-shaped "wobble" by changing the levels of the input frequencies.
+**Amplitude** sets how strong the wobble is, and **Period** how fast it goes. **Offset** shifts
+the whole input level down before the wobble, so it is a good idea to start with a negative
+Offset that mirrors the Amplitude setting.
 
 ### Reverser
 
-This one breaks the input down into chunks and reverses them. For instance, the name
-"SpectrumWorx" might be output as "cepSmurtxroW". There is only one parameter: **Chunk length**.
-You can achieve some supremely alien effects with this one. One warning note: Reverser
-introduces delay. However, that delay can actually be used to create some interest as well.
+This one breaks the input into chunks and plays each one backwards. The name "SpectrumWorx" might
+come out as "cepSmurtxroW". Its only control is **Chunk Size**, from 1 ms to 5 seconds. Reverser
+can produce some supremely alien effects. It also adds delay, but that delay can be put to good
+use as well.
 
 ### Imploder
 
-Imploder freezes incoming high amplitudes and introduces a slow decay towards the selected
-**Limit** level. Additionally, the frequency is gradually altered, controlled by the
-**Glissando** knob; glissandos are given in cents per second. **Decay** governs the time needed
-to decay from the current amplitude value down to the Limit value. Amplitudes lower than the
-**Gate** parameter are left untouched. Amplitudes are decayed until a higher signal is received
-at the input or until the Limit is reached.
+Imploder holds on to loud frequency components and lets them decay slowly toward the
+**Threshold** level, until a louder signal arrives at the input or the Threshold is reached.
+**Decay** sets the rate, as the time it would take to fall 120 dB, from 1 to 200 seconds.
+**Glissando** bends the frequency of the decaying components, in cents per second. Components
+quieter than **Gate** are left untouched.
 
 ### Exploder
 
-Pretty much the same idea found in the Imploder: this one also freezes amplitudes, but instead
-of introducing decay it ramps them up towards the **Limit**. Glissando is applied in the same
-way as it is in the Imploder. Amplitudes are ramped up until a louder signal is received at the
-input or until the Limit is reached. Amplitudes lower than the **Gate** parameter are left
-untouched.
+The same idea as Imploder, but instead of decaying, the held components swell up toward the
+**Threshold**, until a louder signal arrives or the Threshold is reached. **Growth** sets the rate,
+as the time it would take to rise 120 dB. **Glissando** and **Gate** work as they do in Imploder.
 
 ## Space
 
 ### Frecho
 
-This is a frequency domain echo that functions with pitch. The **Distance** control determines
-the perceived distance of the reflection; the minimum is set to 17 meters, resulting in 34
-meters for the sound to return to the signal's perceived source, simply because any less than
-that and we wouldn't have echo but reverberation. **Absorption** controls how much of the sound
-is absorbed and how much is reflected back.
+A frequency domain echo, with pitch shifting. **Distance** sets how far away the reflecting
+surface seems to be. The minimum is 17 meters, a 34 meter round trip, because any closer and the
+reflection would no longer be heard as an echo. **Absorption** sets how much of the sound is
+absorbed rather than reflected back.
 
-Using the **Pitch** function you can pitch-shift each echoed sound, and that is precisely what
-Frecho is all about! The values are given as semitones per echo. The **Mix** knob controls how
-much of the original sound is heard as compared to the echoes: a setting of 0 provides no echo,
-while a value of 100 provides only the echo.
+**Pitch** shifts the echoes as they repeat, in semitones per second, and that is what Frecho is
+all about. Use the module's **Wet** to set the balance between the original sound and the
+echoes.
 
 ### Frevcho
 
-Similar to Frecho, but the echoes are reversed! The controls are the same as in Frecho, but the
-sound is quite unique and different.
+Like Frecho, but the echoes are reversed! The controls are the same as Frecho's, but the sound is
+quite different.
 
 ### Freqverb
 
-Similar to Frecho, but this time it is a frequency domain reverb, with an ability to pitch-shift
-every single reverberation. In other words, there are so many echoes in such a short time period
-that our ears can't differentiate between them.
+Like Frecho, but a frequency domain reverb: so many echoes in such a short time that our ears
+can't tell them apart. Every reflection can be pitch-shifted.
 
-The **Life time** function governs how long the sound reverberates. The longer the setting, the
-more sound builds up - it can even be driven into saturation! The **Room size** parameter is
-similar to the Absorption function in Frecho, and controls how much attenuation is applied to
-each reflection. **Pitch** functions the same as it does in Frecho: each reverberation can be
-pitch shifted, and once again the values are given as semitones per echo. The **Mix** knob
-controls the ratio of affected and unaffected signal.
+**Lifetime** sets how long the sound reverberates, from 0.1 to 20 seconds. The longer it is, the
+more the sound builds up, and it can even be driven into saturation. **Size** sets how much each
+reflection is attenuated, much like Absorption in Frecho. **Pitch** shifts the reverberation, in
+semitones per second, as in Frecho. **Damping** sets how much of the high frequencies is absorbed.
+Use the module's **Wet** to set the balance between the dry and reverberated sound.
 
 ## Phase
 
 ### Robotizer
 
-Produces a classic robotic effect in the usual manner: by flattening the phase of the signal.
-Don't forget that you can adjust the desired start and stop frequencies, wetness and gain via
-the three controls in the Main window! Effects run the gamut from pseudo-vocoder effects to
-unusual phase-cancellation filtering.
+The classic robot effect, made in the usual way: by flattening the phase of the signal. It has no
+controls of its own, so use the module's **Frequency Range**, **Wet** and **Gain**. Results range
+from pseudo-vocoder effects to unusual phase-cancellation filtering.
 
 ### Whisperer
 
-This one provides a sort of whispering effect by randomizing the phases. Note: you'll need a
-short frame size for proper operation.
+A whispering effect, made by randomizing the phases. It needs a short FFT size to work properly.
 
 ### Phasevolution
 
-This one creates an accelerated change in phase over time, which results in a sort of pulsating
-pitch effect. As with the Whisperer, this one demands a short frame size for proper operation.
-It also works better on signals with lots of clear harmonics. The **Period** knob controls the
-rate at which the phase comes full circle.
+Changes the phase at an accelerating rate over time, which gives a pulsating pitch effect. Like
+Whisperer, it needs a short FFT size, and it works best on signals with lots of clear harmonics.
+**Period** sets how long the phase takes to come full circle.
 
 ### Phlip
 
-As you might guess, this module flips the phase, but don't confuse it with the "flip" button on
-your mixing console - this one creates some pretty unusual effects! The effect is quite
-variable, depending very much on the harmonic content of the incoming signal. Odd harmonics tend
-to result in a more dissonant sound, while even harmonics are more consonant and pleasant to the
-ear. Also, the shorter the frame size, the more audible the effect will be.
+This module flips the phase, but don't confuse it with the phase switch on your mixing console:
+it can create some pretty unusual effects. **Target Harmonics** chooses which harmonics are
+flipped: **All**, **Even** or **Odd**. The result depends a lot on the harmonic content of the
+signal. Odd harmonics tend to sound more dissonant, and even harmonics more consonant. The shorter
+the FFT size, the more audible the effect.
 
 ## Loudness
 
 ### Gain
 
-Really, this is just a simple gain function. Try it with a selected frequency range, as
-determined by the Start and Stop frequency slider - and randomize this fellow with an LFO!
+Simply gain, set with the module's **Gain**. Try it on a narrow **Frequency Range**, and then
+randomize the range with an LFO!
 
 ### Exaggerator
 
-With its single knob, the Exaggerator is a deceptively simple-looking module. However, the
-results are anything but standard! Exaggerator applies an exponential function to magnitudes,
-emphasizing or suppressing peaks. The **Intensity** knob is bipolar, with no effect when set to
-the 12 o'clock position. If a positive setting is dialed in, the higher the amplitude of the
-incoming signal the more it will be amplified. If a negative setting is selected, the higher the
-amplitude of the incoming signal the more it will be suppressed.
+A deceptively simple-looking module, with a single knob, and results that are anything but
+standard. Exaggerator raises the levels in the spectrum to a power, emphasizing or suppressing
+the peaks. **Intensity** is bipolar, and does nothing at its center. Turned up, the louder a
+component is, the more it is boosted. Turned down, the louder it is, the more it is suppressed.
 
 ### Denoiser
 
-This effect applies the standard de-noising formula. SpectrumWorx's algorithm uses the side
-channel input as a noise footprint, or a sum of main and side channel. The main channel will be
-attenuated when the side channel contains noise (in the latter case). The **Amount** knob
-controls the intensity of the de-noising algorithm.
+This one applies the standard denoising formula. **Noise Fingerprint** chooses what it takes as
+the noise:
+
+- **Main** (the default) uses the main input itself.
+- **Sidechain** uses the sidechain, which then has to contain the noise.
+- **Average** uses the average of the main input and the sidechain.
+
+With **Sidechain** or **Average**, Denoiser reads the sidechain. **Amount** sets how strongly the
+noise is removed.
 
 ### Quiet Boost
 
-This module boosts low gain components. It amplifies signal below the desired **Threshold**,
-working as a sort of expander in the time domain. The **Ratio** of expansion can be selected,
-and there's a **Noise threshold** control - the module won't boost anything below this
-threshold, because we don't want to boost all the noise!
+Boosts quiet components of the spectrum. Each frequency component below **Threshold** is
+expanded, at the chosen **Ratio**. Anything below **Noise Gate** is left alone, so the noise isn't
+boosted along with everything else.
 
 ### Freqnamics
 
-Freqnamics provides dynamics processing in the frequency domain, just like the Quiet Boost
-module described above, except this one compresses rather than expands. Freqnamics acts as both
-a limiter and a noise gate. Use the **Limiter** knob to set the threshold of the hard limiter,
-and the **Noise gate** knob to set the threshold of the noise gate.
+Dynamics processing in the frequency domain, like Quiet Boost, except this one compresses rather
+than expands. It is both a limiter and a noise gate: **Limiter** sets the threshold of the hard
+limiter, and **Noise Gate** the threshold of the gate.
 
 ## Combine
 
-Every module on this page mixes the main input with a side channel, which you supply either by
-loading a file into the [External audio](/spectrumworx/manual/main-window/) area or by routing a
-side chain from your host.
+Every module in this category reads the sidechain, and combines it with the main input.
 
 ### Talking Wind
 
-This is a classic vocoding effect, but with a SpectrumWorx twist! As you probably already know,
-vocoding uses the frequency spectrum and amplitude of one signal (the modulator) to modulate
-another (the carrier). Often a human voice will be used as the modulator and then applied to a
-sound such as white noise to produce the familiar "talking wind" effect.
+The classic vocoder effect, with a SpectrumWorx twist! A vocoder uses the spectrum of one signal,
+the modulator, to shape another, the carrier. The modulator is often a voice, and a carrier such
+as white noise gives the familiar "talking wind" effect. Here, the modulator is the main input
+and the carrier is the sidechain.
 
-The Talking Wind module offers a handful of controls. The **Envelope border** knob controls the
-perceived smoothness of the modulator. An **Envelope gain** knob can be used to add some gain to
-the envelope to amplify the effect. The **Gain** knob is provided to tame the final output,
-since it can often become quite loud. The carrier is loaded as an external audio file or fed
-into a side channel input; the modulator is passed through the main input.
+**Env Border** sets how smooth the modulator's envelope is, and **Env Gain** adds gain to the
+envelope to strengthen the effect. The output can get quite loud, so tame it with the module's
+**Gain**.
 
 ### Convolver
 
-A multi-effect: a convolution reverb or a vocoder, depending on the **Phase** parameter! If
-Phase is set to **Sum**, this is in fact a convolution reverb, where the impulse response can
-only be as long as the frame size. The IR is fed via external audio.
+A convolution reverb or a vocoder, depending on its **Phase** setting! The impulse response (IR)
+comes from the sidechain, and can only be as long as the FFT size.
 
-Convolver has two basic ways of operation, triggered and continuous. The triggered option grabs
-the IR exactly at the time frames when the **Grab IR** button is pressed - this should be LFO
-controlled! The IR is then constantly convolved with the input signal, until the button is
-pressed again. In continuous mode the IRs are constantly taken from external audio, so every
-frame ends up with a different IR, which produces pretty chaotic results.
+**Type** chooses how the IR is taken:
 
-The **Phase** parameter controls what happens with the main and side channel phases. If **Sum**
-is selected, phases are added, representing a "normal" convolution. If **Side** is selected,
-phases are taken from the side channel, enabling a vocoding effect. The third option takes
-phases from the main channel, which is also a vocoding effect, but this time the main channel
-becomes the carrier.
+- **Triggered** takes it whenever you press **Grab IR**, and keeps convolving the input with it
+  until the next press. Try putting an LFO on Grab IR.
+- **Continuous** takes a new IR from the sidechain all the time, so every frame has a different
+  one, which gives pretty chaotic results.
+
+**Phase** chooses where the phases come from:
+
+- **Sum** adds the main and sidechain phases, which is a normal convolution, and gives a
+  convolution reverb.
+- **Sidechain** takes the phases from the sidechain, which gives a vocoder effect.
+- **Main** takes them from the main input, which is also a vocoder, but with the main input as
+  the carrier.
 
 ### Ethereal
 
-This is a strange one! It compares the side channel signal with that of the main channel, and it
-replaces the main signal with the side signal if certain conditions are met (main minus side
-greater than or less than a **Threshold**). It can replace magnitudes or phases, or both.
+This is a strange one! It compares the sidechain with the main input, and replaces the main input
+with the sidechain wherever the **Swap Condition** is met: **Main - Side > Threshold** or
+**Main - Side < Threshold**. **Threshold** runs from -30 to +30 dB, and **Target** chooses whether
+the magnitudes, the phases or both are replaced.
 
 ### Vaxateer
 
-Like Ethereal, this is another module that provides conditional replacement of the main signal
-with that of the side channel. It works by calculating the RMS value (Root Mean Square) of the
-target signal - which can be the main or side channel - and then, if the **Swap condition** is
-satisfied, replaces the main signal with the side channel content. There are eight available
-swap conditions, selectable via a combo box.
+Like Ethereal, this one replaces the main input with the sidechain when a condition is met. It
+measures the RMS level of the signal chosen by **RMS Target**, main or sidechain, and replaces the
+main signal with the sidechain when the **Swap Condition** is satisfied. There are eight
+conditions, from **Main: >Threshold >Sidechain** to **Sidechain: \<Threshold \<Main**, each
+comparing one signal with the **Threshold** and with the other signal.
 
 ### Shapeless
 
-An interesting effect that transfers the frequency "shape" from the side channel to the signal
-passing through the main input. A **Shape width** parameter regulates the coarseness of the
-shape estimators.
+Transfers the spectral shape of the sidechain onto the main input. **Width** sets how coarse the
+estimate of that shape is.
 
 ### Colorifer
 
-This one also transfers the frequency shape from the side channel to the signal arriving through
-the main input. It calculates main divided by side over the selected band width, and then
-applies this "color" to the main channel. There is an option to also replace the phase of the
-main channel with that from the side. This produces some extremely bizarre and inspiring
-effects - for the experimentally minded among you!
+This one also transfers the spectral shape of the sidechain onto the main input. Band by band, it
+divides the sidechain's spectrum by the main input's, and applies the result, the "color", to the
+main input. **Width** sets the width of the bands. **Preprocess** can transform both spectra
+before they are compared: **None**, **Square root**, **Square** or **Exponent**. With **Replace
+Phase** on, the main input's phase is replaced with the sidechain's as well. This gives some
+extremely bizarre and inspiring effects, for the experimentally minded among you!
 
 ### Merger
 
-This effect provides conditional combinations of the main signal with that of the side channel.
-It copies the side channel to the main channel if the selected conditions are met, and depending
-on the **Threshold** setting. The conditions are available in the combo box.
+Copies the sidechain into the main input where a condition is met. **Condition** offers six:
+**Main > Sidechain**, **Sidechain > Main**, **Main > Threshold**, **Sidechain > Threshold**,
+**Main < Threshold** and **Sidechain < Threshold**. **Threshold** sets the level the last four
+compare against.
 
 ### Blender
 
-Provides linear blending of two channels. In the modules above, some frequencies in the main
-channel were replaced with side channel frequencies; in the Blender, all frequencies are instead
-combined. The **Amount** knob controls how much of each channel is sent to the output. A setting
-of 0 results in only the main channel passing through, 50 means both channels are equally
-considered, and 100 results in only the side channel material being heard.
+Blends the two signals linearly. The modules above replace some frequencies of the main input with
+the sidechain, but Blender combines all of them. **Amount** sets the balance: at 0% only the main
+input comes through, at 50% both equally, and at 100% only the sidechain.
 
 ### Inserter
 
-We're getting pretty esoteric here! This module inserts a band of frequency bins from the side
-channel into the main channel. The **Source** value is the position (given in percentages) from
-where the spectrum is copied. The **Destination** is the target position in the main channel's
-spectrum. The **Size** knob controls how much of the spectrum is copied.
-
-"bw%" refers to bandwidth percentage. For example, if a signal is sampled at 44100 Hz then 50%
-would be half the spectrum, which is half of the highest frequency (22050 Hz) - so 50% would be
-11025 Hz. You can select whether magnitudes, phases or both will be copied.
+We're getting pretty esoteric here! This module copies a band of the sidechain's spectrum into the
+main input. **Source** is where in the sidechain's spectrum the band is taken from, and
+**Destination** where in the main input's spectrum it goes. **Size** sets how wide the band is.
+All three are percentages of the spectrum: at a 44.1 kHz sample rate, the spectrum reaches
+22050 Hz, so 50% is 11025 Hz. **Target** chooses whether the magnitudes, the phases or both are
+copied.
 
 ### Burrito
 
-The Burrito module copies the side channel to the main channel from random locations. The
-**Range period** parameter controls how often it will randomly change positions. The **Target
-range** value defines how many locations are to be replaced, or added if **Sum** is selected in
-the combo box.
+Copies the sidechain into the main input at random places in the spectrum. **Period** sets how
+often the places change, and **Target Range** how much of the spectrum is affected. **Target
+Creation** chooses whether the sidechain **Replace**s the main input there or is added to it
+(**Sum**). **SC Gain** sets the level of the sidechain, from -24 to +24 dB.
 
 ## Phase Vocoder
 
-All of these are special versions of modules that also appear in other categories. However,
-Phase Vocoder modules operate differently under the hood.
+All of these are special versions of modules from other categories, which work differently under
+the hood.
 
-"PV" stands for "Phase Vocoder", but you should not confuse this with the familiar sort of
-"robot voice" vocoder - though it should be obvious that SpectrumWorx can provide all manner of
-robotic voices. Normally, SpectrumWorx draws upon Fourier transform algorithms to work its magic
-in the frequency domain. The Fourier transform is used to transform time samples to the
-frequency domain, so we end up with various amplitudes and phases of the resulting sine waves -
-but the sine waves produced by the Fourier transform are only approximations; they don't
-represent the "true" frequencies present in the input signal.
+"PV" stands for "phase vocoder". Don't confuse it with the familiar "robot voice" vocoder, though
+SpectrumWorx can certainly make those too. SpectrumWorx normally uses the Fourier transform, which
+turns the signal into the amplitudes and phases of a set of sine waves. But those sine waves are
+only approximations, and don't represent the "true" frequencies in the signal.
 
-Phase vocoding, on the other hand, can be used to find the true frequencies. After the true
-frequencies are found, we can manipulate amplitudes and frequencies rather than simply
-amplitudes and phases. This opens up new territory for effects processing. For example, accurate
-pitch shifting is possible since we know the true frequencies.
+A phase vocoder can find the true frequencies. Once they are found, the modules can work on
+amplitudes and frequencies, rather than amplitudes and phases. That opens up new territory: for
+example, pitch shifting becomes more accurate, since the true frequencies are known.
 
 ### To PV and From PV
 
-**To PV** and **From PV** are the pair of modules that enter and leave the phase vocoder domain.
-Modules placed between them in the bank operate on true frequencies rather than on magnitude and
-phase.
+**To PV** and **From PV** enter and leave the phase vocoder domain. Modules between them in the
+bank work on true frequencies rather than on phases.
+
+The phase vocoder modules below expect to sit between To PV and From PV, and leave the analysis
+and resynthesis to those two. That makes a chain of several of them much cheaper on the CPU than
+the same chain of their regular versions, each of which runs a phase vocoder of its own.
 
 ### The variants
 
-The remaining seven modules are the phase vocoder versions of modules documented elsewhere in
-this manual. Their controls are the same, so those descriptions are not repeated here:
+The other seven modules are the phase vocoder versions of modules described elsewhere on this
+page. Their controls are the same, so their descriptions are not repeated here:
 
-- **Pitch Shifter (PV)** - see [Pitch Shifter](#pitch)
-- **Pitch Follower (PV)** - see [Pitch Follower](#pitch)
-- **TuneWorx (PV)** - see [TuneWorx](#pitch)
-- **Pitch Magnet (PV)** - see [Pitch Magnet](#pitch)
-- **Pitch Spring (PV)** - see [Pitch Spring](#pitch)
-- **Imploder (PV)** - see [Imploder](#time)
-- **Exploder (PV)** - see [Exploder](#time)
+- **Pitch Shifter (PV)** - see [Pitch Shifter](#pitch-shifter)
+- **Pitch Follower (PV)** - see [Pitch Follower](#pitch-follower). Like Pitch Follower, it reads
+  the sidechain.
+- **TuneWorx (PV)** - see [TuneWorx](#tuneworx)
+- **Pitch Magnet (PV)** - see [Pitch Magnet](#pitch-magnet)
+- **Pitch Spring (PV)** - see [Pitch Spring](#pitch-spring)
+- **Imploder (PV)** - see [Imploder](#imploder)
+- **Exploder (PV)** - see [Exploder](#exploder)
 
-Many modules that are not designed to work in the phase vocoder domain can provide some
-surprising results when used in it, so experiment - but proceed with caution!
+Many modules that are not designed for the phase vocoder domain give surprising results inside
+it, so experiment, but proceed with caution!
 
 ## Miscellaneous
 
 ### Armonizer
 
-A familiar pitch harmonizer like that found on the Eventide Clockworks devices, this module adds
-a pitch-shifted copy of an incoming signal to the original. Use the **Interval** knob to select
-how many semitones to shift the signal. The **Blend amount** knob controls the blending of
-original and shifted signals.
+A pitch harmonizer, like the ones on Eventide's Clockworks devices. It adds a pitch-shifted copy
+of the signal to the original. **Interval** sets the shift, up to two octaves up or down in
+semitones. Set the balance between the original and the shifted copy with the module's **Wet**.
 
 ### Slew Limiter
 
-Limits the speed of the change of magnitudes. It's kind of like the familiar slew limiter in the
-time domain (used to create portamento), but here it's in the frequency domain of course! As
-with any slew limiter, you can select the direction of the slew using the combo box, and the
-**Slew rate** itself.
+Limits how fast the levels in the spectrum can change. It is like a slew limiter in the time
+domain, used to create portamento, but working on the spectrum. **Rate** sets the fastest change
+allowed, in dB per second, and **Direction** whether it limits rising levels, falling levels or
+both: **Rise & Fall**, **Rise** or **Fall**.
 
-Note: if the signal is silent at the beginning and then abruptly rises, it might take some time
-for the slew to produce a sound - if the slew rate is short, the signal will climb slowly from
-silence to the target frequency.
+At a low rate, a sound that starts abruptly after silence takes a while to be heard, as its level
+climbs slowly up from nothing.
 
 ### Shifter
 
-This module shifts frequency bins along the frequency axis to produce unusual clangorous and
-metallic effects. You can control the **Target** (whether you want to shift only magnitudes,
-only phases, or both), the amount of shift with the **Offset** knob (in %bw, percentage of the
-bandwidth), and use the **Tail** combo box to determine what shall be done with the tail data.
+This module shifts the frequency components along the spectrum, for unusual clangorous and
+metallic effects. **Target** chooses whether the magnitudes, the phases or both are shifted, and
+**Offset** sets how far, as a percentage of the spectrum (up to ±10%). **Tail** chooses what
+fills the space the shift leaves behind.
 
-An example from the factory floor: if your input is, say, "ABCDEFGHIJKLMN" and is shifted by
-three places, then **Leave** will produce `ABCABCDEFGHI`, **Clear** will produce `000ABCDEFGHI`
-and **Circular** will produce `JKLABCDEFGHI`.
+An example from the factory floor: with an input of "ABCDEFGHIJKL", shifted by three places,
+**Leave** produces `ABCABCDEFGHI`, **Clear** produces `000ABCDEFGHI` and **Circular** produces
+`JKLABCDEFGHI`.
 
-Note: in some cases Shifter will produce silent output due to sinusoids cancelling out at some
-shift ranges. This happens only when both magnitudes and phases are shifted, and depends very
-much on the engine settings (Overlap and Window type).
+In some cases Shifter produces silence, because the shifted sine waves cancel each other out at
+some offsets. This only happens when both magnitudes and phases are shifted, and depends very much
+on the engine settings, the overlap factor and window type in particular.
 
 ### Swappah
 
-Swaps the three frequency bands determined by the band borders. Swap order is determined by the
-**Swap order** combo box selection. For example, "High Low Mid" copies the high to low, mid to
-high, and low to mid.
+Splits the spectrum into three bands and swaps them around. **Low \<> Mid** and **Mid \<> High**
+set the borders between the bands, as percentages of the spectrum. **Swap Order** chooses one of
+five orders. For example, **High - Low - Mid** copies the high band to the low one, the low to the
+middle and the middle to the high. **Target** chooses whether the magnitudes, the phases or both
+are swapped.
 
 ### Quantizer
 
-This quantizes the spectrum. The range is cut into bands of a given width, and all frequencies
-in any region will have the same amplitude, determined by the first frequency component in that
-band. The **Origami** knob allows frequency components to differ from the first one, but to
-linearly ascend towards the end of the band.
+Quantizes the spectrum. It is cut into bands, whose width is set by **Width**, and every
+frequency in a band takes the level of the first component in it. **Origami** lets the
+components depart from that level, rising in a straight line toward the end of the band.

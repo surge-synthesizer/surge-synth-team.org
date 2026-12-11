@@ -16,12 +16,12 @@ When you play a note, oscillators generate waveforms and send them to the mixer.
 
 #### Oscillators
 
-To display an oscillator for editing, select **Oscillator** buttons **1**, **2**, or **3**.
+To display an oscillator for editing, click **Oscillator** buttons **1**, **2**, or **3**.
 If the oscillator is muted in the [mixer](#mixer), the waveform displays dimmed.
 
-To copy an oscillator, right-click **1**, **2**, or **3**, then select **Copy** or **Copy with modulation** from the context menu.
+To copy an oscillator, right click **1**, **2**, or **3**, then select **Copy** or **Copy with modulation**.
 
-To change [oscillator algorithm](/surge-xt/manual-nightly/technical-reference/#oscillator-algorithms), select the drop-down list at the bottom-right of the oscillator area:
+To change [oscillator algorithm](/surge-xt/manual-nightly/technical-reference/#oscillator-algorithms), click the dropdown list at the bottom right of the oscillator area:
 
 - Classic
 - Modern
@@ -36,55 +36,60 @@ To change [oscillator algorithm](/surge-xt/manual-nightly/technical-reference/#o
 - S&H Noise
 - Audio Input.
 
-To select a wavetable with **Wavetable** or **Window** oscillators, select the wavetable name or its arrow buttons, or
-you can right-click to select within the current wavetable category.
+To select a wavetable with **Wavetable** or **Window** oscillators, click the wavetable name or its arrow buttons, or
+you can right click to select within the current wavetable category. When the wavetable name has keyboard focus,
+the up and down arrow keys step through the wavetables.
+
+The waveform display above the wavetable name can show the wavetable in 2D or 3D. Click the display to switch
+between the two, or right click and choose <oscase>Switch to 3D Display</oscase> (<oscase>Switch to 2D Display</oscase> while the 3D view
+is shown). Surge XT remembers your choice for all Wavetable and Window oscillators.
 
 ###### Wavetables and Samples
 
 **Wavetable** and **Window** oscillators can load an ordinary audio file and play it as a sample, rather than
-slicing it into wavetable frames. Right-click the waveform display to choose:
+slicing it into wavetable frames. Right click the waveform display to choose:
 
--   **Play as Wavetable** - The frames of the file are treated as a wavetable and swept through with the **Morph** parameter.
+-   <oscase>Play as Wavetable</oscase> - The frames of the file are treated as a wavetable and swept through with the **Morph** parameter.
 
--   **Play as Oneshot Sample** - The file is played through fully, then stops.
+-   <oscase>Play as Oneshot Sample</oscase> - The file is played through fully, then stops.
 
--   **Play as Looped Sample** - The file is played through fully and looped.
+-   <oscase>Play as Looped Sample</oscase> - The file is played through fully and looped.
 
 The same menu lets you change the geometry of a loaded file at runtime, which is useful when Surge XT has guessed wrong
 about how a file should be sliced (usually with files that don't contain any wavetable-related metadata):
 
 -   **Number of Frames: _n_** - Type in how many frames the file should be divided into.
 
--   **Frame Length: _n_ samples** - Choose the length of each frame, from 32 up to 4096 samples.
+-   **Frame Length: _n_ samples** - Sets the length of each frame, from 32 up to 4096 samples.
 
 Note that when playing the loaded audio file as a sample, the **Morph** parameter sets the sample start point
 instead of selecting a wavetable frame.
 
-Once a wavetable is loaded, you can also export it using the wavetable selection bar. The **Export Wavetable**
+Once a wavetable is loaded, you can also export it using the wavetable selection bar. The <oscase>Export Wavetable</oscase>
 submenu offers five targets:
 
--   **Export as .wav...** - A plain WAV file.
--   **Export as .wt...** - Surge's own `.wt` format, which is the same format Bitwig Studio uses.
--   **Export Frames as .wav...** - Each frame as a separate WAV file.
--   **Export for Serum...**
--   **Export for VCV Rack...**
+-   **Export as .wav…** - A plain WAV file.
+-   **Export as .wt…** - Surge XT's own `.wt` format, which is the same format Bitwig Studio uses.
+-   <oscase>Export Frames as .wav…</oscase> - Each frame as a separate WAV file.
+-   **Export for Serum…**
+-   **Export for VCV Rack…**
 
-If the oscillator is carrying a wavetable script, a **Save as .wtscript...** entry appears as well.
-The same menu holds **Rename Wavetable...** and **Refresh Wavetable List**.
+If the oscillator is carrying a wavetable script, a **Save as .wtscript…** entry appears as well.
+The same menu holds <oscase>Rename Wavetable…</oscase> and <oscase>Refresh Wavetable List</oscase>.
 
 ###### Wavetable Playback Mode
 
 Surge XT 1.4 changed how the Wavetable oscillator reads its wavetable. The new behavior is the default, and all
-factory template patches use it. The previous behavior is kept as **Legacy Mode**, available by right-clicking the
+factory template patches use it. The previous behavior is kept as <oscase>Legacy Mode</oscase>, available by right clicking the
 **Morph** slider. Existing patches and DAW projects keep sounding as they did. See [Wavetable](/surge-xt/manual-nightly/technical-reference/#wavetable)
 in the Technical Reference for differs between the two modes.
 
-The Wavetable oscillator's **Unison Voices** parameter also contains an additional option in its right-click context menu.
+The Wavetable oscillator's **Unison Voices** parameter also contains an additional option in its context menu.
 This option is also available from the `PLAYBACK` section of the oscillator display:
 
--   **Unison Voices** - The default behavior, as with every other oscillator type.
+-   <oscase>Unison Voices</oscase> - The default behavior, as with every other oscillator type.
 
--   **Sample Loop Count** - The parameter sets how many times a sample loops.
+-   <oscase>Sample Loop Count</oscase> - The parameter sets how many times a sample loops.
 
 Patches saved before Surge XT 1.4 are migrated so that they retain their sound and behavior.
 
@@ -92,25 +97,25 @@ Patches saved before Surge XT 1.4 are migrated so that they retain their sound a
 
 **Pitch & Octave** control the pitch for the oscillator.
 
-To extend the range of the **Pitch** control, select **Extend Range** from the context menu.
+To extend the range of the **Pitch** control, select <oscase>Extend Range</oscase> from its context menu.
 
-To select a pitch offset in Hz, instead of a semitone (note degree) offset, select **Absolute** from the context menu.
+To set a pitch offset in Hz, instead of a semitone (note degree) offset, select **Absolute** from its context menu.
 
 ##### Keytrack
 
-To toggle key tracking for the oscillator, select or unselect **Keytrack**.
+To toggle keytracking for the oscillator, click the **Keytrack** button.
 When unselected, the oscillator plays at a fixed pitch that is the same for all notes.
 
-To toggle key tracking for all oscillators, right-click **Keytrack** then select **Enable Keytrack For All Oscillators** or
-**Disable keytrack for all oscillators**.
+To toggle keytracking for all oscillators, right click the **Keytrack** button, then select <oscase>Enable Keytrack for All Oscillators</oscase>.
+The option will change its name depending on the toggle state.
 
 ##### Retrigger
 
-To toggle retriggering for the oscillator, select or unselect **Retrigger**.
+To toggle retriggering for the oscillator, click the **Retrigger** button.
 When active, each voice starts with the oscillator and all its unison voices at the same phase position.
 
-To toggle retriggering for all oscillators, right-click **Retrigger** then select **Enable Retrigger For All Oscillators** or
-**Disable Retrigger For All Oscillators**.
+To toggle retriggering for all oscillators, right click the **Retrigger** button, then select <oscase>Enable Retrigger for All Oscillators</oscase>.
+The option will change its name depending on the toggle state.
 
 **Hint**:
 When you enable **Retrigger**, each note onset sounds more consistent or 'snappy'.
@@ -135,8 +140,8 @@ The mixer controls six channels, and a **Pre-filter Gain**:
 
 Surge XT uses 'digital ring modulation', multiplying the raw output of two oscillators.
 
-To choose a ring modulation mode, right-click a slider, and select **Ring Modulation**,
-**Continuous XOR**, or **Scale-Invariant Linear Modulation** types 1 to 9.
+To choose a ring modulation mode, right click one of the Ring Modulation sliders and select <oscase>Ring Modulation</oscase>,
+**Continuous XOR**, or <oscase>Scale-Invariant Linear Modulation</oscase> types 1 to 9.
 
 You can also [apply ring modulation to the pair of filter outputs](#filter-controls) with **Filter Configuration** > **Ring**.
 
@@ -144,15 +149,15 @@ You can also [apply ring modulation to the pair of filter outputs](#filter-contr
 
 To change gain for a channel, move its [slider](/surge-xt/manual-nightly/user-interface-basics/#sliders-and-controls).
 
-To mute a channel, select **M**. Select again to unmute.
+To mute a channel, click **M**. Click again to unmute.
 
-To mute a channel and unmute the other channels, hold Ctrl/Command and select **M**.
+To mute a channel and unmute the other channels, hold <kbd>Ctrl</kbd> and click the **M** button.
 
-To solo a channel, select **S**. Select **S** again to unsolo. If any channel has solo enabled, then the mixer ignores all mutes.
+To solo a channel, click **S**. Click **S** again to unsolo. If any channel has solo enabled, then the mixer ignores all mutes.
 
-To solo a channel and unsolo the other channels, hold Ctrl/Command and select **S**.
+To solo a channel and unsolo the other channels, hold <kbd>Ctrl</kbd> and click the **S** button.
 
-To select which filters a channel routes to, select from the group of three boxes:
+To select which filters a channel routes to, click the group of three boxes below the **M**/**S** buttons:
 
 - **Left** routes the channel output to filter 1.
 - **Center** routes the channel output to filters 1 and 2.
@@ -163,7 +168,7 @@ See also: [filter configuration](#filter-configuration).
 #### <a name="other-sound-generation-parameters"></a>Scene Pitch and Octave
 
 To offset the pitch of the scene, move the **Pitch** slider.
-To offset the pitch of the scene by whole octaves, select a **Scene** **Octave** from -3 to +3.
+To offset the pitch of the scene by whole octaves, select a **Scene Octave** from -3 to +3.
 
 **Note**: Scene pitch parameters add to keytrack values used by **Filter 1 Keytrack**, **Filter 2 Keytrack**, and to the **Keytrack** modulation source.
 
@@ -175,21 +180,21 @@ period of the current scale instead, which is what you usually want in a non-oct
 
 To change the time for pitch to change from one note to the next, move the **Portamento** slider.
 
-From the **Portamento** context menu:
+From the **Portamento** slider's context menu:
 
-- To sync portamento time with the tempo, select **Tempo Sync**.
-- To make portamento change pitch at a constant rate, enable **Constant rate**. Portamento is then the time to move over one octave. When **Constant rate** is disabled, portamento time is the same for all notes.
+- To sync portamento time with the tempo, select <oscase>Tempo Sync</oscase>.
+- To make portamento change pitch at a constant rate, enable <oscase>Constant Rate</oscase>. Portamento is then the time to move over one octave. When <oscase>Constant Rate</oscase> is disabled, portamento time is the same for all notes.
 - To quantize portamento to pitch degrees (semitones), enable **Glissando**.
-- To retrigger [envelope generators](#envelope-generators) (FEG and AEG) as pitch crosses scale degrees, enable **Retrigger at scale degrees**.
-- To change the portamento curve, select **Curve options**, then **Logarithmic**, **Linear** (default) or **Exponential**.
+- To retrigger [envelope generators](#envelope-generators) (FEG and AEG) as pitch crosses scale degrees, enable <oscase>Retrigger at Scale Degrees</oscase>.
+- To change the portamento curve, select **Logarithmic**, **Linear** (default) or **Exponential** under **CURVE** in its context menu.
 
 #### <a name="osc-drift"></a>Oscillator Drift
 
 To independently vary the pitch of all oscillators and their unison voices, enable **Osc Drift**.
 
-To also randomize the pitch at the very start of the note, right-click and enable **Randomize initial drift phase**.
+To also randomize the pitch at the very start of the note, right click and enable **Randomize initial drift phase**.
 
-#### Noise color
+#### Noise Color
 
 To shape the timbre of the noise generator, move the **Noise Color** slider:
 
@@ -197,7 +202,7 @@ To shape the timbre of the noise generator, move the **Noise Color** slider:
 - White noise in the middle
 - High frequencies to the right.
 
-Right-clicking the slider offers a `NOISE GENERATOR TYPE` section with two choices:
+Right clicking the slider offers a `NOISE GENERATOR TYPE` section with two choices:
 
 - **Tilt Filter** - A tilt filter based noise generator, new in Surge XT 1.4 and the default for new patches.
 - **Legacy (&lt;XT 1.4)** - Preserves the sound of the noise generator as it was before Surge XT 1.4.
@@ -206,13 +211,13 @@ Right-clicking the slider offers a `NOISE GENERATOR TYPE` section with two choic
 #### Bend Depth
 
 To control the pitch wheel range, from 0 to 24 semitones:
-- left-click **Bend Depth** > **Down** or **Bend Depth > Up**, and then drag up or down.
-- hover over **Bend Depth** > **Down** or **Bend Depth > Up**, and use the scroll wheel.
-- right-click **Bend Depth** > **Down** or **Bend Depth > Up**, select **Edit value** from the context menu, and enter a value. You can also enter decimal numbers, fractions, and cents.
+- left click **Bend Depth** > **Down** or **Bend Depth > Up**, and then drag up or down.
+- hover over **Bend Depth** > **Down** or **Bend Depth > Up**, and use the mousewheel.
+- right click **Bend Depth Down** or **Bend Depth Up**, select <oscase>Edit Value</oscase>, and enter a value. You can also enter decimal numbers, fractions, and cents.
 
 #### Play Mode
 
-To select a play mode, select from the **Play Mode** list, or right-click and select from the context menu.
+To select a play mode, click or drag within the **Play Mode** list, or right click it then pick a mode.
 
 - **Poly** mode lets you to play many notes at the same time, up to the [polyphony limit](/surge-xt/manual-nightly/header/#polyphony-limit).
 - **Mono** modes only play one note, which depends on [note priority](#note-priority). By default, the latest note has priority.
@@ -222,32 +227,32 @@ To select a play mode, select from the **Play Mode** list, or right-click and se
 
 With **Play Mode** set to **Poly**:
 
-- To use a new voice for a replayed note, select **Stack Multiple**. This is also known as 'round robin', and is the default.
-- To reuse a voice that is already playing the same note as your new note, select **Reuse Single**.
+- To use a new voice for a replayed note, select <oscase>Stack Multiple</oscase>. This is also known as 'round robin', and is the default.
+- To reuse a voice that is already playing the same note as the new one, select <oscase>Reuse Single</oscase>.
 
 ##### Mono Play Modes
 
 - **Mono** mode plays only the latest note.
-- **Mono (ST)** or **Mono (Single Trigger)** mode does not retrigger the envelope generators when sliding between two overlapping notes.
-- **Mono (FP)** or **Mono (Fingered Portamento)** mode applies portamento only between overlapping notes.
-- **Mono (ST+FP)** or **Mono (Single Trigger & Fingered Portamento)** combines **Mono (ST)** and **Mono (FP)** modes.
+- **Mono (ST)** or <oscase>Mono (Single Trigger)</oscase> mode does not retrigger the envelope generators when sliding between two overlapping notes.
+- **Mono (FP)** or <oscase>Mono (Fingered Portamento)</oscase> mode applies portamento only between overlapping notes.
+- **Mono (ST+FP)** or <oscase>Mono (Single Trigger & Fingered Portamento)</oscase> combines **Mono (ST)** and **Mono (FP)** modes.
 
-To set <a name="note-priority"></a>note priority, right-click the **Play Mode** area and select one of:
+To set <a name="note-priority"></a>note priority, right click the **Play Mode** area and select one of:
 
 - **Last** to play the latest note only. When released, play the latest remaining note. This is the default option.
 - **High** to play the highest note only. When released, play the highest remaining note.
 - **Low** to play the lowest note only. When released, play the lowest remaining note.
 - **Legacy** to play the latest note. When released, play the highest remaining note.
 
-To set <a name="envelope-retrigger-behavior"></a>envelope retrigger behavior, right-click the **Play Mode** area and select one of:
+To set <a name="envelope-retrigger-behavior"></a>envelope retrigger behavior, right click the **Play Mode** area and select one of:
 
-- **Reset To Zero** to reset envelopes to the beginning of the attack stage when you start a note. This is the default option.
-- **Continue From Current Level** to make envelopes continue from the level of the previous note.
+- <oscase>Reset to Zero</oscase> to reset envelopes to the beginning of the attack stage when you start a note. This is the default option.
+- <oscase>Continue from Current Level</oscase> to make envelopes continue from the level of the previous note.
 
-To set <a name="sustain-pedal-mono"></a>behavior when the sustain pedal is pressed in mono mode, right-click the **Play Mode** area, select **Sustain pedal in mono mode**, then select one of:
+To set <a name="sustain-pedal-mono"></a>behavior when the sustain pedal is pressed in mono mode, right click the **Play Mode** area, select <oscase>Sustain Pedal in Mono Mode</oscase>, then select one of:
 
-- **Sustain pedal holds all notes (no note off retrigger)** to stay on the priority note when you release that note. This is the default option.
-- **Sustain pedal allows note off retrigger** to switch to the remaining priority note when you release the priority note.
+- <oscase>Sustain Pedal Holds All Notes (No Note Off Retrigger)</oscase> to stay on the priority note when you release that note. This is the default option.
+- <oscase>Sustain Pedal Allows Note Off Retrigger</oscase> to switch to the remaining priority note when you release the priority note.
 
 ### Sound Shaping
 
@@ -255,7 +260,7 @@ To set <a name="sustain-pedal-mono"></a>behavior when the sustain pedal is press
 
 #### <a name="filter-configuration"></a>Filter Controls
 
-To select how the filters, waveshaper, and gain stage connect together, select a **Filter Configuration**:
+To set how the filters, waveshaper, and gain stage connect together, select a **Filter Configuration**:
 
 - **Serial 1** routes the signal from the Mixer goes into Filter 1, then into the Waveshaper, then into Filter 2, then the Amplifier which contains the Amplifier Envelope Generator (AEG), before going through the Scene Highpass and to the final Scene Output section.
 - **Serial 2** is the same as with **Serial 1**, plus a feedback path from the output of the Amplifier back into Filter 1.
@@ -290,27 +295,27 @@ To control how the two filters mix in the filter block configuration, move the *
 
 ##### Filter Type and Filter Subtype
 
-To select the filter type for Filter 1 or Filter 2, select the dropdown list, then select a [Filter Type](/surge-xt/manual-nightly/technical-reference/#filters).
-You can also hover over the list and use the scroll wheel, or right-click and select a **Filter Type** in the context menu.
+To set the filter type for Filter 1 or Filter 2, select the dropdown list, then select a [Filter Type](/surge-xt/manual-nightly/technical-reference/#filters).
+You can also hover over the list and use the mousewheel, or right click and select a **Filter Type**.
 
-To select a filter subtype by name, right-click the subtype number and select a **Filter Subtype** from the context menu.See [Filters](/surge-xt/manual-nightly/technical-reference/#filters).
-To cycle through filter subtypes, select the **Subtype** number next to the dropdown list, or hover over the subtype number and use the scroll wheel.
+To set a filter subtype by name, right click the subtype number and select a **Filter Subtype**. See [Filters](/surge-xt/manual-nightly/technical-reference/#filters).
+To cycle through filter subtypes, click the **Subtype** number next to the dropdown list, or hover over the subtype number and use the mousewheel.
 
-To enable or disable the filter without changing the filter type, right-click on the dropdown list and toggle **Enabled**.
+To enable or disable the filter without changing the filter type, right click on the dropdown list and toggle **Enabled**.
 
 ##### Filter Cutoff
 
-To select the cutoff frequency of a filter, move its *Cutoff** slider. As you move the slider or hover over it, a tooltip displays the frequency value in Hz and its approximate MIDI note name.
+To set the cutoff frequency of a filter, move its **Cutoff** slider. As you move the slider or hover over it, a tooltip displays the frequency value in Hz and its approximate MIDI note name.
 
-To set the **Cutoff** frequency to the *Keytrack Root** frequency, right-click the slider and select **Reset cutoff to keytrack root**.
+To set the **Cutoff** frequency to the **Keytrack Root** frequency, right click the slider and select <oscase>Reset Filter Cutoff To Keytrack Root</oscase>.
 **Hint**: this helps you to tune filters with **Filter Keytrack**.
 
 Finally, the **Apply SCL/KBM tuning to filter cutoff**
-option can be accessed when the **Apply tuning after modulation** option is enabled in the Tuning menu.
+option can be accessed when the <oscase>Apply Tuning After Modulation</oscase> option is enabled in the Tuning menu.
 See the [microtuning](/surge-xt/manual-nightly/microtuning/) section for more information.
 
 **Hint**: MIDI note names help when you use the filter for melodic and tuning purposes.
-To snap to the frequency of the nearest note, hold Ctrl/Command while you drag the slider.
+To snap to the frequency of the nearest note, hold <kbd>Ctrl</kbd> while you drag the slider.
 
 ##### Filter Resonance
 
@@ -318,9 +323,9 @@ To control the resonance of a filter, move its **Resonance** slider.
 
 ##### Filter Analysis
 
-To open the **Filter Analysis** window, select on the small button above the filter balance control.
+To open the **Filter Analysis** window, click the button above the filter balance control.
 
-To view a filter, select **Filter 1** or **Filter 2** buttons.
+To select which filter's frequency response will be displayed, click **Filter 1** or **Filter 2** buttons.
 
 To change the **Cutoff** and **Resonance**, drag the display horizontally to change **Cutoff**, and drag vertically to change **Resonance**.
 
@@ -328,11 +333,11 @@ To change the **Cutoff** and **Resonance**, drag the display horizontally to cha
 
 ##### Filter 2 Offset Mode
 
-To link Filter 2 **Cutoff** frequency to that of Filter 1, select the **Filter 2 Offset Mode** button (a small **+** button to the right of the filter parameters)
+To link Filter 2 **Cutoff** frequency to that of Filter 1, click the **Filter 2 Offset Mode** button (**+** button to the right of the filter parameters)
 
 When filter 2 offset mode is active, the **Cutoff** frequency slider of Filter 2 is an offset relative to the **Cutoff** frequency of Filter 1. When you change the **Cutoff** frequency of Filter 1, Filter 2 follows. This includes any modulations, FEG depth, and Keytrack.
 
-To link the Filter 2 **Resonance** to that of Filter 1, select the **Link Resonance** button (a small chain link button).
+To link the Filter 2 **Resonance** to that of Filter 1, click the **Link Resonance** button (chain link button to the right of the filter parameters).
 
 When link resonance is active, the **Resonance** slider of Filter 2 is an offset relative to the **Resonance** of Filter 1. When you change the **Resonance** of Filter 1, Filter 2 follows.
 
@@ -357,15 +362,15 @@ Filter and amplitude envelopes in Surge XT use ADSR stages: **Attack**, **Decay*
 After passing through attack and decay stages, the envelope stays in the sustain
 stage until you release the note.
 
-To tempo sync any envelope stage, right-click then select **Tempo Sync**, or **Tempo Sync For All ... EG Parameters**.
+To tempo sync any envelope stage, right click then select <oscase>Tempo Sync</oscase>, or <oscase win="Enable tempo sync for all … EG parameters">Enable Tempo Sync for All … EG Parameters</oscase>.
 
-Release parameters have an additional option in the context menu, **Freeze Release at Sustain Level**, which retains the output level at which the envelope was upon releasing the key for the whole duration of the release stage. This allows better shaping of the release stage with LFO, MSEG or Formula modulators, since the resultant amplitude will not be affected by the decaying nature of the release stage.
+Release parameters have an additional option in their context menus, <oscase>Freeze Release at Sustain Level</oscase>, which retains the output level at which the envelope was upon releasing the key for the whole duration of the release stage. This allows better shaping of the release stage with LFO, MSEG or Formula modulators, since the resultant amplitude will not be affected by the decaying nature of the release stage.
 
-To change how the envelope curves to the next stage, select **Analog** or **Digital** from the **... Envelope EG Mode** list.
+To change how the envelope curves to the next stage, select **Analog** or **Digital** from the **… Envelope EG Mode** list.
 - **Analog** emulates the curves of analog envelope generators.
-- To change the curves of **Digital** envelopes, select or drag to move the highlight on the envelope graph, or right-click and select an option from the context menu. Depending on the stage, options **Convex**, **Linear**, **Quadratic**, and **Concave** are available.
+- To change the curves of **Digital** envelopes, click or drag to move the highlight on the envelope graph, or right click and select an option. Depending on the stage, options **Convex**, **Linear**, **Quadratic**, and **Concave** are available.
 
-![Illustration 19: ASDR envelope fields](./images/EGs_orange_fields.png)
+![Illustration 19: ADSR envelope fields](./images/EGs_orange_fields.png)
 
 #### Waveshaper
 
@@ -375,11 +380,11 @@ A waveshaper transforms each sample through a shaping function ('x to y' graph).
 
 **Note**: The waveshaper applies at different places in different [filter configurations](#filter-configuration). For example, in **Filter Configuration** S2 it applies between Filter 1 and Filter 2, but in **Filter Configuration** D1, it applies after both filters.
 
-To select a shaping function, right-click the graph or select the label, then select a **Waveshaper Type** from the context menu. You can also select the arrow buttons, or hover and use the scroll wheel.
+To choose a waveshaper function, right click the graph or click the label, then select a **Waveshaper Type**. You can also click the arrow buttons, or hover and use the mousewheel.
 
 To apply gain before the waveshaper, move the **Waveshaper Drive** slider.
 
-To view the effect that the waveshaper has on a sine wave, select the small **Waveshaper Analysis** graph icon.
+To view the effect that the waveshaper has on a sine wave, click the **Waveshaper Analysis** button below the graph.
 
 ![Illustration 21: Waveshaper analysis](./images/waveshaper_analysis.png)
 
@@ -388,7 +393,7 @@ To view the effect that the waveshaper has on a sine wave, select the small **Wa
 
 ##### Keytrack
 
-To change the root key used as the center for keytracking, drag the **Keytrack Root Key** control up or down, hover and use the scroll wheel, or right-click and select **Edit Value**.
+To change the root key used as the center for keytracking, drag the **Keytrack Root Key** control up or down, hover and use the mousewheel, or right click and select <oscase>Edit Value</oscase>.
 
 At the root key, the keytrack modulation source has a value of zero. Higher notes have positive values, and lower notes have negative values. When you modulate another parameter with Keytrack, the modulation amount you set represents the modulation applied for a note one octave above the **Keytrack Root Key**. **Keytrack Root Key** does not change oscillator pitch.
 
@@ -396,11 +401,11 @@ To control how much the pitch of a note affects the cutoff frequency of a filter
 
 ##### Scene Highpass Filter
 
-To change the cutoff frequency of the scene high-pass filter, move the **HP** (**Highpass**) slider.
+To change the cutoff frequency of the scene highpass filter, move the **HP** (**Highpass**) slider.
 
-To disable **Highpass**, right-click the slider and unselect **Enabled** from the context menu.
+To disable **Highpass**, right click the slider and unselect **Enabled**.
 
-To change the filter slope of the high-pass filter, right-click the slider and select a **Slope**:
+To change the filter slope of the highpass filter, right click the slider and select a **Slope**:
 
 - **12 dB/Oct**
 - **24 dB/Oct**
@@ -409,7 +414,7 @@ To change the filter slope of the high-pass filter, right-click the slider and s
 
 ##### Oscillator FM Routing
 
-To select how FM (frequency modulation) routes through oscillators, select one of:
+To set how FM (frequency modulation) routes through oscillators, select one of:
 
 - **No FM**
 - **2 \> 1**
@@ -422,7 +427,7 @@ To set the depth of oscillator FM, move the **FM depth** slider.
 
 Surge XT has a simple way to make your patch 'velocity sensitive'.
 
-To select a **VCA Gain** (**Amp** \> **Gain**) for the lowest possible key velocity, move the **Amp Vel.** slider. **Amp Vel.** has no effect at the maximum position of 0 dB. If you play a key at maximum velocity, **Amp Vel.** has no effect.
+To set the **VCA Gain** for the lowest possible key velocity, move the **Amp Vel** slider. **Amp Vel.** has no effect at the maximum position of 0 dB. If you play a key at maximum velocity, **Amp Vel.** has no effect.
 
 **VCA Gain** (**Amp** \> **Gain**) controls the gain element inside the filter block.
 
@@ -430,14 +435,14 @@ To select a **VCA Gain** (**Amp** \> **Gain**) for the lowest possible key veloc
 
 To set the gain of the selected scene, move the **Volume** slider. The output stage is after the filter block, so scene volume has no effect on the timbre of the voice before the effects stage.
 
-To select clipping for the selected scene, right-click the **Volume** slider, and in the context menu, select one of:
-- **Scene ... Hard Clip Disabled**
-- **Scene ... 0 dBFS**
-- **Scene ... +18 dBFS** (default)
+To set clipping for the selected scene, right click the **Volume** slider and select one of:
+- <oscase>Scene A/B Hard Clip Disabled</oscase>
+- <oscase>Scene A/B Hard Clip at 0 dBFS</oscase>
+- <oscase>Scene A/B Hard Clip at +18 dBFS</oscase> (default)
 
-To mute the current scene, right-click the **Volume** slider, and select **Mute scene A/B** in the context menu. **Hint**: If you feed audio of scene A into scene B with the [Audio Input](/surge-xt/manual-nightly/technical-reference/#audio-input) oscillator, you'll likely want to mute scene A. This also mutes the signal to Scene A insert effects.
+To mute the current scene, right click the **Volume** slider and select <oscase>Mute Scene A/B</oscase>. **Hint**: If you feed audio of Scene A into Scene B with the [Audio Input](/surge-xt/manual-nightly/technical-reference/#audio-input) oscillator, you'll likely want to mute Scene A. This also mutes the signal to Scene A insert effects.
 
 To set stereo panning for the scene, move the **Pan** slider. Around -80% is hard left, and around +80% is hard right.
 To set stereo spread for the scene, move the **Width** slider. **Width** is active only for [filter configurations](#filter-configuration) **Stereo** and **Wide**.
 
-To send the scene output to **Send FX slots 1..4**, move the **Send FX ... Level** sliders. To display sends 3 and 4, select one of those FX units in the [Effect Unit Selector](/surge-xt/manual-nightly/effects/#effect-unit-selector).
+To send the scene output to **Send FX slots 1..4**, move the **Send FX … Level** sliders. To display sends 3 and 4, select one of those FX units in the [Effect Unit Selector](/surge-xt/manual-nightly/effects/#effect-unit-selector).

@@ -1,8 +1,9 @@
 # scripts/
 
-Helper scripts run by CI or by hand. The two Python ones are plain Python 3,
-stdlib only (`build-manual-pdf.py` additionally shells out to `pandoc`); the
-`.mjs` gates are Node with no dependencies.
+Helper scripts run by CI or by hand. The two Python ones at the top level are
+plain Python 3, stdlib only (`build-manual-pdf.py` additionally shells out to
+`pandoc`); the `.mjs` gates are Node with no dependencies. `scope/` is the
+exception: it needs `numpy` and `Pillow`, and CI never runs it.
 
 ---
 
@@ -20,7 +21,7 @@ None is `continue-on-error`.
 | `check-links.mjs` | every internal link on every page, site-wide |
 | `check-nav.mjs` | each page carrying the nav has its styles and wired dropdowns |
 | `check-noindex.mjs` | unreleased and superseded pages carry `noindex`, nothing else does |
-| `anchor-map.mjs` | Surge 1.9's 152 anchors still resolve, and writes the table 5c needs |
+| `anchor-map.mjs` | every in-app help anchor Surge has shipped still resolves, and writes the tables the doc-set roots redirect by |
 
 They all read the **built HTML**, never the sources. `rehype-slug` is what
 decides an anchor's final name - it suffixes repeated headings - so a checker
@@ -69,8 +70,8 @@ CI only *checks* that you did - see below.
 Manuals are registered in the `MANUALS` table at the top. Pages are ordered by
 their `sidebar.order` frontmatter and joined with a `\newpage`, so the PDF
 follows the same order as the sidebar. A manual's `exclude` lists page stems to
-leave out - `spectrumworx` uses it to drop `to-update-for-3-0`, which is site
-scaffolding rather than manual content.
+leave out, for site scaffolding that is not manual content. No manual uses it
+at the moment.
 
 ### Two rewrites happen before pandoc sees the text
 
@@ -120,6 +121,44 @@ consequences:
   fresh**, which is the intended workflow. A commit that touches a manual
   without changing rendered output still trips the check - rerun the script,
   commit the (possibly identical) PDF, and it goes quiet.
+
+## scope/
+
+Draws the oscilloscope animation in the OB-Xf oscillator band from a WAV of
+the synth itself, so what the page shows is what OB-Xf actually outputs.
+
+```sh
+cd scripts/scope
+python animate.py sweep.wav ../../src/content/products/ob-xf/images/oscillators-scope.webp \
+    --still ../../src/content/products/ob-xf/images/oscillators-scope.png
+```
+
+The defaults in `render.py` and `animate.py` are the settings behind the
+committed files, and rerunning the command above reproduces them pixel for
+pixel. It takes a couple of minutes. The source recording, `sweep.wav`, is
+two oscillators hard-synced with the slave swept upward, a little over five
+seconds of 24-bit stereo; only its first two seconds are used.
+
+- **`render.py`** draws one frame. The beam deposits equal charge per unit of
+  time, so slow ramps burn bright and fast edges go faint, as on a real tube;
+  `--lift` below 1 pulls those faint strokes back up, which the hard-sync teeth
+  need to read at band size. Each channel is AC-coupled before drawing, and
+  `--mode xy` plots left against right instead of two traces.
+- **`animate.py`** renders a frame every `--step` seconds of audio, plays them
+  forward then back so the loop has no jump, and writes an animated WebP and,
+  with `--still`, the frame `FeatureBand` shows when paused or without
+  JavaScript. The gain is fixed across all frames (`--peak`); scaling each
+  frame to itself makes the traces pump.
+- **`retime.py`** rewrites the frame durations of an existing WebP in place,
+  without re-encoding, to change the speed: `python retime.py <file.webp> 72`.
+
+Two things the size depends on:
+
+- **Astro re-encodes the WebP**, keeping every frame and its duration, at its
+  own default quality, which made this one 1.75 MB. The band passes
+  `quality={75}` to bring it to about 1.55 MB.
+- **Ping-pong doubles the frame count**: WebP cannot refer back to an earlier
+  frame, so the return trip is stored again.
 
 ## surge_report.py
 
