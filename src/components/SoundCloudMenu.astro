@@ -1,0 +1,71 @@
+---
+/*
+ * A menu of SoundCloud playlists driving a SoundCloudPlaylist elsewhere on the
+ * page, for a list too long to lay out as tabs - SpectrumWorx's thirteen demo
+ * sets. Separate from the player so the copy beside it can introduce it.
+ */
+import { embed, initialIndex, type Playlist } from "./soundcloud";
+
+interface Props {
+    label: string;
+    playlists: ReadonlyArray<Playlist>;
+    /** The id of the SoundCloudPlaylist this menu drives. */
+    player: string;
+    /** Must match the player's own `initial`, or the menu opens on another set. */
+    initial?: string;
+}
+
+const { label, playlists, player, initial } = Astro.props as Props;
+
+const start = initialIndex(playlists, initial);
+---
+
+{
+    /* No visible label: the copy above introduces the menu, so it names itself only to assistive tech. */
+}
+<select
+    class="sc-select rounded-md px-3 py-1.5 font-semibold"
+    aria-label={label}
+    data-player={player}>
+    {
+        playlists.map((playlist, index) => (
+            <option value={embed(playlist)} selected={index === start}>
+                {playlist.label}
+            </option>
+        ))
+    }
+</select>
+
+<style>
+    /* Derived from the surrounding Block's surface, like SoundCloudPlaylist's tabs. */
+    .sc-select {
+        background-color: color-mix(in srgb, currentColor 12%, transparent);
+        cursor: pointer;
+    }
+
+    .sc-select:hover {
+        background-color: color-mix(in srgb, currentColor 22%, transparent);
+    }
+
+    /* The open list is drawn by the browser on its own ground, which the band's
+       light foreground would vanish into. */
+    .sc-select option {
+        background-color: Canvas;
+        color: CanvasText;
+    }
+</style>
+
+<script>
+    function init() {
+        for (const menu of document.querySelectorAll<HTMLSelectElement>(".sc-select")) {
+            menu.addEventListener("change", () => {
+                const panel = document.getElementById(menu.dataset.player!);
+                if (panel instanceof HTMLIFrameElement) panel.src = menu.value;
+            });
+        }
+    }
+
+    init();
+    // ClientRouter swaps the document, taking these listeners with it.
+    document.addEventListener("astro:page-load", init);
+</script>

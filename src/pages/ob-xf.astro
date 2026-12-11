@@ -3,12 +3,23 @@ import { Image } from "astro:assets";
 import obxf_build_stable from "../content/generated/obxf-build-stable.json" with { type: "json" };
 import obxf_build_nightly from "../content/generated/obxf-build-nightly.json" with { type: "json" };
 import Block from "../components/Block.astro";
-import Button from "../components/Button.astro";
 import Cell from "../components/Cell.astro";
 import DownloadButton from "../components/DownloadButton.astro";
 import DownloadMatrix from "../components/DownloadMatrix.astro";
+import FeatureBand from "../components/FeatureBand.astro";
 import NavHeader from "../components/NavHeader.astro";
+import SoundCloudPlaylist from "../components/SoundCloudPlaylist.astro";
 import SystemRequirements from "../components/SystemRequirements.astro";
+import Amenities from "../content/products/ob-xf/images/amenities.png";
+import Filter1 from "../content/products/ob-xf/images/filter-1.png";
+import Filter2 from "../content/products/ob-xf/images/filter-2.png";
+import Filter3 from "../content/products/ob-xf/images/filter-3.png";
+import Filter4 from "../content/products/ob-xf/images/filter-4.png";
+import Modulation from "../content/products/ob-xf/images/modulation.png";
+import Oscillators from "../content/products/ob-xf/images/oscillators-scope.png";
+import OscillatorsSweep from "../content/products/ob-xf/images/oscillators-scope.webp";
+import Themes from "../content/products/ob-xf/images/themes.png";
+import Voices from "../content/products/ob-xf/images/voices.png";
 import ObxfHero from "../content/products/ob-xf/images/ob-xf-hero.png";
 import obxf_logo from "../content/products/ob-xf/images/obxf_logo.svg";
 import Base from "../layouts/Base.astro";
@@ -25,8 +36,8 @@ const systemRequirements = [
     {
         name: "Windows",
         items: [
-            "Windows 10 or above",
-            "Recommended: Windows 10 or newer, 3 GHz quad-core processor",
+            "Windows 10 or above, x86 or ARM",
+            "Recommended 3 GHz quad-core processor or above",
             "8 GB RAM or above",
             "VST3 or CLAP compatible host application",
         ],
@@ -70,10 +81,13 @@ const systemRequirements = [
                         class="invert-in-light h-auto w-[80%] max-w-[532px]"
                     />
                 </h1>
+                <p class="mt-6 mb-0 text-xl font-bold">Beautifully imperfect, by design.</p>
                 <p class="mt-4 max-w-prose">
-                    OB-Xf is a continuation and modernization of the last open source release of
-                    OB-Xd. It is inspired by the venerable Oberheim OB-X.
+                    OB-Xf captures the sound of the classic 80s polysynths, voice-to-voice drift and
+                    all. Built on 2DaT's OB-Xd and rebuilt from the voice allocator up, it adds many
+                    new features and things you expect from a modern virtual instrument.
                 </p>
+                <p class="max-w-prose">Free and open source, now and always.</p>
                 <div class="flex flex-wrap items-center gap-3">
                     <DownloadButton
                         windows={obxf_build_stable.releases.win64}
@@ -85,9 +99,7 @@ const systemRequirements = [
                     />
                 </div>
                 <p class="mt-4">
-                    <a href={obxf_build_stable.releases.other}>
-                        Downloads for other platforms and installers
-                    </a>
+                    <a href="/ob-xf/downloads"> Downloads for other platforms and installers </a>
                 </p>
                 <p>
                     <a href="/ob-xf/changelog/">
@@ -121,13 +133,206 @@ const systemRequirements = [
             </Cell>
         </Block>
 
-        <Block id="manual" surface="raised" layout="prose">
-            <h2>Manual</h2>
-            <p class="max-w-prose">
-                The OB-Xf manual is available as dedicated docs powered by Astro Starlight.
-            </p>
-            <Button class="mt-6" href="/ob-xf/manual/getting-started/">Open Manual</Button>
+        <Block id="one-synth-challenge" surface="dusk" layout="split">
+            <Cell>
+                <SoundCloudPlaylist
+                    label="Audio Demos"
+                    height={404}
+                    playlists={[{ label: "OSC #208", id: "2261481551" }]}
+                />
+            </Cell>
+
+            <Cell>
+                <div>
+                    <h2>Hear it in the Wild</h2>
+                    <p>OB-Xf was the synth of choice for One Synth Challenge #208.</p>
+                    <p>
+                        Every track in this set was made with OB-Xf as the only sound source. No
+                        samples, no other synths, just one plugin and a lot of imagination. It is
+                        the best demo we could have asked for, and none of us had to make it.
+                    </p>
+                    <p>
+                        A big thank you to everyone who took part, and to KVR's One Synth Challenge
+                        for putting OB-Xf in the spotlight!
+                    </p>
+                </div>
+            </Cell>
         </Block>
+
+        <Block surface="raised" layout="prose">
+            <h2>From OB-Xd to OB-Xf</h2>
+            <p>
+                OB-Xf is inspired by the coveted Oberheim OB series of polysynths, and picks up
+                where the last open source release of 2DaT's OB-Xd left off. Over the years a number
+                of people around the Web set out to carry OB-Xd forward on their own. Surge Synth
+                Team, joined by a new group of contributors, brought those efforts together into
+                this project.
+            </p>
+            <p>
+                Almost everything has been rewritten along the way: voice allocation, engine
+                processing pipeline, parameter system, patch management, user interface, build
+                system. What has not changed is that OB-Xf is free in every context and for every
+                use, with its source code available under the GPL3 license.
+            </p>
+        </Block>
+
+        <FeatureBand
+            id="features"
+            image={Amenities}
+            alt="MPE and MTS-ESP settings"
+            surface="smoke"
+            extraHeight={100}
+            offsetY={65}
+            side="left">
+            <h2>Modern Amenities, Old Charm</h2>
+            <ul class="space-y-4">
+                <li>
+                    Full MPE support, with a per-voice modulation matrix routing Bend, Press, Slide,
+                    Strike and Lift to 23 destinations
+                </li>
+                <li>
+                    MTS-ESP microtuning, including Dynamic Mode which retunes notes while they are
+                    still sounding
+                </li>
+                <li>
+                    A CPU-optimized voice engine that renders four voices at a time, so big unison
+                    stacks go easy on your CPU
+                </li>
+                <li>
+                    Patch Randomizer: RAND button mixes and matches between multiple existing
+                    patches in order to get to a useful new place, rather than rolling the dice on
+                    every parameter and often getting nowhere
+                </li>
+                <li>
+                    Bring your existing patch library along - drop OB-Xd's <code>.fxp</code> and
+                    <code>.fxb</code> files straight onto OB-Xf's interface and keep on rocking!
+                </li>
+                <li>Undo, for when the happy accident was not that happy after all</li>
+                <li>CLAP preset discovery and remote control panels implemented</li>
+                <li>Full keyboard navigation and screen reader support - OB-Xf is for everyone!</li>
+            </ul>
+        </FeatureBand>
+
+        <FeatureBand
+            image={Oscillators}
+            animation={OscillatorsSweep}
+            quality={75}
+            alt="Oscilloscope traces of OB-Xf's stereo output during a hard sync sweep"
+            surface="base"
+            side="right">
+            <h2>Oscillators Never Quite in Tune with Each Other</h2>
+            <p>Just like the real thing!</p>
+            <p>
+                Each oscillator offers sawtooth, pulse or triangle wave, pulse width can be offset
+                for the second oscillator. Hard sync and cross modulation take you into gritty and
+                screaming lead territory, and the filter envelope can sweep the pitch and pulse
+                width of either both oscillators or just the second one, for those classic sync
+                sweeps.
+            </p>
+            <p>
+                The mixer adds a ring modulator for metallic, clangorous tones, and noise generator
+                gained two additional colors, pink and red. Bright knob lifts the upper harmonics of
+                both oscillators when a sound needs a little more presence.
+            </p>
+        </FeatureBand>
+
+        <FeatureBand
+            image={[Filter1, Filter2, Filter3, Filter4]}
+            alt="Filter section showing the various available modes"
+            surface="hearth"
+            side="left"
+            fit="natural"
+            backdrop="var(--color-obxf-panel)">
+            <h2>Silky or Full-bodied - You Decide!</h2>
+            <p>
+                In 2-pole mode the filter is a 12 dB/octave state variable design modelled on the
+                classic SEM, morphing seamlessly from lowpass through notch to highpass, or through
+                bandpass at the press of a button. Push the resonance far enough and it will happily
+                self-oscillate!
+            </p>
+            <p>
+                Switch to 4-pole and the Mode knob crossfades between the outputs of each pole, from
+                24 dB/octave down to 6. Or engage Xpander mode for 15 filter types inspired by its
+                hardware namesake: lowpass, highpass, bandpass, notch and phaser responses, as well
+                as some of their combinations in series.
+            </p>
+        </FeatureBand>
+
+        <FeatureBand
+            image={Modulation}
+            alt="Modulation section"
+            surface="raised"
+            side="right"
+            align="top">
+            <h2>It Ebbs and Flows</h2>
+            <p>We felt OB-Xf really needed a second LFO. So now it has one!</p>
+            <p>
+                LFO 1 is global for all voices as it were, while LFO 2 is per voice and
+                retriggers with every played voice. Rather than toggling between three waveforms,
+                we have introduced three crossfade knobs, each blending between two waveforms: sine
+                and triangle, pulse and sawtooth, sample & hold and sample & glide. Rates reach 250
+                Hz or lock to your host's tempo, and every target including newly added volume
+                can be modulated in either polarity.
+            </p>
+            <p>
+                Filter and amp envelopes stretch anywhere between a millisecond to a full minute per
+                stage, with an adjustable attack curve and velocity sensitivity.
+            </p>
+            <p>
+                A dedicated vibrato LFO sits on the mod wheel, so it is always just one gesture
+                away.
+            </p>
+        </FeatureBand>
+
+        <FeatureBand
+            image={Voices}
+            alt="Voice variation section"
+            surface="leds"
+            side="left"
+            align="bottom">
+            <h2>Up to 32 Voices, Stacked if You Dare!</h2>
+            <p>
+                Polyphonic unison stacks up to 32 voices per note, divvying up the overall voice
+                count, with Detune knob governing the tuning offsets.
+            </p>
+            <p>
+                Choose last, low or high note priority, decide which envelopes carry through when
+                you play legato, and glide between notes.
+            </p>
+            <p>HQ mode oversamples the entire voice when you want every last bit of clarity.</p>
+            <p>
+                Voice Variation gives every voice a personality of its own - subtle (or not so
+                subtle) differences in glide, filter cutoff, envelope times and output level, plus a
+                pan knob per voice to spread the whole thing across the stereo field.
+            </p>
+        </FeatureBand>
+
+        <FeatureBand
+            image={Themes}
+            alt="OB-Xf Vintage Wood theme"
+            surface="base"
+            side="right"
+            align="bottom">
+            <h2>Resize it, Reskin it, Play it Your Way</h2>
+            <p>
+                The interface scales freely from 75% to 400%, so every display should be satisfied.
+            </p>
+            <p>
+                OB-Xf ships with three themes - the Default theme by <a
+                    href="https://satyatunes.com">satYatunes</a
+                > and arturrembe, Default Vector by EvilDragon, and Vintage Wood by Aleksey Zhehanov.
+                The <a href="/ob-xf/manual/theme-authoring/">theme authoring guide</a> shows you how to
+                build your own.
+            </p>
+            <p>
+                The Programmer strip along the bottom of the interface puts 16 direct access buttons
+                under your fingers, reaching 256 patches without opening a menu.
+            </p>
+            <p>
+                MIDI learn maps any knob to your controller in a couple of clicks, and mappings save
+                to a file, so your setup goes wherever you do.
+            </p>
+        </FeatureBand>
 
         <Block id="downloads" surface="walnut" layout="split">
             <Cell align="start">

@@ -7,7 +7,7 @@ sidebar:
 ### LFOxEG
 
 The LFOxEG module is built around the main modulator type in the Surge VST. It is an LFO with various shapes including two
-random modes and a step sequencer. The amplitude of its output is scaled by a DAHDSR envelope generator.
+random modes and a Step Sequencer. The amplitude of its output is scaled by a DAHDSR envelope generator.
 
 - **LFO** Continuously outputs the LFO wave.
 - **EG** Outputs the envelope shape.
@@ -24,7 +24,7 @@ via the module menu. Deform only affects LFO and LFOxEG outputs, never the EG ou
 
 There is a switch in the bottom left of the display area for the output polarity.
 In the default mode, LFO output range is +/- 5V. In Unipolar mode, its range is 0V-10V.
-The step sequencer type and the EG output are an exception. They never go to negative voltages.
+The Step Sequencer type and the EG output are an exception. They never go to negative voltages.
 Their range is 0v-5V by default, and 0v-10V in unipolar mode.
 
 There's also some end of cycle-type outputs, which send a trig at the end of various internal events.
@@ -37,7 +37,7 @@ There's also some end of cycle-type outputs, which send a trig at the end of var
 The **Gate** and **GateEnv** both open up the EG. The difference is that the Gate also resets the LFO phase, while the GateEnv does not.
 We do not currently recommend patching both of these at the same time.
 
-**Clock** will take a clock input to tempo-sync the module. By default, the LFO will sync to clock when connected, but the EG will not.
+**Clock** will take a clock input to tempo sync the module. By default, the LFO will sync to clock when connected, but the EG will not.
 You can change that, and also choose clock signal types in the menu.
 
 The **Phase** input will stop the LFO from cycling, and let you control the position in the LFO wave directly with a 0-10v input.
@@ -68,9 +68,9 @@ different curve behaviors. There's also the Response parameter, which subtly cha
 or exaggerate pops and clicks.
 
 The pan control will work for both mono and stereo inputs. And since the module is polyphonic, voices
-can be panned independantly with modulation.
+can be panned independently with modulation.
 
-Like the LFOxEG module, this one has clock signal options (for tempo-sync of envelope segments) and retrigger options in the menu.
+Like the LFOxEG module, this one has clock signal options (for tempo sync of envelope segments) and retrigger options in the menu.
 We also have two Pan behaviors for stereo inputs.
 
 - With the default behavior, panning left gradually silences the right side signal.
@@ -85,7 +85,7 @@ Four envelope generators in one module, perfect for percussive sounds!
 The EG can be either attack-decay or attack-(sustain)-release. In either case you get the same three curve options and
 analog/digital modes you had in the EGxVCA. Also, like our other EGs it has retrigger from zero/current options in the menu.
 
-Each EG gets an independant trig/gate input, and attack/release time controls.
+Each EG gets an independent trig/gate input, and attack/release time controls.
 
 Make sure to try out the buttons in between the trig inputs. They allow you to link the end of cycle from each EG
 to the attack of one of its neighbors, so you can chain the EGs into a longer cycle.

@@ -1,0 +1,96 @@
+---
+title: Controls and Shortcuts
+sidebar:
+  order: 9
+---
+
+## Mouse
+
+Click a control to select it. The main window then shows its name and value, and its
+[LFO](/spectrumworx/manual/lfo/).
+
+- **Drag** a knob or slider to change it. Hold <kbd>Shift</kbd> while dragging for finer control.
+- **Double-click** a knob to reset it to its default value.
+- **Turn the mouse wheel** over a selected or hovered knob, or over a combo box, to step through
+  its values.
+- On a slider with two handles, such as **Frequency Range** or an LFO's **Range**, hold
+  <kbd>Alt</kbd> while dragging to move both handles together.
+
+While a control's LFO is on, the LFO moves the control, so it does not respond to dragging,
+double-clicking or the mouse wheel.
+
+### The right-click menu
+
+Right-click any control for its menu. It offers:
+
+- a field to type in an exact value
+- the list of values, on a combo box or switch
+- **Enable LFO**
+- <oscase>Reset to Default</oscase>
+- whatever your host adds for its own parameters, such as automation or MIDI learn
+
+SpectrumWorx has no MIDI learn of its own. Use your host's MIDI learn instead.
+
+## Undo and redo
+
+The two arrow buttons under the sidechain source undo and redo your edits. They dim when there is
+nothing to undo or redo. There is no keyboard shortcut for them.
+
+SpectrumWorx remembers the last 100 steps. A step can be:
+
+- a change to a control, whether dragged, typed, chosen from a menu or set with the mouse wheel
+  (several quick changes to the same control count as one step)
+- adding, removing, replacing or moving a module
+- loading a preset
+- a change to the FFT size, overlap factor or window type
+
+Undo does not cover:
+
+- changes your host makes, such as automation
+- changes to the sidechain source or audio file
+- the GUI tab's settings
+
+Each instance of SpectrumWorx has its own history. It lasts as long as the instance, even with
+the window closed, but is not saved with your project.
+
+## Keyboard
+
+Every control can be reached and changed from the keyboard. <kbd>Tab</kbd> moves through the
+window in this order:
+
+1. the preset browser or the settings, whichever is showing
+2. **In**, **Out** and **Mix**
+3. the module bank, one module at a time: its controls from top to bottom, then **Bypass**,
+   **Remove**, and the add button in the first empty slot
+4. the selected module's **Gain**, **Wet** and **Frequency Range**
+5. the selected control's LFO
+6. the sidechain source and its lock, undo, redo, and the button that switches the panel
+
+<kbd>Ctrl+N</kbd> opens a navigation menu, which jumps straight to any of these places.
+
+| Key | Knob or slider | Switch | Combo box |
+| --- | --- | --- | --- |
+| <kbd>Up</kbd> / <kbd>Down</kbd> | Step up or down | On / off | Next / previous value |
+| <kbd>Shift+Up</kbd> / <kbd>Shift+Down</kbd> | Fine step | | |
+| <kbd>Ctrl+Up</kbd> / <kbd>Ctrl+Down</kbd> | One step of the parameter | | |
+| <kbd>Left</kbd> / <kbd>Right</kbd> | Step down or up. On a two-handled slider, choose the handle | | Previous / next value |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Maximum / minimum | On / off | Last / first value |
+| <kbd>Delete</kbd> | Reset to default | | |
+| <kbd>Enter</kbd> | | Toggle | Open the menu |
+| <kbd>Shift+F10</kbd> or the menu key | Open the right-click menu | Open the right-click menu | Open the right-click menu |
+| <kbd>Shift+Enter</kbd> | Open the right-click menu, ready to type a value | | |
+
+On a module itself, <kbd>Shift+F10</kbd> or the menu key opens the module menu.
+
+In the preset list, <kbd>Enter</kbd> and <kbd>Right</kbd> open a folder, and
+<kbd>Backspace</kbd>, <kbd>Delete</kbd> and <kbd>Left</kbd> go up one. None of these delete a
+preset. Only the delete button does.
+
+Modules cannot yet be moved from the keyboard.
+
+## Screen readers
+
+SpectrumWorx works with screen readers. Each control reads out its name, such as
+"Module 2 - Gain", and its current value. Each module reads out as a group, with its name and a
+description of the effect. A value only reads out when you change it yourself, never when an LFO,
+the host or a preset changes it, so a modulated control does not talk over everything else.

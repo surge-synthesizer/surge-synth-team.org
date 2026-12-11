@@ -26,7 +26,7 @@ Here's how it works:
 
 ![Illustration 24: Modulation source](./images/routing_1.png)
 
-2.  Engage routing mode with a second click on the source. It will become bright green,
+2.  Enable the routing mode with a second click on the modulation source. It will become bright green,
     and sliders that can be modulated with that source will display a blue modulation depth slider on top of their
     normal sliders.
 
@@ -38,7 +38,7 @@ Here's how it works:
 
 ![Illustration 26: Modulation slider](./images/routing_3.png)
 
-4.  Disengage routing mode by clicking again on the modulation source.
+4.  Disable the routing mode by clicking again on the modulation source.
 
 ![Illustration 27: Disengage routing mode](./images/routing_1.png)
 
@@ -62,15 +62,15 @@ of 0.
 #### Modulating a Modulator
 
 When clicking on one of the LFO buttons in the routing bar, both the LFO source
-selection and the LFO editor will be selected. However, the two actions can be done separatly, as you can choose which button
+selection and the LFO editor will be selected. However, the two actions can be done separately, as you can choose which button
 is selected as the modulation routing source, and at the same time edit parameters from **a different LFO** than the source.
 
 To do that, select the source normally, and then click
-on the mini-button on another LFO (the small orange arrow):
+on the orange arrow on another LFO button:
 
 ![Illustration 28: Modulation section](./images/modulationsourceselectionbar.png)
 
-Alternatively, you can also left-click on a modulation source while holding **Ctrl/Command** to display it
+Alternatively, you can also left click on a modulation source while holding <kbd>Ctrl</kbd> to display it
 in the LFO editor as well.
 
 This effectively lets you **modulate the parameters of one LFO with any other mod source(s)**.
@@ -115,31 +115,31 @@ and if they are routed in the current patch or not. (scene dependent)
 
 Some modulation source selectors in the routing bar have a hamburger menu. This serves as an indicator that
 different types of that modulation source are available. You can access them directly by clicking on that
-hamburger menu, by right-clicking and going into the **Switch to...** submenu, or simply by scrolling with
-the mouse wheel over the modulation source selector in question.
+hamburger menu, by right clicking and going into the <oscase>Switch To</oscase> submenu, or simply by scrolling with
+the mousewheel over the modulation source selector in question.
 
 ![Illustration 31: Modulation source hamburger menu](./images/hamburger_menu_modsource.png)
 
 A modulator preset can also be loaded into the currently selected LFO modulator by dropping a `.modpreset` file anywhere on the Surge XT
-window - see [Drag and Drop](/surge-xt/manual-nightly/user-interface-basics/#drag-and-drop).
+window - see [Drag&Drop](/surge-xt/manual-nightly/user-interface-basics/#dragdrop).
 
 #### Clearing Modulation
 
-After right-clicking on a modulated slider, you will see an option to easily clear the modulation and un-link it from its source.
+After right clicking on a modulated slider, you will see an option to easily clear the modulation and unlink it from its source.
 
 ![Illustration 32: Clearing modulation](./images/clear_modulation.png)
 
-Alternatively, you can also reset its modulation slider (blue slider) to 0 by double-clicking on it
+Alternatively, you can also reset its modulation slider (blue slider) to 0 by double clicking on it
 when routing mode is engaged, or entering 0 in the type-in editor (see [Edit Value](/surge-xt/manual-nightly/user-interface-basics/#edit-value)).
 
-Furthermore, by right-clicking on any modulation source, there will be options to clear a particular linked parameter,
+Furthermore, by right clicking on any modulation source, there will be options to clear a particular linked parameter,
 but also all of them at once.
 
 ![Illustration 33: Modulation context menu](./images/modsource_context_menu.png)
 
 ### Modulation List
 
-Surge XT has a detailed modulation list that can be displayed by clicking on the vertical rectangular button at the left of the routing bar:
+Surge XT has a detailed modulation list that can be displayed by clicking on the vertical button at the left of the routing bar:
 
 ![Illustration 34: Modulation list window](./images/modlist.png)
 
@@ -149,7 +149,7 @@ Different display options are available to the left of its interface:
 **Sort by** - Allows you to choose whether the list of modulations is grouped according to the source they are
 coming from or to the target they are routed to.
 
-**Filter By...** - This option allows you to only display certain modulation routings by hiding those that
+**Filter By…** - This option allows you to only display certain modulation routings by hiding those that
 aren't included in the desired source or target in this list.
 
 **Add Modulation** - These two menus allow you to directly add a new modulation routing directly from the
@@ -185,16 +185,16 @@ Some modulation sources operate at the voice level, while others operate at the 
 Although they might seem similar, there is an important factor that distinguishes them.
 
 On one hand, a voice modulator has separate modulation paths _for each voice_, meaning it can
-control voice-level parameters (like filter cutoff) but cannot control scene-level parameters (like FX levels or scene pitch).
+control voice level parameters (like filter cutoff) but cannot control scene level parameters (like FX levels or scene pitch).
 
 On the other hand, a scene modulator has one identical modulation path _for the whole scene_, so it can control both scene
 level parameters **and** voice level parameters.
 
 ![Illustration 37: Modulation source labels](./images/modsource_labels.png)
 
-_On top, three voice LFOs. On the bottom, three Scene LFOs, "S-" meaning Scene._
+_On top, three Voice LFOs. On the bottom, three Scene LFOs, "S-" meaning Scene._
 
-To demonstrate this distinction, let's say an sine wave LFO is modulating the cutoff of a filter.
+To demonstrate this distinction, let's say a sine wave LFO is modulating the cutoff of a filter.
 Now, if 3 notes are being hit with a small delay between each of them, the phase of the LFO will
 be delayed between the notes accordingly.
 
@@ -209,20 +209,20 @@ See [Modulation Routing Details](/surge-xt/manual-nightly/technical-reference/#m
 
 #### LFOs
 
-Unlike some other synthesizers, Surge XT does not have dedicated **LFO**, **Envelope**, **Step sequencer** or
+Unlike some other synthesizers, Surge XT does not have dedicated **LFO**, **Envelope**, **Step Sequencer** or
 **MSEG** modulation sources. Instead, those are integrated within every LFO. This effectively enables the
-flexibility of having up to 12 LFOs, envelopes, step sequencers or MSEGs, and everything in between simply by
+flexibility of having up to 12 LFOs, envelopes, Step Sequencers or MSEGs, and everything in between simply by
 changing their shape.
 
-Surge XT's LFOs are very flexible and come with a built in DAHDSR-envelope which can
+Surge XT's LFOs are very flexible and come with a built in DAHDSR envelope which can
 either work as a dedicated envelope generator or shape the amplitude of other modulation types over time.
 
 ![Illustration 38: LFO editor](./images/lfo_editor.png)
 
 Surge XT has a total of 12 LFOs:
 
--   6 Voice LFO sources (labeled LFO 1-6 for instance)
--   6 Scene LFO sources (labeled S-LFO 1-6 for instance)
+-   6 Voice LFO sources (labeled LFO 1-6 for example)
+-   6 Scene LFO sources (labeled S-LFO 1-6 for example)
 
 See [Voice vs. Scene](#voice-vs-scene-modulators) for an explanation about the difference LFOs and S-LFOs.
 
@@ -241,15 +241,15 @@ LFO shapes (from left to right, top to bottom):
 | Noise    | Smooth noise LFO                                                                                                                                                       | Correlation                               |
 | S&H      | Sample & Hold (stepped noise) LFO                                                                                                                                      | Correlation                               |
 | Envelope | Envelope generator - sets the LFO to a constant output of 1, which can then be shaped by the LFO EG (see [LFO Envelope Generator](#lfo-envelope-generator))            | Envelope shape                            |
-| Step Seq | 16 step step-sequencer (see [Step Sequencer](#step-sequencer)).                                                                                                        | Smoothness/Spikyness                      |
+| Step Seq | 16 step sequencer (see [Step Sequencer](#step-sequencer)).                                                                                                        | Smoothness/Spikiness                      |
 | MSEG     | Fully editable MSEG (Multi-Segment Envelope Generator) with a large number of curve types and various editing options (see [Envelope Generator](/surge-xt/manual-nightly/scene-controls/#envelope-generators)) | Depends on segment type and configuration |
-| Formula  | Script (Lua) enabled formula modulator                                                                                                                                 | Depends on the coded modulation           |
+| Formula  | Script (Lua) enabled Formula modulator                                                                                                                                 | Depends on the coded modulation           |
 
 _On the left, the different shapes and their explanation. On the right, the way that the_ **_Deform_** _parameter affects the waveform._
 
 Depending on the selected shape for a particular LFO, its name in the routing bar will change.
 When using the first 6 waveforms, it will be called **LFO**. However, when using the envelope shape, **ENV**
-will be displayed, **SEQ** will be displayed when the step-sequencer is used, and for the MSEG, **MSEG**
+will be displayed, **SEQ** will be displayed when the Step Sequencer is used, and for the MSEG, **MSEG**
 will be displayed. Scene LFOs have their equivalent labels as well:
 
 ![Illustration 40: Modulation source labels](./images/modsource_labels.png)
@@ -258,50 +258,50 @@ will be displayed. Scene LFOs have their equivalent labels as well:
 
 ![Illustration 41: LFO parameters](./images/lfo_editor.png)
 
-**Rate** – Controls the modulation rate. When the type is set to
-Step Seq, one step equals the whole cycle. This slider can be tempo-synced
+**Rate** - Controls the modulation rate. When the type is set to
+Step Seq, one step equals the whole cycle. This slider can be tempo synced
 and disabled from its context menu.
 Deactivating the rate effectively freezes the LFO to a certain constant value set by the Phase/Shuffle parameter.
-This can be useful for manually scrubbing in a waveform cycle of an LFO for instance, and can also be used in
+This can be useful for manually scrubbing in a waveform cycle of an LFO for example, and can also be used in
 the same way in the sequencer. This feature can also be used to make the modulation source act as a
 **randomizer** in tandem with the "Random" trigger mode. A simpler Random (see [Internal Modulators](#internal-modulators))
 modulation source can however also be used for that purpose.
 Furthermore, modulation can even be applied to the Phase/Shuffle parameter with another modulation source
 which opens up a lot of possibilities, such as effectively using the frozen LFO as a mod mapper.
 
-Note: In the LFO editor, when right-clicking parameters that can be tempo-synced, there will also be an option to Tempo sync all the LFO parameters at once.
+Note: In the LFO editor, when right clicking parameters that can be tempo synced, there will also be an option to Tempo sync all the LFO parameters at once.
 
 **Phase/Shuffle** - Controls the starting phase of the modulation waveform. As with any parameter,
 it can be modulated. However, in this case, its modulated value will not change after the modulation is triggered
-(for instance, it's not possible to shift an LFO's phase while a note is pressed).
+(for example, it's not possible to shift an LFO's phase while a note is pressed).
 Only starting phase is taken into account.
 
 In **Step Seq** mode the parameter acts as shuffle instead, and can be extended from its context menu for
 bipolar shuffle, useful for adding swing to the sequencer.
 
-**Amplitude** – Controls the amplitude of the modulation. This is the parameter
+**Amplitude** - Controls the amplitude of the modulation. This is the parameter
 you should use if you want to control the depth of an LFO with a
-controller (like controlling vibrato depth with the modulation wheel, for instance). This control can also be
-extended form its context menu, which allows you to reach a negative amplitude range (-100 to 100% instead of 0 to 100%).
+controller (like controlling vibrato depth with the modwheel, for example). This control can also be
+extended from its context menu, which allows you to reach a negative amplitude range (-100 to 100% instead of 0 to 100%).
 
-**Deform** – Deform the modulation shape in various ways. The effect varies depending on the selected shape.
+**Deform** - Deform the modulation shape in various ways. The effect varies depending on the selected shape.
 Different deform types are available for the **Sine**, **Triangle**, **Sawtooth**, **S&H**, **Envelope** and
-**Step Seq** shapes, and can be accessed by right-clicking on the **Deform** slider.
+**Step Seq** shapes, and can be accessed by right clicking on the **Deform** slider.
 
-**Trigger mode** – Chooses how the LFO is triggered when a new note is played:
+**Trigger mode** - Chooses how the LFO is triggered when a new note is played:
 
--   **Freerun** – The LFO's starting phase is synchronized with the host's song position to make it continuously running in the background. The modulation will be trigged at its starting phase when playback position is either at the beginning position and the song starts playing, or when playback position goes back at the beginning of a loop
-    for instance. Freerun behaves the same on voice LFOs or scene LFOs.
--   **Keytrigger** – The LFO's starting phase is triggered when a new note is pressed.
-    If the synth is set to "Poly", each new voice gets its own LFO triggered with it when using a voice LFO.
-    However, when using an scene LFO, the first voice sets the LFO's position, then the other ones will follow it.
--   **Random** – The LFO's starting phase is set to a random point in its cycle. If the synth is set to "Poly",
-    each new voice gets its own LFO triggered with it when using an voice LFO.
-    However, when using an scene LFO, the first voice sets the LFO's position, then the other ones will follow it.
+-   **Freerun** - The LFO's starting phase is synchronized with the host's song position to make it continuously running in the background. The modulation will be triggered at its starting phase when playback position is either at the beginning position and the song starts playing, or when playback position goes back at the beginning of a loop
+    for example. Freerun behaves the same on Voice LFOs or Scene LFOs.
+-   **Keytrigger** - The LFO's starting phase is triggered when a new note is pressed.
+    If the synth is set to "Poly", each new voice gets its own LFO triggered with it when using a Voice LFO.
+    However, when using a Scene LFO, the first voice sets the LFO's position, then the other ones will follow it.
+-   **Random** - The LFO's starting phase is set to a random point in its cycle. If the synth is set to "Poly",
+    each new voice gets its own LFO triggered with it when using a Voice LFO.
+    However, when using a Scene LFO, the first voice sets the LFO's position, then the other ones will follow it.
 
-For **scene LFOs** only, the right-click menu of the trigger mode control offers one further option:
+For **Scene LFOs** only, the context menu of the trigger mode control offers one further option:
 
--   **Retrigger on New Note** – Normally a scene LFO is triggered by the first note of a phrase and then left
+-   <oscase>Retrigger on New Note</oscase> - Normally a Scene LFO is triggered by the first note of a phrase and then left
     to run, so notes played while others are held do not disturb it. With this enabled, every new note retriggers
     the LFO. Voice LFOs already behave this way, which is why the option is not offered for them.
 
@@ -332,7 +332,7 @@ and can then be shaped by the LFO EG.
 Also, note that when using the Envelope shape, the envelope will always trigger on key trigger,
 no matter what the trigger mode is set to.
 
-The LFO envelope generator can be completely disabled by right-clicking on one of its controls and unchecking
+The LFO envelope generator can be completely disabled by right clicking on one of its controls and unchecking
 the **Enabled** option.
 
 ![Illustration 44: LFO envelope generator](./images/lfo_eg.png)
@@ -346,40 +346,40 @@ _6-stage DAHDSR envelope_
 The **Step Seq** shape houses a step sequencing editor where the LFO display would be. It allows you to draw
 the output waveform with up to 16 steps.
 
-![Illustration 46: Step sequencer editor](./images/stepseq.png)
+![Illustration 46: Step Sequencer editor](./images/stepseq.png)
 
 _Step Sequencer editor_
 
-The two blue markers define loop-points in which the
+The two blue markers define loop points in which the
 sequence will repeat once it gets into the loop. The left mouse button is
 used for drawing while the right one can be used to clear the values to
 zero.
 
-To quickly reset a step to 0, either double-click on a step, or hold down Ctrl/Command and click or drag with the mouse over
+To quickly reset a step to 0, either double click on a step, or hold <kbd>Ctrl</kbd> and click or drag with the mouse over
 the desired step(s).
 
-Right-clicking and dragging over steps allows you to draw a straight line over the desired steps,
+Right clicking and dragging over steps allows you to draw a straight line over the desired steps,
 thus creating a perfectly linear staircase pattern.
 
-Holding down **Shift** while drawing will quantize the values to
+Holding down <kbd>Shift</kbd> while drawing will quantize the values to
 the scale degrees (1/12<sup>th</sup> in case of standard tuning, or possibly other
 for custom tuning) spanning the range of **one octave**.
-Furthermore, holding down **Shift + Alt/Option** makes two times more values available, hence
+Furthermore, holding down <kbd>Shift+Alt</kbd> makes two times more values available, hence
 useful when modulating pitch by **two octaves** instead.
 
-For more information on microtonal pitch modulation using the step sequencer, visit our
+For more information on microtonal pitch modulation using the Step Sequencer, visit our
 [Tuning Guide](/surge-xt/microtuning-guide/step-sequencing/).
 
-The step sequencers inside **voice LFOs** have an extra lane at the top of the
-step editor allowing to re-trigger the two regular voice envelopes
+The Step Sequencers inside **Voice LFOs** have an extra lane at the top of the
+step editor allowing to retrigger the two regular voice envelopes
 (The Amplifier and Filter Envelope Generators) when the small
 rectangle is filled at that particular step.
 
 ![Illustration 47: Envelope retrigger pane of LFO 1](./images/illu14.png)
 
-_Step Seq of LFO 1 containing the re-trigger pane_
+_Step Seq of LFO 1 containing the retrigger pane_
 
-However, shift-clicking or right-clicking those rectangles allows the specified step in the sequencer to **only
+However, shift clicking or right clicking those rectangles allows the specified step in the sequencer to **only
 trigger one of the two envelopes**. When the step is half-filled on the left,
 only the filter envelope will be triggered. When filled on the right, only the amplifier envelope will be triggered.
 
@@ -395,7 +395,7 @@ will make the output smoother.
 | **Negative deform** | ![Illustration 49: Negative deform](./images/stepseq_deform1.png) |
 | **Positive deform** | ![Illustration 50: Positive deform](./images/stepseq_deform2.png) |
 
-![Illustration 51: Effect of the deform parameter on the step sequencer waveform](./images/illu15.png)
+![Illustration 51: Effect of the deform parameter on the Step Sequencer waveform](./images/illu15.png)
 
 _Effect of the deform parameter on the step Seq waveform_
 
@@ -409,16 +409,16 @@ you can practically create any modulation shape you could think of.
 
 ![Illustration 52: Multi-segment envelope generator](./images/mseg.png)
 
-To open this MSEG editing window, you can either click on the little pencil button next to the wave display (1),
-click on the wave display itself (2), or double-click on the MSEG icon in the modulation type selector (3):
+To open this MSEG editor, you can either click on the little pencil button next to the waveform display (1),
+click on the waveform display itself (2), or double click on the MSEG icon in the modulation type selector (3):
 
 ![Illustration 53: Opening multi-segment envelope generator](./images/open_mseg.png)
 
 **Default MSEG state**
 
-Once opened, you will see a shape working as an envelope if you're using a voice LFO, or a triangle wave
-working as an LFO if you're using a scene LFO. In any case, you can either build upon these
-shapes if they suit your needs, or you can reset them to a simple straight line by right-clicking anywhere
+Once opened, you will see a shape working as an envelope if you're using a Voice LFO, or a triangle wave
+working as an LFO if you're using a Scene LFO. In any case, you can either build upon these
+shapes if they suit your needs, or you can reset them to a simple straight line by right clicking anywhere
 in the edit window, then choosing **Create -> Minimal MSEG**. More information on those menu entries can be
 found below.
 
@@ -426,41 +426,41 @@ found below.
 
 **Zooming and panning**
 
-In the MSEG editor, you can pan the view left or right by either left-clicking or middle-clicking,
+In the MSEG Editor, you can pan the view left or right by either left clicking or middle clicking,
 then drag on the background left or right.
 
-You can also zoom in and out by either scrolling with the mouse wheel or left-clicking
-then dragging your mouse up or down. Alternatively, you can again middle-click and drag if you prefer.
+You can also zoom in and out by either scrolling with the mousewheel or left clicking
+then dragging your mouse up or down. Alternatively, you can again middle click and drag if you prefer.
 
 **Moving nodes**
 
-To move a node, simply left-click and drag it. To do the same with multiple nodes at the same time, you can
-Shift + left-click and drag, which makes a selection.
+To move a node, simply left click and drag it. To do the same with multiple nodes at the same time, you can
+<kbd>Shift</kbd> + left click and drag, which makes a selection.
 
 **Adding and removing nodes**
 
 In Surge XT's MSEG, a segment is comprised of its starting node (point) and the segment itself. A "segment's end node"
-is actually the next segment's starting node. To add a new node, simply double-click where you want it to
-be added. To remove a node and its following segment, simply double-click on the node you want to remove.
+is actually the next segment's starting node. To add a new node, simply double click where you want it to
+be added. To remove a node and its following segment, simply double click on the node you want to remove.
 Note that you can only remove nodes if there are more than two nodes remaining in the shape.
 
 **Control points**
 
 In addition, you will also often find a **control point** in the middle of a segment. This one can be dragged
 vertically (and also sometimes horizontally) to alter the segment's curvature or other properties depending
-on the line type. To reset a control point to its default position, simply double-click on it.
+on the line type. To reset a control point to its default position, simply double click on it.
 
 **Further gestures**
 
--   **Shift + mousewheel** over a segment cycles through the segment types, making it a quick way to audition
+-   <kbd>Shift</kbd> + **mousewheel** over a segment cycles through the segment types, making it a quick way to audition
     various types without going through the context menu each time.
 
--   **Ctrl/Command + Shift + drag** draws a zoom lasso: the area you drag out becomes the new view.
+-   <kbd>Ctrl+Shift</kbd> + **drag** draws a zoom lasso: the area you drag out becomes the new view.
     The cursor changes to an I-beam while you do this, where an ordinary selection lasso shows a crosshair.
 
--   **Ctrl/Command + Shift + Alt/Option + drag** draws freehand, and Surge XT fits a curve through what you drew.
+-   <kbd>Ctrl+Shift+Alt</kbd> + **drag** draws freehand, and Surge XT fits a curve through what you drew.
 
-See also [MSEG Editor Keyboard Navigation](/surge-xt/manual-nightly/accessibility/#mseg-editor-keyboard-navigation) for controlling the MSEG editor entirely
+See also [MSEG Editor Keyboard Navigation](/surge-xt/manual-nightly/accessibility/#mseg-editor-keyboard-navigation) for controlling the MSEG Editor entirely
 from the keyboard.
 
 **MSEG editing and behavior options**
@@ -474,7 +474,7 @@ At the bottom of the editor are a couple of options to configure editing modes a
     -   **Draw** - Locks horizontal dragging of nodes, allowing you to draw over existing nodes to set their value in a
         simple sweeping motion.
 
--   **Edit Mode** - Configures the MSEG editor to work in Envelope or LFO mode.
+-   **Edit Mode** - Configures the MSEG Editor to work in Envelope or LFO mode.
 
     -   **Envelope** - Displays draggable loop points and region (effectively representing the Sustain stage in an envelope).
     -   **LFO** - Hides the draggable loop points and region, links the value of the start and end nodes to complete the
@@ -489,74 +489,32 @@ At the bottom of the editor are a couple of options to configure editing modes a
 
 -   **Snap To Grid**
     -   **Horizontal** - Enables horizontal snapping to the grid. The number field to the right corresponds to the
-        horizontal grid resolution. You can also temporarily enable horizontal snapping by holding down the Ctrl/Command key
+        horizontal grid resolution. You can also temporarily enable horizontal snapping by holding down the <kbd>Ctrl</kbd> key
         while dragging.
     -   **Vertical** - Enables vertical snapping to the grid. The number field to the right corresponds to the
-        vertical grid resolution. You can also temporarily enable vertical snapping by holding down the Alt/Option key
+        vertical grid resolution. You can also temporarily enable vertical snapping by holding down the <kbd>Alt</kbd> key
         while dragging.
 
 -   **Selected Node** - Selects a node by number, which is mostly useful for reaching a node from the keyboard, or
     for seeing which node the editor currently considers selected.
 
 -   **Deform** - **Use** and **Invert** toggles for the selected nodes, the same settings that the segment
-    context menu offers as **Use Deform for Segment** and **Invert Deform Value**.
+    context menu offers as <oscase>Use Deform for Segment</oscase> and <oscase>Invert Deform Value</oscase>.
 
 -   **Trigger EG** - **Filter** and **Amp** toggles for the selected nodes, matching the **Trigger** entries in the
-    segment context menu. These are not available for scene LFOs.
+    segment context menu. These are not available for Scene LFOs.
 
 **Segment options**
 
-Each segment has options in a context menu which can be accessed with a right-click in the
-area of that segment. Some of them are only applied to the right-clicked segment, while others are applied
-to the whole shape:
-
--   **Actions**
-
-    -   **Split** - Splits the segment into two by adding a new node in its center
-    -   **Delete** - Remove the segment and its starting node
-    -   **Double duration** - Doubles the total duration of the whole shape
-    -   **Half duration** - Halves the total duration of the whole shape
-    -   **Flip vertically** - Flips the whole shape vertically
-    -   **Flip horizontally** - Flips the whole shape horizontally
-    -   **Quantize notes to snap division** - Quantizes the nodes in the whole shape to the nearest horizontal grid position. Available in Envelope edit mode only.
-    -   **Quantize notes to whole units** - Quantizes the nodes in the whole shape horizontally to the nearest whole time units. Available in Envelope edit mode only.
-    -   **Distribute nodes evenly** - Distributes the existing nodes from the whole shape evenly in the horizontal axis between the first and last node.
-
--   **Create**
-
-    -   **Minimal MSEG** - Loads a straight line going from 1 to 0 in value, a great starting point to build upon.
-    -   **Default voice MSEG** - Loads the default voice MSEG preset (envelope shape).
-    -   **Default scene MSEG** - Loads the default scene MSEG preset (triangle wave LFO shape).
-    -   **8 to 128 step sequencer** - Replaces the existing shape by an 8 to 128-step sequencer shape.
-    -   **8 to 128 sawtooth plucks** - Replaces the existing shape by an 8 to 128 sawtooth plucks shape.
-    -   **8 to 128 lines sine** - Replaces the existing shape by a sine wave made out of 8 to 128 segments.
-
--   **Trigger**
-
-    -   **Filter EG** - Triggers the hardwired filter envelope generator at that point.
-    -   **Amp EG** - Triggers the hardwired amplifier envelope generator at that point.
-    -   **Nothing** - Disables the triggering of both the filter and amplifier envelope generators at that point.
-    -   **All** - Enables the triggering of both the filter and amplifier envelope generators at that point.
-
--   **Settings**
-
-    -   **Link Edge Nodes** - Links the value of the start and end nodes (useful for seamless looping).
-    -   **Use Deform for Segment** - Sets if the selected segment is affected by the
-        Deform parameter found in the LFO editor or not (see [deform parameter](#parameters)).
-    -   **Invert Deform Value** - Inverts the deform polarity applied to the selected segment.
-
--   **Type-in entries** - The menu also lists the values of the segment you right-clicked, each of which can be
-    typed in directly: **Duration**, **Value**, "Control Point" for segment types that have it,
-    and for segments that have a two-dimensional control point, **Control Point X** and **Control Point Y**.
-
--   **Set Loop Start** / **Set Loop End** - Available when you right-click a node, these set the loop
-    boundaries without dragging the loop markers.
+Right click a segment to see its options. Some of them apply only to that segment, while others apply
+to the whole shape. The menu is laid out in two columns: the left one lists the segment types, the right one
+holds everything else.
 
 -   **Segment types** - List of line types from which a segment can be. The control point, if present, will have a different effect depending on the type used.
     The menu groups them as below.
     -   **Hold** - Holds the value of the previous node up to the segment's end node. No control point available.
     -   **Linear** - Single line. The control point controls the curvature of the segment.
-    -   **S-Curve** - Curved line. The control point determines how abrupt the S-shape is and its direction.
+    -   <oscase>S-Curve</oscase> - Curved line. The control point determines how abrupt the S-shape is and its direction.
     -   **Bezier** - Single line. The control point can freely bend the segment.
     -   **Sine, Triangle, Sawtooth, Square** - Sine, triangle, sawtooth or square waves.
         The control point determines how many wave cycles there are between the segment's beginning and end node.
@@ -568,10 +526,52 @@ to the whole shape:
     -   **Bump** - Single line. The control point can be moved up or down to create a "bump" in the segment.
     -   **Stairs, Smooth Stairs** - Stair or smooth stairs line types. The control point determines
         how many steps there are between the segment's beginning and end node.
-    -   **Brownian Bridge** - Random between the beginning and end node every time it's being triggered.
+    -   <oscase>Brownian Bridge</oscase> - Random between the beginning and end node every time it's being triggered.
         Moving the control point down adjusts the number of steps while quantizing them up to 24 equidistant steps
-        (useful for random scales, for instance). Moving the control point up also adjusts the number of steps, but
+        (useful for random scales, for example). Moving the control point up also adjusts the number of steps, but
         this time without any quantization. The horizontal value of the control point adjusts correlation.
+
+-   **Type-in entries** - The values of the segment you right clicked, each of which can be
+    typed in directly: **Duration**, **Value**, **Control Point** for segment types that have it,
+    and for segments that have a two-dimensional control point, **Control Point X** and **Control Point Y**.
+
+-   <oscase>Set Loop Start</oscase> / <oscase>Set Loop End</oscase> - Move the loop boundaries to the right clicked segment without
+    dragging the loop markers. Shown only in Envelope edit mode, when **Loop Mode** is not set to **Off**.
+
+-   **Actions**
+
+    -   **Split** - Splits the segment into two by adding a new node in its center
+    -   **Delete** - Remove the segment and its starting node
+    -   <oscase>Double Duration</oscase> - Doubles the total duration of the whole shape. Available in Envelope edit mode only.
+    -   <oscase>Half Duration</oscase> - Halves the total duration of the whole shape. Available in Envelope edit mode only.
+    -   <oscase>Flip Vertically</oscase> - Flips the whole shape vertically
+    -   <oscase>Flip Horizontally</oscase> - Flips the whole shape horizontally
+    -   <oscase>Quantize Nodes to Snap Divisions</oscase> - Quantizes the nodes in the whole shape to the nearest horizontal grid position. Available in Envelope edit mode only.
+    -   <oscase>Quantize Nodes to Whole Units</oscase> - Quantizes the nodes in the whole shape horizontally to the nearest whole time units. Available in Envelope edit mode only.
+    -   <oscase>Distribute Nodes Evenly</oscase> - Distributes the existing nodes from the whole shape evenly in the horizontal axis between the first and last node.
+
+-   **Create**
+
+    -   **Minimal MSEG** - Loads a straight line going from 1 to 0 in value, a great starting point to build upon.
+    -   <oscase>Default Voice MSEG</oscase> - Loads the default voice MSEG preset (envelope shape).
+    -   <oscase>Default Scene MSEG</oscase> - Loads the default scene MSEG preset (triangle wave LFO shape).
+    -   **8 to 128 Step Sequencer** - Replaces the existing shape by an 8 to 128-step sequencer shape.
+    -   **8 to 128 Lines Sine** - Replaces the existing shape by a sine wave made out of 8 to 128 segments.
+    -   **8 to 32 Sawtooth Plucks** - Replaces the existing shape by an 8 to 32 sawtooth plucks shape.
+
+-   **Trigger** - Not available for Scene LFOs.
+
+    -   **Filter EG** - Triggers the hardwired filter envelope generator at that point.
+    -   **Amp EG** - Triggers the hardwired amplifier envelope generator at that point.
+    -   **Nothing** - Disables the triggering of both the filter and amplifier envelope generators at that point.
+    -   **All** - Enables the triggering of both the filter and amplifier envelope generators at that point.
+
+-   **Settings**
+
+    -   <oscase>Link Edge Nodes</oscase> - Links the value of the start and end nodes (useful for seamless looping).
+    -   <oscase>Use Deform for Segment</oscase> - Sets if the selected segment is affected by the
+        Deform parameter found in the LFO editor or not (see [deform parameter](#parameters)).
+    -   <oscase>Invert Deform Value</oscase> - Inverts the deform polarity applied to the selected segment.
 
 ##### Formula
 
@@ -579,15 +579,15 @@ The Formula modulator shape is a fully-fledged and Lua-enabled scriptable modula
 shape may not be as straight forward to use and to understand as the others listed above, in its complexity
 hides true modulation power, which technically-geared users will truly appreciate.
 
-Surge XT comes with a series of tutorials for the formula modulator available in the patch browser,
-each of them explaining different aspects and ideas you can re-create in the formula editor:
+Surge XT comes with a series of tutorials for the Formula modulator available in the Patch Browser,
+each of them explaining different aspects and ideas you can recreate in the formula editor:
 
 ![Illustration 55: Formula modulator](./images/formula_modulator.png)
 
 These tutorials are definitely worth consulting, but here are some basic principles that may help you get started
-with the formula modulator.
+with the Formula modulator.
 
-Every formula modulator instance must contain at least a **process** function. This is where the modulator
+Every Formula modulator instance must contain at least a **process** function. This is where the modulator
 output will be set or calculated.
 
 Different **variables** can be accessed (and some modified), allowing you to create the desired modulation
@@ -600,7 +600,7 @@ behavior:
 | **block_size**         | Audio buffer size used by Surge XT                                                             |                                       |
 | **cc_breath**          | Breath controller signal                                                                       | Ranges from 0 to 1                    |
 | **cc_expr**            | Expression controller signal                                                                   | Ranges from 0 to 1                    |
-| **cc_mw**              | Modulation wheel value                                                                         | Ranges from 0 to 1                    |
+| **cc_mw**              | Modwheel value                                                                         | Ranges from 0 to 1                    |
 | **cc_sus**             | Sustain pedal value                                                                            | Toggles between 0 or 1                |
 | **chan_at**            | Monophonic aftertouch if MPE is disabled                                                       | Ranges from 0 to 1                    |
 | **clamp_output**       | Can be set to false to disable the output range limit                                          |                                       |
@@ -617,10 +617,10 @@ behavior:
 | **labels**             | Optional table for renaming the Rate, Phase, Deform and Amplitude sliders, set in **init**     | See below                             |
 | **latest_key**         | Keytrack value corresponding to the latest note played                                         | +1/-1 per octave centered at middle C |
 | **lowest_key**         | Keytrack value corresponding to the lowest note played                                         | +1/-1 per octave centered at middle C |
-| **lfo_id**             | Index number of this Formula's LFO slot                                                        | 1-6 for voice, 7-12 for scene LFOs    |
+| **lfo_id**             | Index number of this Formula's LFO slot                                                        | 1-6 for voice, 7-12 for Scene LFOs    |
 | **macros**             | See tutorial _Macros And Voice Parameters_ (#6)                                                |                                       |
 | **mpe_bendrange**      | MPE Pitch bend range                                                                           | Set in the MPE menu                   |
-| **mpe_enabled**        | Is set to true if MPE is enabled in the MPE settings sub-menu                                  |                                       |
+| **mpe_enabled**        | Is set to true if MPE is enabled in the MPE settings submenu                                  |                                       |
 | **output**             | Output value of the Formula modulator itself (see also **clamp_output**)                       | Outputs between -1 and 1 by default   |
 | **pb**                 | Current value of pitch bend                                                                    | Ranges from -1 to 1                   |
 | **pb_range_dn**        | Pitch bend down range                                                                          | Set as Bend Depth in the UI           |
@@ -633,7 +633,7 @@ behavior:
 | **released**           | Is set to true when the voice is in the release state                                          |                                       |
 | **retrigger_AEG**      | Can be set to true to trigger the Amplitude EG                                                 |                                       |
 | **retrigger_FEG**      | Can be set to true to trigger the Filter EG                                                    |                                       |
-| **samplerate**         | Host sample rate                                                                               |                                       |
+| **sample rate**         | Host sample rate                                                                               |                                       |
 | **scene_mode**         | Scene mode                                                                                     |                                       |
 | **songpos**            | Host song position                                                                             |                                       |
 | **split_point**        | Note or channel split point (depending on Scene mode)                                          |                                       |
@@ -709,14 +709,14 @@ You will see the output display update with the new shape. Applying also trims t
 If you close the editor through a keyboard shortcut while changes are still unapplied, Surge XT asks for
 confirmation first, rather than discarding them.
 
-Finally, you can switch to the **Prelude** view of the code by clicking on the corresponding button. The Surge
-prelude is loaded in each surge session and provides a set of built in utilities we've found handy in writing
+Finally, you can switch to the **Prelude** view of the code by clicking on the corresponding button. The Surge XT
+prelude is loaded in each Surge XT session and provides a set of built in utilities we've found handy in writing
 modulators. Its helpers live in the `math` and `mod` tables, so they are called as `math.linspace(...)` and
 `mod.pb_to_st()`. Among them are:
 
 -   Conversions and ranges: `math.clamp` (also available as `math.limit_range`), `math.rescale`, `math.norm`,
     `math.range`, `math.lin_to_dB`, `math.dB_to_lin`, `math.note_to_freq`, `math.freq_to_note`.
--   Table builders and maths: `math.linspace`, `math.logspace`, `math.cumsum`, `math.cumprod`, `math.full`,
+-   Table builders and math: `math.linspace`, `math.logspace`, `math.cumsum`, `math.cumprod`, `math.full`,
     `math.zeros`, `math.ones`, `math.offset`, `math.max_abs`, `math.sinc`, `math.gcd`, `math.lcm`,
     `math.parity`, `math.sgn`.
 -   Random distributions: `math.random_normal`, `math.random_poisson`, `math.random_exponential`,
@@ -737,20 +737,20 @@ everything described here applies to both.
 
 Finding your way around the text:
 
--   **Ctrl/Command + F** opens find, **Ctrl/Command + H** opens find and replace, and **Ctrl/Command + G**
+-   <kbd>Ctrl+F</kbd> opens find, <kbd>Ctrl+H</kbd> opens find and replace, and <kbd>Ctrl+G</kbd>
     goes to a line number. All three are also on the editor's menu.
 -   Selecting some text highlights every other occurrence of it, as do search matches and the line the caret
     is on, which makes it easy to see where a variable is used.
--   **Double-click** selects a word, **triple-click** selects the line, and **clicking a fourth time** selects
+-   **Double click** selects a word, **triple click** selects the line, and **clicking a fourth time** selects
     the whole script.
--   **Shift + mousewheel** scrolls horizontally. Dragging a selection past the edge scrolls and extends the
+-   <kbd>Shift</kbd> + **mousewheel** scrolls horizontally. Dragging a selection past the edge scrolls and extends the
     selection at the same time.
 
 Typing assistance:
 
 -   Lines are indented automatically after `function`, `while` and `if`, and a new line keeps the indentation
     of the one above it.
--   **Tab** always indents at the caret, and indents the whole selection when there is one. **Backspace**
+-   <kbd>Tab</kbd> always indents at the caret, and indents the whole selection when there is one. <kbd>Backspace</kbd>
     removes one level of indentation at a time rather than one space.
 -   Brackets, parentheses, braces and quotes are auto-inserted in pairs, and typing one of them with text
     selected encloses the selection instead of replacing it.
@@ -770,7 +770,7 @@ libraries with different helpers. The debugger described above is Formula-only; 
 ##### LFO Presets
 
 To the left of the **Rate** parameter, a small menu icon can be found. Clicking on it will reveal options to
-save the selected LFO state, open previously saved states, and finally **Refresh Presets** to update the list.
+save the selected LFO state, open previously saved states, and finally <oscase>Refresh Presets</oscase> to update the list.
 Presets will be categorized by modulation shape, and the menu separates them into **FACTORY PRESETS** and
 **USER PRESETS** sections.
 
@@ -778,7 +778,7 @@ When saving, the current name of the LFO is offered as the suggested filename. P
 you have given the modulator and, for Formula, its outputs.
 
 `.modpreset` files can also be loaded by dropping them anywhere on the Surge XT window - see
-[Drag and Drop](/surge-xt/manual-nightly/user-interface-basics/#drag-and-drop).
+[Drag&Drop](/surge-xt/manual-nightly/user-interface-basics/#dragdrop).
 
 ##### Raw Waveform and EG Only Outputs
 
@@ -786,7 +786,7 @@ Each LFO is comprised of three distinct modulation outputs: the full **LFO**, th
 the **envelope generator only**.
 
 While the full LFO output (default) will send the resulting LFO shape modulated with the integrated
-envelope generator, switching to **Raw Waveform** from the modulation source context-menu will bypass
+envelope generator, switching to <oscase>Raw Waveform</oscase> from the modulation source's context menu will bypass
 the envelope, and **Envelope Generator Only** will set aside the LFO shape itself and only produce an output
 from the envelope generator.
 Those three outputs are treated as three separate modulation sources.
@@ -797,14 +797,14 @@ Envelope Generator Only outputs of that modulator.
 ##### Copy/Paste Options
 
 Finally, after setting up an LFO, its settings with or without its targets can be copied and pasted to
-another LFO. To do this, simply right-click on the source LFO in the routing bar and use the desired
+another LFO. To do this, simply right click on the source LFO in the routing bar and use the desired
 **Copy** option, depending on what you want to replicate on the new modulation source. Then, use the
 **Paste** option to paste it.
 
 ##### Renaming
 
-LFOs and S-LFOs can be renamed to be more representative of their role and to help the user keep track of what each modulation source is doing in a patch. To do this, simply right-click on the LFO or SLFO in question,
-select **Rename Modulator...** and enter the desired name.
+LFOs and S-LFOs can be renamed to be more representative of their role and to help the user keep track of what each modulation source is doing in a patch. To do this, simply right click on the LFO or Scene LFO in question,
+select <oscase>Rename Modulator…</oscase> and enter the desired name.
 
 For more information on LFO algorithms, see
 [LFOs](#lfos) in the Technical Reference section.
@@ -831,7 +831,7 @@ This modulation source operates at voice level. It will generate a single random
 for each voice every time a voice is played.
 
 By default, this modulation source is bipolar and its value distribution is uniform. However, you can
-switch to a unipolar and normal versions of it by right-clicking on it and selecting **Switch to...**, and then choosing the desired type from the list. All of those can be used at the same time,
+switch to a unipolar and normal versions of it by right clicking the modulation source and selecting <oscase>Switch To</oscase>, and then choosing the desired type from the list. All of those can be used at the same time,
 so they can be considered independent modulation sources.
 
 Note that multiple parameters routed to that modulation source will all receive the same value (in percentage).
@@ -845,7 +845,7 @@ This modulation operates at the voice level. It will generate alternating values
 extremums.
 
 By default, this modulation source is bipolar. However, you can switch to a unipolar version of it by
-right-clicking on it and selecting **Switch to -> Alternate Unipolar**. The two can also be used at the same time,
+right clicking the modulation source and selecting **Switch to -> Alternate Unipolar**. The two can also be used at the same time,
 so they can be considered two independent modulation sources.
 
 #### Voice and Note Properties
@@ -862,7 +862,7 @@ There are 14 of those voice and note properties in the routing bar:
 | **Polyphonic Aftertouch (labeled Poly AT)** | Per note polyphonic aftertouch                          | Voice modulator                                   | Unipolar |
 | **Channel Aftertouch (labeled Channel AT)** | Monophonic aftertouch if MPE is disabled                | Scene modulator, <br/>Voice modulator in MPE mode | Unipolar |
 | **Pitch Bend**                              | Pitch bend wheel value                                  | Scene modulator                                   | Bipolar  |
-| **Modwheel**                                | Modulation wheel value                                  | Scene modulator                                   | Unipolar |
+| **Modwheel**                                | Modwheel value                                  | Scene modulator                                   | Unipolar |
 | **Breath**                                  | Breath controller signal                                | Scene modulator                                   | Unipolar |
 | **Expression**                              | Often used in pedals and for crescendos or decrescendos | Scene modulator                                   | Unipolar |
 | **Sustain**                                 | Sustain signal, often from a pedal                      | Scene modulator                                   | Unipolar |
@@ -872,16 +872,16 @@ There are 14 of those voice and note properties in the routing bar:
 | **Highest Key**                             | Keytrack value corresponding to the highest note played | Scene modulator                                   | Bipolar  |
 | **Latest Key**                              | Keytrack value corresponding to the latest note played  | Scene modulator                                   | Bipolar  |
 
-**Timbre** is bipolar by default, but can be switched to unipolar from the **MPE Timbre Range** entry in the
-[MPE Settings](/surge-xt/manual-nightly/main-menu/#mpe-settings) menu, or from the right-click menu of the Timbre modulation source itself.
+**Timbre** is bipolar by default, but can be switched to unipolar from the <oscase>MPE Timbre Range</oscase> entry in the
+[MPE Settings](/surge-xt/manual-nightly/main-menu/#mpe-settings) menu, or from its own context menu.
 
-The **Sustain** source's right-click menu offers **Detach Sustain Pedal from Voicing**, which stops the sustain
+The **Sustain** source's context menu offers <oscase>Detach Sustain Pedal from Voicing</oscase>, which stops the sustain
 pedal from holding notes and leaves it as a pure modulation source. This is a patch-wide setting, affecting both
 scenes, and is useful when you want the pedal to control something other than note length.
 
-Note that only scene-level modulation sources can be routed to FX sends and parameters.
-For instance, you can use **Latest Key** instead of **Keytrack** to modulate FX parameters, as Keytrack is
-a voice-level modulation.
+Note that only scene level modulation sources can be routed to FX sends and parameters.
+For example, you can use **Latest Key** instead of **Keytrack** to modulate FX parameters, as Keytrack is
+a voice level modulation.
 See [Voice vs. Scene](#voice-vs-scene-modulators) modulators for more details.
 
 ![Illustration 56: Routing bar sections](./images/routingbar_sections.png)
@@ -890,7 +890,7 @@ See [Voice vs. Scene](#voice-vs-scene-modulators) modulators for more details.
 
 There are 8 macros, and by default, they are blank.
 
-What separates these assignable controllers from the rest is that with a right-click, they can be
+What separates these assignable controllers from the rest is that with a right click, they can be
 assigned to a MIDI controller or any MIDI CC signal, and their value can be edited on-screen
 with the blue digital slider below their names.
 
@@ -899,15 +899,15 @@ slider banks for a lot of midi controllers.
 
 See [MIDI CC Information](/surge-xt/manual-nightly/technical-reference/#midi-ccs-for-macros) in the Technical Reference section for more information.
 
-The right-click context menu also allows you to rename the controller.
+The context menu of the macro allows you to rename it.
 There is also the typical routing and clearing options,
 (see [Routing](#routing)) and you can choose if their modulation is bipolar (both positive and negative with 0
 in the middle) or unipolar (just positive).
 
-Macros can also be dragged and dropped over other macros to make them switch place. To do so, simply left-click + drag over the desired macro slot location.
+Macros can also be dragged and dropped over other macros to make them switch place. To do so, simply left click + drag over the desired macro slot location.
 
 Finally, note that macros are considered **global modulators**, meaning they are shared between and act on both
-scenes A and B. This is useful in case you would want to quickly control certain parameters from both scenes
+scenes. This is useful in case you would want to quickly control certain parameters from both scenes
 in a single place.
 
 **Note**: macro values are always available to [Formula](#formula) modulators through the `macros` table. Earlier

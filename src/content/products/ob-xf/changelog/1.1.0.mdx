@@ -2,21 +2,21 @@
 title: OB-Xf 1.1.0
 version: "1.1.0"
 sidebar:
-    hidden: true
-    label: 1.1.0 - unreleased
+    label: 1.1.0 - Dec 7, 2026
     order: 95
-nightly: true
+date: 2026-12-07
 ---
 
-OB-Xf 1.1.0 is the first release since 1.0.3 in March 2026. The headline additions are MPE
+A first minor version uptick of OB-Xf brings a host of new features, including MPE
 support built on a new per-voice modulation matrix, import and conversion of OB-Xd patches and
-banks, the Patch Mutator, tabbed settings panels for MPE and MTS-ESP, CLAP preset discovery and
-remote controls, and a rewritten voice renderer that runs four voices at a time.
+banks, the Patch Mutator, CLAP preset discovery and remote controls,
+and a rewritten voice engine which processes four voices at a time.
 
 ## MPE
 
 - Added MPE support!
-- Added a per-voice modulation matrix, which allows routing the five MPE gestures (Bend, Press, Slide, Strike, Lift) between 23 different destinations
+- Added a per-voice modulation matrix, which allows routing the four MPE gestures (Press, Slide, Strike, Lift) between 23 different destinations -
+  of course, Bend MPE gesture has a fixed routing to per-voice pitch bend
 - MPE Glide can be optionally smoothed (see Menu -> MPE)
 - Added basic RPN handling; RPN 0 sent on the MPE global channel sets the global pitch bend range
 
@@ -28,19 +28,6 @@ remote controls, and a rewritten voice renderer that runs four voices at a time.
 - Long scale names will show their full name when hovering above the MTS-ESP status display
 - Added support for MTS-ESP sources with multi-channel tuning tables
 
-## Patch Management
-
-- Clicking the RAND button now mutates the current patch instead of randomizing all parameters.
-    - This method produces usable results far more often
-    - Right-clicking the RAND button offers selecting which sections should be affected by mutation
-- OB-Xd patches and banks can now be imported and converted - `.fxp` and `.fxb` files load from the menu or by drag and drop
-    - Init patches are skipped when importing a bank, and the bank filename is attached to each imported patch as its Project
-- Added "Set Current Patch as Default" function
-- Deleting a patch now asks for confirmation
-- Hovering the patch name now always shows a bubble with the patch's category, plus author and project, if set
-- Right-clicking the patch name now opens the Patch Browser
-- Added more factory patches and updated several existing ones
-
 ## DSP
 
 - Added Osc 2 Keytrack function. With keytracking off, Osc 2 holds at middle C and the Osc 2 Pitch knob
@@ -50,6 +37,23 @@ remote controls, and a rewritten voice renderer that runs four voices at a time.
 - Fixed MIDI CC smoothing not working properly
 - The voice counter now resets when polyphony changes
 - Fixed a crash when stealing voices in HIGHEST mode with all voices at or above MIDI note 120
+
+## Patch Management
+
+- Clicking the RAND button now mutates the current patch instead of randomizing all parameters.
+    - This method produces usable results far more often
+    - Right-clicking the RAND button offers selecting which sections should be affected by mutation
+- OB-Xd patches and banks can now be imported and converted - `.fxp` and `.fxb` files load from the menu or by drag&drop
+    - Init patches are skipped when importing a bank, and the bank filename is attached to each imported patch as its Project
+- Added "Set Current Patch as Default" function
+- Deleting a patch now asks for confirmation, and option to delete patch doesn't show for factory patches
+- Hovering the patch name now always shows a bubble with the patch's category, plus author and project, if set
+- Right-clicking the patch name now opens the Patch Browser
+
+## Content
+- Added factory patches (including a full 128 patch General MIDI bank by Alexey Zhehanov!)
+- Minor updates to several existing patches
+- Removed a duplicate Accordion 1 patch
 
 ## User Interface
 
@@ -68,7 +72,7 @@ remote controls, and a rewritten voice renderer that runs four voices at a time.
 - Updated both Default and Default Vector themes to support the new features
 - Text input widget color can now be specified in the theme file
 - Fixed the Vibrato LFO Wave button being assigned the wrong asset in both themes
-- Minor tweaks and fixes to the two default themes
+- Minor tweaks and fixes to the default themes
 
 ## Undo
 
@@ -77,10 +81,10 @@ remote controls, and a rewritten voice renderer that runs four voices at a time.
 
 ## Host Integration
 
-- Added CLAP preset discovery
-- Added CLAP remote controls
+- Implemented CLAP preset discovery and remote control pages
 - Parameters are now grouped by UI section for hosts that display parameter hierarchies
-- VST3 now receives MIDI program changes
+- VST3 now receives MIDI program changes, and MIDI CC #0 (Bank Select MSB) set to 1 will focus to programs 128-255
+- MIDI Learn will additionally refuse MIDI CCs related to (N)RPN messages: #6, #38, #100, #101
 - Host-side context menus are disabled in DaVinci Resolve and in hosts JUCE cannot identify
 - Fixed dropdown list values not round-tripping through host-side context menus
 - Fixed parameter updates being dropped when initializing a patch, which could leave a parameter (say, a long envelope attack) at its previous value
@@ -112,6 +116,7 @@ remote controls, and a rewritten voice renderer that runs four voices at a time.
 - Added a Linux ARM build
 - Added Python bindings, including patch lookup and MPE matrix access
 - macOS builds moved to Xcode 16.2
+- On macOS, `~/Music` folder is preferred for user data for fresh installs (new Apple directive)
 - On Linux, the user folder now lands in `Documents/Surge Synth Team/OB-Xf` when the XDG Documents folder is disabled, instead of straight in the home directory
     - An existing `Documents/OB-Xf` folder is still used
 - The Linux release now builds on the Ubuntu 22 container

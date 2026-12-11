@@ -19,6 +19,10 @@ const currentProjectData = projects.find((p) => p.id === currentProject);
 const nav = await buildNav(currentProject);
 
 const flat = [...nav.items.filter((entry): entry is NavItem => !isGroup(entry)), ...nav.trailing];
+
+// Off-site entries (GitHub, marked ↗) open in a new tab, so the site stays put.
+const newTab = (href: string) =>
+    /^https?:\/\//.test(href) ? { target: "_blank", rel: "noopener" } : {};
 ---
 
 <nav
@@ -75,7 +79,8 @@ const flat = [...nav.items.filter((entry): entry is NavItem => !isGroup(entry)),
                             <li>
                                 <a
                                     class="rounded px-2 py-1 whitespace-nowrap transition-colors"
-                                    href={entry.href}>
+                                    href={entry.href}
+                                    {...newTab(entry.href)}>
                                     {entry.label}
                                 </a>
                             </li>
@@ -93,6 +98,7 @@ const flat = [...nav.items.filter((entry): entry is NavItem => !isGroup(entry)),
                                         <li>
                                             <a
                                                 href={item.href}
+                                                {...newTab(item.href)}
                                                 class="block px-4 py-2 whitespace-nowrap transition-colors">
                                                 {item.label}
                                             </a>
@@ -109,7 +115,8 @@ const flat = [...nav.items.filter((entry): entry is NavItem => !isGroup(entry)),
                         <li>
                             <a
                                 class="rounded px-2 py-1 whitespace-nowrap transition-colors"
-                                href={item.href}>
+                                href={item.href}
+                                {...newTab(item.href)}>
                                 {item.label}
                             </a>
                         </li>
@@ -175,6 +182,7 @@ const flat = [...nav.items.filter((entry): entry is NavItem => !isGroup(entry)),
                         {group.items.map((item) => (
                             <a
                                 href={item.href}
+                                {...newTab(item.href)}
                                 class="nav-mobile-item rounded px-2 py-1 transition-colors">
                                 {item.label}
                             </a>
@@ -186,7 +194,10 @@ const flat = [...nav.items.filter((entry): entry is NavItem => !isGroup(entry)),
 
         {
             flat.map((item) => (
-                <a class="nav-mobile-item rounded px-2 py-1 transition-colors" href={item.href}>
+                <a
+                    class="nav-mobile-item rounded px-2 py-1 transition-colors"
+                    href={item.href}
+                    {...newTab(item.href)}>
                     {item.label}
                 </a>
             ))

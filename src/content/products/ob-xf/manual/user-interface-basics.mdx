@@ -4,10 +4,10 @@ sidebar:
   order: 3
 ---
 
-OB-Xf user interface is seperated into the following sections:
+OB-Xf user interface is separated into the following sections:
 - [Programmer](../programmer)
-- [Master](../master)
-- [Global](../global)
+- [Master](../master), with [MTS-ESP](../mts-esp) settings as second page
+- [Global](../global), with [MPE](../mpe) settings as second page
 - [Oscillators](../oscillators)
 - [Control](../control)
 - [Mixer](../mixer)
@@ -31,16 +31,17 @@ OB-Xf parameters can be controlled with knobs, toggle buttons, multi-state butto
 - Holding **Shift** while dragging vertically moves the knob with much higher precision.
 - **Mousewheel** moves the knob in steps.
 - Holding **Shift** while operating the mousewheel moves the slider in small steps.
-- For knobs pertaining to pitch adjustment, holding **Alt (⌥ on macOS)** will jump in predefined intervals (4th, 5th, octave, and their multiples).
-- **Hovering** above the knob will uncover a popup showing the parameter's value.
-- **Double-click** resets the parameter to its default value.
-- **Right-click** displays the parameter's context menu
+- For knobs pertaining to pitch adjustment (**Osc 1**, **Osc 2** and **Env to Pitch**), holding **Alt (⌥ on macOS)** while dragging will jump in predefined intervals (4th, 5th, octave, and their multiples),
+  while holding **Ctrl (⌘ on macOS)** will snap to whole semitones. For the **Transpose** knob, holding **Alt (⌥ on macOS)** jumps in octaves.
+- **Hovering** above the knob will uncover a pop-up showing the parameter's value.
+- **Double click** resets the parameter to its default value.
+- **Right click** displays the parameter's context menu
 
 #### Knob Context Menu
 
 {/* ![Illustration 3: Knob context menu in standalone](INSERT-IMAGE-PATH-HERE) */}
 
-The knob context menu provides the full name of the parameter, a text entry field displaying the parameter value (which is also automatically selected and awaiting text input),
+The knob context menu provides the full name of the parameter, a <oscase>Set Value…</oscase> text entry field displaying the parameter value (which is also automatically selected and awaiting text input),
 and and option to reset the parameter to its default value.
 
 Pan knobs in Voice Variation section provide additional options. More about that in [Voice Variation](/ob-xf/manual/voice-variation/) section.
@@ -66,7 +67,7 @@ They are signified either by existence of two LEDs on them, or by rotating throu
 
 These controls provide multiple options through a context menu, and are stylized to look like 14-segment LCDs for that ultimate vintage synthesizer vibe.
 
-Simply click on the LCD and the options will show!
+Simply click on the LCD and the options will show! Using the **mousewheel** over the LCD steps through the options directly.
 
 
 ### Text Entry

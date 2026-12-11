@@ -1,41 +1,70 @@
 ---
 title: Presets
 sidebar:
-  order: 10
+  order: 8
 ---
 
-Like the Settings window, the Presets browser is a collapsible "child" window that appears along
-the left side of the SpectrumWorx interface. As you'd expect, it is used to search for, load,
-save and manage the many factory presets, along with any you might want to create for yourself.
+The preset browser shares the panel on the left side of the window with the settings. Use the
+button under the sidechain source to switch to it. A preset holds the modules and all their
+settings, every LFO, the engine settings, the sidechain source and a comment.
 
 ![The Presets browser](./images/presets-window.png)
 
-## Location
+## Factory and user presets
 
-The directory where you keep your presets is displayed at the top of the window.
+SpectrumWorx comes with 288 factory presets in 14 banks: Autotune, Echoes, Extreme, Frozen, Gamma
+Shift, Noise, Overt Dynamics, Random, Reverbs, Sidechainables, Techno, Tumbi Umbi, Voices and
+Wahs. They are built into the plugin, and they cannot be changed or deleted. To keep your changes
+to one, save it as a user preset.
 
-## Save, Save as, Delete
+The button with the person icon switches the browser between the factory banks and your own
+presets. The browser remembers where you were on each side, so you can look at the other one and
+come back.
 
-Save, Save as and Delete buttons are available just below the preset location. When you elect to
-**Save as** your own preset, you'll be provided with an opportunity to give it a name. Use the
-**Save** button to overwrite an existing preset, which you need to select first. Use the
-**Delete** button to remove any existing or selected preset that you no longer want to have
-available to you.
+Your presets are kept in the SpectrumWorx folder in your documents:
 
-## Ignore external audio
+| System | Folder |
+| --- | --- |
+| Windows | `Documents\Surge Synth Team\SpectrumWorx\Presets` |
+| macOS | `~/Music/Surge Synth Team/SpectrumWorx/Presets` |
+| Linux | `~/Documents/Surge Synth Team/SpectrumWorx/Presets` |
 
-The **Ignore external audio** option allows you to skip the loading of external audio files from
-other peoples' presets, or the saving of the currently loaded external sample into your presets.
-This is useful if you want to test existing presets with your own audio sample.
+On macOS, if you used SpectrumWorx before this folder moved, your existing folder in
+`~/Documents` is still used.
 
-## List
+The arrow beside the location opens a folder browser, so you can open presets kept anywhere on
+your computer. Presets from SpectrumWorx 2 (`.swp` files) load as they always did, and sound the
+same.
 
-The preset list shows the preset files and the subfolders available in the current folder for
-easy navigation. Single clicking on a preset name automatically loads the preset. A double click
-or a press of the enter key gives you the opportunity to rename a preset.
+## Browsing
 
-## Description
+- Click a preset to load it. The loaded preset stays highlighted.
+- Double-click a folder to open it, and use the up arrow to go back to the folder above.
+- The previous and next arrows step through the presets in the current folder.
+- The back and forward buttons on your mouse go up a folder and into one.
 
-There is a description field just below the preset list. This is a place where you can write
-(just single click inside the field) or read descriptions of, or comments about, selected
-presets. This goes a long way towards helping to keep all of the presets manageable.
+There is no search.
+
+In a host whose browser supports CLAP presets, such as Bitwig Studio, the factory banks and your
+own presets also appear in the host's browser. A preset loaded from there behaves exactly as if
+you had loaded it in SpectrumWorx, and can be undone.
+
+## Save and delete
+
+- **Save** (the disk icon) overwrites the loaded preset with your changes. It lights up once you
+  have changed something. A factory preset cannot be overwritten, so saving one asks for a name
+  and saves it as a user preset.
+- Hold <kbd>Ctrl</kbd> while clicking **Save** to save the preset under a new name instead.
+- **Delete** (the trash can icon) removes the selected user preset.
+- Double-click a user preset to rename it.
+
+Saving needs an author name. If you have not set one yet, SpectrumWorx asks you to, and takes you
+to the **Author** setting on the [GUI](/spectrumworx/manual/settings/#gui) tab.
+
+## Comment and author
+
+The box below the preset list holds a comment for the loaded preset. Click into it to write your
+own: notes on what the preset is for, what audio it suits, or what to try with it.
+
+Below the comment is the preset's author. Presets you save are signed with the name set in
+**Author** on the [GUI](/spectrumworx/manual/settings/#gui) tab.

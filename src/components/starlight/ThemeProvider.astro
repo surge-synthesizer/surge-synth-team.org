@@ -49,6 +49,21 @@
             document.documentElement.dataset.sidebar = "expanded";
         }
 
+        // Picks which form of a keyboard shortcut (rehype-keys.ts) and of a menu
+        // label (rehype-oscase.ts) to show. iPad reports itself as a Mac, and a
+        // hardware keyboard on it is one.
+        try {
+            const platform = navigator.userAgentData?.platform ?? navigator.platform ?? "";
+
+            if (/mac|iphone|ipad|ipod/i.test(platform)) {
+                document.documentElement.dataset.os = "mac";
+            } else if (/win/i.test(platform)) {
+                document.documentElement.dataset.os = "windows";
+            }
+        } catch {
+            // No platform information; the PC shortcut and Title Case label show.
+        }
+
         window.StarlightThemeProvider = { updatePickers() {} };
 
         document.addEventListener("astro:after-swap", () => {

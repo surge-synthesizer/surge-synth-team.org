@@ -62,9 +62,20 @@
         @apply m-auto w-full max-w-[100ch] p-8;
     }
 
-    /* The page title, centred and heavy, as the old site sets `.title`. */
+    /* The page title: centred, as the old site sets `.title`, in the type of
+       Starlight's own (see its PageTitle.astro and props.css), so it reads
+       like the changelog and manual titles. */
     .page-prose > h1 {
-        @apply mb-4 block text-center text-4xl font-black tracking-wide;
+        @apply mb-4 block text-center;
+        font-size: 2.1875rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    @media (width >= 50em) {
+        .page-prose > h1 {
+            font-size: 2.625rem;
+        }
     }
 
     .page-prose :is(h2, h3, h4) {

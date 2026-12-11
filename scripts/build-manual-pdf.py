@@ -48,8 +48,7 @@ MANUALS = {
     m.slug: m
     for m in (
         Manual("ob-xf", "OB-Xf Manual"),
-        # the 3.0 cleanup list is site-only scaffolding, not part of the manual
-        Manual("spectrumworx", "SpectrumWorx Manual", exclude=("to-update-for-3-0",)),
+        Manual("spectrumworx", "SpectrumWorx Manual"),
     )
 }
 
@@ -72,8 +71,28 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
     return meta, body
 
 
+def windows_case(label: str) -> str:
+    """toOSCase() for WINDOWS, as ported in src/plugins/rehype-oscase.ts."""
+    s = list(label)
+    for i in range(1, len(s) - 1):
+        nxt = s[i + 1]
+        if not ("A" <= s[i] <= "Z" and ("A" <= nxt <= "Z" or not re.match(r"[A-Za-z]", nxt))):
+            s[i] = s[i].lower()
+    return "".join(s)
+
+
+def oscase(match: re.Match[str]) -> str:
+    """A PDF has no reader OS, so a menu label shows in Title Case unless pinned to Windows."""
+    attrs, label = match.group(1) or "", match.group(2).strip()
+    if re.search(r'\bos="windows"', attrs):
+        win = re.search(r'\bwin="([^"]*)"', attrs)
+        label = win.group(1) if win else windows_case(label)
+    return f"**{label}**"
+
+
 def clean_mdx(body: str) -> str:
     """Strip MDX-specific syntax that pandoc can't handle."""
+    body = re.sub(r"<oscase(\s[^>]*)?>(.*?)</oscase>", oscase, body)
     # Remove JSX block comments: {/* ... */} (possibly multiline)
     body = re.sub(r"\{/\*.*?\*/\}", "", body, flags=re.DOTALL)
     # Remove any remaining bare JSX expressions on their own line: {expression}

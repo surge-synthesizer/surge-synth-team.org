@@ -18,18 +18,18 @@ of the effects block. Here it is in more detail:
 
 _The effect block_
 
-A **left-click** on a particular unit in the effect unit selector brings that unit in the editor.
-A **double-click** on a unit disables/enables it. This state is stored within patches,
+A **left click** on a particular unit in the effect unit selector brings that unit in the editor.
+A **double click** on a unit disables/enables it. This state is stored within patches,
 unlike the global FX bypass setting.
-A **right-click** on a unit displays the effect and preset picker specifically for that unit, allowing you to directly
+A **right click** on a unit displays the effect and preset picker specifically for that unit, allowing you to directly
 add or swap an effect on that unit.
-An **Alt/Option + Click** clears the desired FX unit.
+<kbd>Alt</kbd> + **click** clears the desired FX unit.
 
-Moreover, you can drag-and-drop units over other units to make them switch places. Holding down **Ctrl/Command** and
-dragging allows you to duplicate (copy) units on other units instead, and holding **Shift** allows to simply replace
+Moreover, you can drag&drop units over other units to make them switch places. Holding down <kbd>Ctrl</kbd> and
+dragging allows you to duplicate (copy) units on other units instead, and holding <kbd>Shift</kbd> allows to simply replace
 (overwrite) the target unit with the source one.
 
-Finally, you can right-click on either the **A** or **B** icons in the diagram to bring up output hard clipping
+Finally, you can right click on either the **A** or **B** icons in the diagram to bring up output hard clipping
 options, which are the same as explained earlier in the [Scene Output](/surge-xt/manual-nightly/scene-controls/#scene-output)
 and [Global Volume](/surge-xt/manual-nightly/header/#fx-bypass-character-global-volume) sections.
 
@@ -46,33 +46,33 @@ The effect menu groups the available effects into several nominal types: **FILTE
 The preset menu lists the presets for the currently selected effect only. Alongside them, a **FUNCTIONS**
 column holds the following entries:
 
--   **Deactivate** (or **Activate**) the current FX slot, also available by double-clicking the slot.
+-   **Deactivate** (or **Activate**) the current FX slot, also available by double clicking the slot.
 
 -   **Clear** the current FX slot.
 
--   **Clear Current FX Chain** and **Clear All FX Chains**, which empties all four slots of the chain
+-   **Clear Current FX Chain** and <oscase>Clear All FX Chains</oscase>, which empties all four slots of the chain
     currently selected slot belongs to, or every slot in the patch.
 
--   **Save FX Preset As...** stores the current effect and its parameter values as your own preset.
+-   <oscase>Save FX Preset As…</oscase> stores the current effect and its parameter values as your own preset.
 
--   **Delete FX Preset** removes the preset currently loaded in the slot, and only appears for user presets.
+-   <oscase>Delete FX Preset</oscase> removes the preset currently loaded in the slot, and only appears for user presets.
 
--   **Save FX Chain Preset As...** stores the whole chain rather than a single effect - see
+-   <oscase>Save FX Chain Preset As…</oscase> stores the whole chain rather than a single effect - see
     [FX Chain Presets](#fx-chain-presets) below.
 
--   **Copy FX Preset** and **Paste FX Preset** copy an effect and its parameters to another slot.
-    You can also use drag-and-drop gestures to accomplish this (see [Effect Unit Selector](#effect-unit-selector)).
+-   <oscase>Copy FX Preset</oscase> and <oscase>Paste FX Preset</oscase> copy an effect and its parameters to another slot.
+    You can also use drag&drop gestures to accomplish this (see [Effect Unit Selector](#effect-unit-selector)).
 
--   **Copy FX Chain** and **Paste FX Chain** do the same for all four slots of a chain at once.
+-   <oscase>Copy FX Chain</oscase> and <oscase>Paste FX Chain</oscase> do the same for all four slots of a chain at once.
 
--   The **FX Chains** submenu lists the factory and user chain presets in separate sections.
+-   The <oscase>FX Chains</oscase> submenu lists the factory and user chain presets in separate sections.
 
--   **Refresh FX Preset List** rescans the preset folders, which is useful if you have added
+-   <oscase>Refresh FX Preset List</oscase> rescans the preset folders, which is useful if you have added
     preset files from outside Surge XT while it was running.
 
-When invoked by right-clicking a unit in the [Effect Unit Selector](#effect-unit-selector) rather than
+When invoked by right clicking a unit in the [Effect Unit Selector](#effect-unit-selector) rather than
 from the picker, the slot and chain entries name the actual slot and chain - **Clear Scene A, Insert FX Slot 1**
-and **Clear Scene A Insert FX Chain**, for instance - instead of saying "Current".
+and **Clear Scene A Insert FX Chain**, for example - instead of saying "Current".
 
 Saving a preset over one that already exists asks for confirmation first.
 
@@ -142,5 +142,5 @@ Here's a list of the available effects:
 
 See [Effects](/surge-xt/manual-nightly/technical-reference/#effects) in the Technical Reference section for more information about each effect.
 
-Note: remember that **FX parameters are scene controls**. This means that only scene-level modulation sources
+Note: remember that **FX parameters are scene controls**. This means that only scene level modulation sources
 can modulate them.

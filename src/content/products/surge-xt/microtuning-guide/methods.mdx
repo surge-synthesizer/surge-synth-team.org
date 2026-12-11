@@ -6,7 +6,7 @@ sidebar:
 
 ## Defaults
 
-By default, almost all software instruments are tuned the same way. To 12 equal divisions of an octave, with either C=261.626Hz or A=440Hz as a
+By default, almost all software instruments are tuned the same way. To 12 equal divisions of an octave, with either C=261.626 Hz or A=440 Hz as a
 reference frequency (those are in effect the same). That's also the same way that almost every guitar and piano is tuned nowadays. While it is evidently
 a great tuning system (or it couldn't have become this widespread), it's not the only one. And if you're reading this that likely means you're
 interested in other possibilities.
@@ -21,7 +21,7 @@ Scala SCL/KBM is a well-established method for retuning software instruments. Bi
 [huygens-fokker foundation](https://www.huygens-fokker.org/scala/) and beyond for developing and maintaining
 this method through the years.
 
-SCL/KBM uses **human-readable plain text** files to provide tuning information to the instrument. Scale files, with the **.scl** extension, describe the relationships between the notes in a scale. Keyboard mapping files, with the **.kbm** extention‚ determine how those relations are laid out across the MIDI notes.
+SCL/KBM uses **human-readable plain text** files to provide tuning information to the instrument. Scale files, with the **.scl** extension, describe the relationships between the notes in a scale. Keyboard mapping files, with the **.kbm** extension‚ determine how those relations are laid out across the MIDI notes.
 
 A frequently asked question is, why two files? Couldn't you put all the information in one?
 The answer is that you could, but there are several reasons why this separation is useful.
@@ -48,7 +48,7 @@ For more info on how these scales are structured, please refer to the huygens-fo
 
 ## For developers
 
-The Surge Synth Team has put together a liberally licenced [open-source library](https://github.com/surge-synthesizer/tuning-library) which
+The Surge Synth Team has put together a liberally licensed [open-source library](https://github.com/surge-synthesizer/tuning-library) which
 can be used to implement scl/kbm tuning in software instruments. If you're a developer and want to do this, contact us through
 [GitHub](https://github.com/surge-synthesizer) or [Discord](https://discord.gg/spGANHw), we're happy to offer assistance with implementing this!
 
@@ -99,8 +99,8 @@ available from several developers, and as of version 1.2, Surge XT itself is one
 | Infinitone       | Infinitone 2     | Yes                           | Also does pitch-bend/MPE               | https://www.infinitone.com/infinitone2info                                  |
 | Node Audio       | Entonal Studio   | No                            | Also does pitch-bend/MPE               | https://entonal.studio/                                                     |
 | Wilsonic         | Wilsonic MTS-ESP | Yes                           | Currently in Beta                      | https://wilsonic.co/downloads/downloads-mts-esp/                            |
-| Surge Synth Team | Surge XT         | No                            | From version 1.2 and onwards.          | https://surge-synthesizer.github.io/downloads                               |
-| Surge Synth Team | Lattices         | Yes                           | Cuerrently in Alpha                    | https://github.com/surge-synthesizer/ji-lattice-plugin/releases/tag/Nightly |
+| Surge Synth Team | Surge XT         | No                            | From version 1.2 and onwards.          | https://surge-synth-team.org/surge-xt/downloads/                              |
+| Surge Synth Team | Lattices         | Yes                           | Currently in Alpha                    | https://github.com/surge-synthesizer/ji-lattice-plugin/releases/tag/Nightly |
 | Dan Trueman      | bitKlavier       | Yes                           |                                        | https://bitklavier.com/                                                     |
 | Eventual Recluse | Scale Space      | Yes                           | Prototype                              | https://github.com/eventual-recluse/ScaleSpace                              |
 | Eventual Recluse | Scale Space      | Yes                           | Prototype                              | https://github.com/eventual-recluse/ScaleSequence                           |
@@ -113,14 +113,14 @@ available from several developers, and as of version 1.2, Surge XT itself is one
 This is the most complete list of MTS-ESP compatible instruments and FX that we're aware of. If you find a piece of software that can be tuned with
 MTS-ESP which isn't listed here, please let us know!
 
-The 4th column, Dynamic or Note-On Microtuning, refers to the fact that, if the tuning in MTS-ESP changes while a note is being held, the note can
-either maintain its current pitch (Note-On behavior) or bend to follow the tuning change (Dynamic behavior).
+The 4th column, Dynamic or Note On Microtuning, refers to the fact that, if the tuning in MTS-ESP changes while a note is being held, the note can
+either maintain its current pitch (Note On behavior) or bend to follow the tuning change (Dynamic behavior).
 
 The MTS-ESP library allows a source to specify tuning across multiple MIDI channels (useful for array controllers like the Lumatone, which have more than 128 keys), but not all instruments read the multi-channel tuning data. We've noted the ones that do in the comment field below.
 
 <div class="overflow-x-scroll max-w-[90vw]">
 
-| **Developer**            | **Virtual-Instrument**          | **Type**                                                          | **Continuous(CON), Note-On(NO) or both** | **Comments**                                    |
+| **Developer**            | **Virtual-Instrument**          | **Type**                                                          | **Continuous(CON), Note On(NO) or both** | **Comments**                                    |
 | ------------------------ | ------------------------------- | ----------------------------------------------------------------- | ---------------------------------------- | ----------------------------------------------- |
 | Aaron Anderson           | Terrain                         | Virtual-Instrument                                                | Both                                     |                                                 |
 | Antares                  | Auto-Tune Slice                 | Virtual-Instrument                                                | ?                                        | Note: Only sample root retunes, not very useful |

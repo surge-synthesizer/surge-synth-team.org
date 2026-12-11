@@ -12,11 +12,11 @@ The Surge XT collection contains the following VCOs from the Surge oscillator se
 - **Modern** - an analog-style multi-shape oscillator
 - **Sine** - a sine wave oscillator with a collection of shaping functions, unison, and filtering options
 - **FM2** - a 3 operator (2 modulators and a carrier) FM operator with integral C:M ratios
-- **FM3** - a 4 operator (3 modulators and a carrier) FM operator with arbitrary and absolut-able C:M ratios
+- **FM3** - a 4 operator (3 modulators and a carrier) FM operator with arbitrary and absolutable C:M ratios
 - **Wavetable** - a modern wavetable oscillator with multi-wavetable loading and warping
 - **Window** - another wavetable oscillator using fixed windowing functions
 - **S&H Noise** - a tuned noise generator
-- **Alias** - a purposefully gritty and aliasing oscilator
+- **Alias** - a purposefully gritty and aliasing oscillator
 - **String** - an oscillator with a pair of physical string (Karplus-Strong-style) models, multiple exciters, and more
 - **Twist** - The SurgeXT adaptation of Mutable Plaits
 
@@ -37,7 +37,7 @@ oscillators have VCO-specific menu items also. Among these options are
 - Oscillator Drift: A low frequency pitch drift applied across the life of the oscillator for an "analog" style
 - Output Attenuation: A fixed attenuator to "turn down" an oscillator; especially useful at high unison and low detune
 - Halfband Filter: Alternate half-band filters to downsample the internally oversampled oscillators. At high
-  polyphony, you may save some CPU at some quality expense by chosing an lower-M version
+  polyphony, you may save some CPU at some quality expense by choosing a lower-M version
 - DC Blocker: All the VCOs have a very low frequency high pass filter as a DC Blocker. You can deactivate this if you want.
 
 ### Tips for limiting CPU
@@ -85,7 +85,7 @@ remove a table from your system, your patch will still play in the future.
 
 All the Surge VCOs generate samples in blocks of 8, snapping the CV output at the start of the
 block and smoothing to that value as an end of block target. In almost all music applications
-this is unnoticable, but there are two consequences
+this is unnoticeable, but there are two consequences
 
 1. Trigger events are processed every 8 samples, resulting in an amortized 4 sample delay
    on triggers; and
@@ -104,7 +104,7 @@ from "Reset" to "Trig" to indicate that the init action restarts playback.
 
 In String it re-fills the burst buffer and resets the modelling delay lines.
 
-In Twist it re-triggers the built in LPG.
+In Twist it retriggers the built in LPG.
 
 In Window/WaveTable in one shot mode it starts the one shot again. This mode is only active if you have loaded
 a wavetable which acts as a one shot. In this case, on trigger the playback will start from the morph value which

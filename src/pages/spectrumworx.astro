@@ -5,32 +5,44 @@ import Block from "../components/Block.astro";
 import Cell from "../components/Cell.astro";
 import DownloadButton from "../components/DownloadButton.astro";
 import DownloadMatrix from "../components/DownloadMatrix.astro";
+import FeatureBand from "../components/FeatureBand.astro";
 import NavHeader from "../components/NavHeader.astro";
+import SoundCloudMenu from "../components/SoundCloudMenu.astro";
+import SoundCloudPlaylist from "../components/SoundCloudPlaylist.astro";
 import SystemRequirements from "../components/SystemRequirements.astro";
-import SpectrumWorxCover from "../content/products/spectrumworx/images/spectrumworx.png";
+import HeroDark from "../content/products/spectrumworx/images/spectrumworx.png";
+import HeroLight from "../content/products/spectrumworx/images/spectrumworx-light.png";
 import Base from "../layouts/Base.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import spectrumworx_logo from "../content/products/spectrumworx/images/spectrumworx_logo_full.svg";
 
 /*
- * Copy below the hero is still placeholder, carried over verbatim from the
- * pre-block page. Each highlight is its own Block, matching Shortcircuit XT, so
- * real copy and an illustration drop straight in.
+ * Every feature band shows the hero screenshot as a stand-in until its own crop
+ * exists. Intended crops, top to bottom: the rack with five modules and the
+ * module menu open; a pitch or time module selected; the side chain source menu
+ * open; an LFO panel expanded; Settings > Engine with its readouts.
  */
-const highlights = [
-    {
-        title: "Feature Title 01",
-        body: "Short description placeholder for a SpectrumWorx capability.",
-    },
-    {
-        title: "Feature Title 02",
-        body: "Short description placeholder for the modular effect chain.",
-    },
-    {
-        title: "Feature Title 03",
-        body: "Short description placeholder for sidechain and modulation.",
-    },
-];
+
+const demos = [
+    ["Autotune", "autotune"],
+    ["Freeze", "freeze"],
+    ["Frechos", "frechos"],
+    ["Guitar Harmonizing", "guitar-harmonizing"],
+    ["Infinite Reverbs", "infinite-reverbs"],
+    ["Pitch Shifter", "pitch-shifter"],
+    ["Phasevolution", "phasevolution-set"],
+    ["Preset Examples", "loops-iain"],
+    ["Reverbs", "reverbs"],
+    ["Shots", "shots"],
+    ["Talking Wind", "talkingwind"],
+    ["Voices", "various"],
+    ["Wahs", "wahs"],
+].map(([label, slug]) => ({
+    label: label!,
+    url: `https://soundcloud.com/spectrumworx/sets/${slug}`,
+}));
+
+const firstDemo = "Preset Examples";
 
 /*
  * No SSE level on the list, unlike Shortcircuit XT: SpectrumWorx names no
@@ -41,24 +53,26 @@ const systemRequirements = [
     {
         name: "Windows",
         items: [
-            "Windows 10 or above, 64-bit",
-            "8 GB RAM or above",
+            "Windows 10 or above, x86 or ARM",
+            "2 GHz quad-core processor or above",
+            "4 GB RAM or above",
             "VST3 or CLAP compatible host application",
         ],
     },
     {
         name: "macOS",
         items: [
-            "macOS 10.15 or above; SpectrumWorx is an Intel/Apple Silicon universal binary",
-            "8 GB RAM or above",
+            "macOS 10.15 or above",
+            "4 GB RAM or above",
             "VST3, AU or CLAP compatible host application",
         ],
     },
     {
         name: "Linux",
         items: [
-            "64-bit PC running a Linux distribution",
-            "8 GB RAM or above",
+            "x86 or ARM system running a Linux distribution with glibc 2.35 or newer (Ubuntu 22.04 or equivalent)",
+            "2 GHz quad-core processor or above",
+            "4 GB RAM or above",
             "VST3 or CLAP compatible host application",
         ],
     },
@@ -76,7 +90,7 @@ const platformLinks = (releases: { win64: string; macos: string; linux64: string
 
     <main>
         <Block surface="base" layout="split" class="overflow-hidden">
-            <Cell>
+            <Cell align="start">
                 <h1>
                     <img
                         src={spectrumworx_logo.src}
@@ -84,12 +98,16 @@ const platformLinks = (releases: { win64: string; macos: string; linux64: string
                         class="invert-in-light h-auto w-full max-w-[666px]"
                     />
                 </h1>
-                <p class="my-4 text-xl font-bold">Spectral Audio Effect</p>
+                <p class="mt-6 mb-0 text-xl font-bold">The ultimate sound mangler!</p>
+                <p class="mt-4 max-w-prose">
+                    SpectrumWorx takes your sound apart frequency by frequency, runs it through a
+                    chain of up to five processors, then puts it back together in real time. Bend
+                    its pitch, freeze it in place, smear it into a reverb or graft another sound
+                    onto it - if there is a limit, we are not sure where it is...
+                </p>
                 <p class="max-w-prose">
-                    SpectrumWorx is a modular spectral effect: it decomposes your audio into the
-                    frequency domain, lets you stack and chain effects on that spectrum, then
-                    resynthesizes the result. Originally developed by Little Endian and open sourced
-                    in 2024, it now runs as CLAP, VST3, and AU on Windows, macOS, and Linux.
+                    This absolute gem of a mad scientist effect processor is back better than ever
+                    for everyone to enjoy and (ab)use!
                 </p>
                 <div class="flex flex-wrap items-center gap-3">
                     <DownloadButton
@@ -107,51 +125,160 @@ const platformLinks = (releases: { win64: string; macos: string; linux64: string
                     </a>
                 </p>
                 <p><a href="/spectrumworx/manual/">Read the manual</a></p>
-                <p class="mt-4 text-xs opacity-80">
-                    Source is GPL-3.0-or-later; released binaries link JUCE 8 under its AGPLv3 arm
-                    and are therefore AGPL-3.0-or-later.
-                </p>
             </Cell>
 
-            {
-                /* The same treatment as the OB-Xf hero: sized by height so nothing
-                   crops it top or bottom, anchored left so only the far edge runs
-                   past the column, and the band clips that.
-
-                   The height is per product because it is the image's own ratio
-                   that decides how wide it comes out - 2.04:1 here against
-                   OB-Xf's 1.81 - and the aim is the same modest overhang on each.
-                   Worth recomputing when this screenshot is replaced. */
-            }
             <Cell padded={false} class="py-8">
                 <Image
-                    src={SpectrumWorxCover}
-                    alt="The SpectrumWorx interface"
+                    src={HeroDark}
+                    alt="SpectrumWorx user interface"
                     quality="100"
-                    class="h-[220px] w-auto max-w-none self-center md:h-[max(540px,28vw)] md:self-start"
+                    class="only-dark h-[220px] w-auto max-w-none self-center md:h-[max(540px,28vw)] md:self-start"
+                />
+                <Image
+                    src={HeroLight}
+                    alt="SpectrumWorx user interface"
+                    quality="100"
+                    class="only-light h-[220px] w-auto max-w-none self-center md:h-[max(540px,28vw)] md:self-start"
                 />
             </Cell>
         </Block>
 
-        {
-            highlights.map((highlight, index) => (
-                <Block
-                    id={index === 0 ? "highlights" : undefined}
-                    surface={index % 2 === 0 ? "raised" : "base"}
-                    layout="prose">
-                    <h2>{highlight.title}</h2>
-                    <p class="max-w-prose">{highlight.body}</p>
-                </Block>
-            ))
-        }
+        <Block id="audio-demos" surface="abyss" layout="split">
+            <Cell>
+                <SoundCloudPlaylist
+                    id="demo-player"
+                    label="Audio Demos"
+                    tabs={false}
+                    height={345}
+                    playlists={demos}
+                    initial={firstDemo}
+                />
+            </Cell>
 
-        {
-            /* The band that closed the page as About, now carrying what it is
-               worth closing on. One download channel, not Surge XT's two:
-               SpectrumWorx has no stable release, so the nightly is the
-               download rather than the bleeding edge beside one. */
-        }
-        <Block id="downloads" surface="base" layout="split">
+            <Cell>
+                <div>
+                    <h2>Hear It Do Its Thing</h2>
+                    <p>
+                        Little Endian left behind a big library of audio demos, and the DSP that
+                        made them came through the modernization intact.
+                    </p>
+                    <p>
+                        Showcases include anything from mangled voices, vocoding and harmonized
+                        guitars to echoes, freezes and reverbs that never quite end. Pick one from
+                        the menu below and have a listen!
+                    </p>
+                    <SoundCloudMenu
+                        label="Audio Demos"
+                        player="demo-player"
+                        playlists={demos}
+                        initial={firstDemo}
+                    />
+                </div>
+            </Cell>
+        </Block>
+
+        <Block surface="raised" layout="prose">
+            <h2>From Little Endian to Surge Synth Team</h2>
+            <p>
+                SpectrumWorx was a commercial plugin made by a small Croatian outfit called Little
+                Endian, and the press took to it. Sound On Sound called it "a superbly versatile
+                effect that repays those who spend time exploring the possibilities", and Computer
+                Music remarked "effects don't get much more mayhemic than this!". Development ended
+                in 2016, and in 2024 the code was open sourced.
+            </p>
+            <p>
+                In 2026 we picked it up. It moved from VST2 to CLAP, VST3, AU and a standalone
+                application on Windows, macOS and Linux. Decade-old libraries are out, threading
+                model has been rebuilt from the ground up greatly improving the stability, the
+                interface has been vectorized, and the engine got proper unit tests. Plus, a host of
+                other improvements far too numerous to list here.
+            </p>
+            <p>
+                The DSP has stayed intact, so you can expect SpectrumWorx to sound just the way it
+                did in 2016, and your old presets load just as you left them. What has changed is
+                that it is free in every context and for every use, with its source code available
+                under the GPL3 license.
+            </p>
+        </Block>
+
+        <FeatureBand
+            id="features"
+            image={HeroDark}
+            alt="The SpectrumWorx interface"
+            surface="console"
+            side="left">
+            <h2>Five Slots, Over 50 Modules</h2>
+            <p>Pick five. Then change your mind.</p>
+            <p>
+                Choose from 57 spectral modules sorted in 9 groups and chain them up. Drag a module
+                to change its place in the chain. Every module has its own input and output gain,
+                wet/dry mix and frequency range, so it can work on a single band while the rest of
+                the sound passes through untouched.
+            </p>
+            <p>
+                Not sure where to start? There are 288 factory presets, from autotune and wahs to
+                reverbs, freezes and the outright extreme - including contributions from Martin
+                Walker, Syndicate Synthetique and CinningBao.
+            </p>
+        </FeatureBand>
+
+        <FeatureBand image={HeroDark} alt="The SpectrumWorx interface" surface="base" side="right">
+            <h2>Bend It, Freeze It, Turn It Inside Out</h2>
+            <p>Once a sound is broken into frequencies, almost nothing about it is fixed.</p>
+            <p>
+                Shift its pitch, correct it, or drag it towards a note of your choosing. Hold a
+                moment in place and let it melt away, play it backwards, or chop it into rhythmic
+                slices. Turn a voice into a robot or a whisper. Blur its spectrum or sharpen it,
+                keep only its tones or only its noise, or stack octaves underneath it. Send it off
+                into echoes that change pitch with every repeat, or into reverb tails that ring for
+                twenty seconds.
+            </p>
+            <p>And that's before you start chaining modules together!</p>
+        </FeatureBand>
+
+        <FeatureBand image={HeroDark} alt="The SpectrumWorx interface" surface="shore" side="left">
+            <h2>Two Sounds Walk Into a Spectrum…</h2>
+            <p>…and only one walks out.</p>
+            <p>
+                15 modules listen to a secondary signal as well as the first. Vocode one sound with
+                another, press the shape of a drum loop onto a pad, convolve two sounds into a
+                reverb nobody has heard before, or let two voices fight over who sets the pitch.
+            </p>
+            <p>
+                The second signal can come from your host's sidechain input, from an audio file of
+                your own, or from one of 17 samples built into the plugin, so all of it works
+                without any routing at all.
+            </p>
+        </FeatureBand>
+
+        <FeatureBand
+            image={HeroDark}
+            alt="The SpectrumWorx interface"
+            surface="raised"
+            side="right">
+            <h2>If It Has a Knob, It Can Wobble</h2>
+            <p>
+                Every knob on every module has its own LFO: up to 85 of them, if you fill all five
+                slots. Pick from eleven waveforms, let it run free or lock it to your host's tempo,
+                and set exactly how far it swings.
+            </p>
+            <p>Point one at a freeze trigger and your sound stutters on the beat.</p>
+        </FeatureBand>
+
+        <FeatureBand image={HeroDark} alt="The SpectrumWorx interface" surface="nav" side="left">
+            <h2>Fine Grain or Fast Response</h2>
+            <p>
+                Every spectral effect trades time against frequency. Big FFT frames hear pitch
+                precisely but smear transients, and small ones keep the punch but blur the pitch.
+            </p>
+            <p>
+                SpectrumWorx lets you choose, from 128 to 8192 samples, with a choice of overlap and
+                window shape. It shows you what each setting costs in latency, and reports that
+                latency to your host so everything stays in sync with the rest of your project.
+            </p>
+        </FeatureBand>
+
+        <Block id="downloads" surface="chassis" layout="split">
             <Cell align="start">
                 <SystemRequirements platforms={systemRequirements} />
             </Cell>

@@ -2,9 +2,17 @@
     "title": "OB-Xf",
     "slug": "ob-xf",
     "order": 3,
-    "summary": "OB-Xf unleashes vintage analog timbres effortlessly and convincingly, just like its \"OB\" role models from the 80s did. Built on the solid foundation provided by 2DaT's OB-Xd, we put our own spin on it and extended it in all sorts of ways.",
+    "summary": "OB-Xf unleashes vintage analog timbres effortlessly and convincingly, just like its coveted \"OB\" series synthesizers from the 80s did. Built on the solid foundation provided by 2DaT's OB-Xd, we put our own spin on it and extended it in all sorts of ways.",
     "cover": "./images/ob-xf.png",
     "categories": ["Synth"],
     "issue_tracker": "https://github.com/surge-synthesizer/OB-Xf/issues",
-    "repo": "surge-synthesizer/OB-Xf"
+    "repo": "surge-synthesizer/OB-Xf",
+    "nav": {
+        "links": [
+            {
+                "label": "FAQ",
+                "href": "/ob-xf/faq"
+            }
+        ]
+    }
 }

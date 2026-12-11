@@ -1,25 +1,35 @@
 ---
 title: Installing SpectrumWorx
 sidebar:
-  order: 3
+  order: 2
 ---
 
-Installing SpectrumWorx is as easy as downloading the build from the
-[product page](/spectrumworx/) and running the installer, which will guide you through the
-process.
+Download the build for your system from the [product page](/spectrumworx/) and run the
+installer, which will guide you through the process. Every build is also available as a ZIP
+file, if you'd rather copy the plugins into place yourself.
+
+The factory presets and factory samples are built into the plugin, so nothing else needs
+installing alongside it.
 
 ## Windows
 
-The installer offers the CLAP and VST3 formats and the standalone application.
+The installer offers the CLAP and VST3 formats and the standalone application. There are three
+builds: x64 for Intel and AMD processors, and two for Windows on ARM. Pick arm64 if your host
+runs natively on ARM, and arm64EC if your host is an x64 application running under emulation.
 
 ## macOS
 
-The installer offers the CLAP, VST3 and AU (v2) formats and the standalone application.
+The installer offers the CLAP, VST3 and AU (v2) formats and the standalone application. It is a
+universal build that runs natively on both Intel and Apple Silicon Macs, on macOS 10.15 or later.
+
+The Audio Unit is registered as a music effect (`aumf`) rather than a plain audio effect
+(`aufx`). Logic Pro sessions saved with an older SpectrumWorx Audio Unit still open.
 
 ## Linux
 
-A Debian package offers the CLAP and VST3 formats and the standalone application. The
-individual components are also available packaged in a ZIP file.
+A Debian package offers the CLAP and VST3 formats and the standalone application, for x64 and
+for ARM (aarch64). Both builds need glibc 2.35 or newer, which means Ubuntu 22.04 or an
+equivalent distribution.
 
 ## Building from source
 
@@ -28,15 +38,12 @@ Steps for building SpectrumWorx yourself are in the README of the
 
 ## How to use SpectrumWorx
 
-SpectrumWorx is an effect. It doesn't make any sound on its own (unless you are using a module
-that loads and plays a sample), and it should be opened as an effect in your signal path.
-Different hosts provide different methods for using effects, and you'll have to consult your
-host's manual to figure out how this is done. A standalone application is also provided if you
-want to run SpectrumWorx without a host.
+SpectrumWorx is an effect. It makes no sound of its own, so insert it into the signal path of a
+track or bus, the same way as any other effect plugin. You can also run the standalone
+application without a host.
 
-SpectrumWorx can be applied to virtual instruments, recorded audio or even a live audio input.
-Some latency is inevitable, but many hosts will compensate for any delay introduced into the
-signal (again, you'll need to consult your manual to find out whether this is automatic or if
-you have to do it manually). The amount of delay depends primarily on the SpectrumWorx engine
-setup, while certain modules that are inherently delay-based (like the Reverser) can add to the
-amount of perceived audio delay.
+SpectrumWorx can process virtual instruments, recorded audio or live input. It always delays its
+output by exactly one FFT window, and it reports that latency to the host, so a host with
+latency compensation keeps everything in time. A few modules, such as Reverser, add a delay of
+their own as part of the effect, which no host can compensate for. See
+[Settings](/spectrumworx/manual/settings/#fft-size) for how long the window is.

@@ -12,46 +12,46 @@ In the header, you can select and manage patches, select scene modes, configure 
 
 ![Illustration 8: Scene select and scene mode](./images/scene_select.png)
 
-Select **Scene** buttons **A** or **B** to select a scene. The selected scene displays below.
+Click **Scene** button **A** or **B** to select that particular scene. The selected scene displays below.
 
-To copy or paste a scene, right-click on **Scene** buttons **A** or **B** to display the context menu, then select **Copy** or **Paste**.
+To copy or paste a scene, right click **Scene** button **A** or **B**, then select **Copy** or **Paste**.
 
-To select a **Scene Mode**, select:
+To select a **Scene Mode**, click:
 
-- **Single** to play only the selected scene A or B.
+- **Single** to play only the selected Scene A or B.
 - **Key Split** to play Scene A for notes below the **Split** key, and
   Scene B for notes including and above the **Split** key.
 - **Channel Split** to play Scene A for channels below and including the
   **Split** MIDI channel, and Scene B for channels above the **Split** MIDI channel.
-- **Dual** to play both scenes A and B.
+- **Dual** to play both scenes.
 
-If you disable **MPE** and select **Scene Mode** **Key Split** or **Dual**, channel 1 and channels 4 to 15 play the selected **Scene Mode**. Channel 2 plays only Scene A and channel 3 plays only Scene B.
+If you disable **MPE** and select **Scene Mode** **Key Split** or **Dual**, channel 1 and channels 4 to 15 play the selected **Scene Mode**. Channel 2 plays only Scene A and channel 3 plays only Scene B, as long as [<oscase>Use MIDI Channels 2 and 3 to Play Scenes Individually</oscase>](/surge-xt/manual-nightly/main-menu/#use-midi-channels-2-and-3-to-play-scenes-individually) is enabled in the main menu.
 
 #### Polyphony Limit
 
-If you try to play more voices than the polyphony limit allows, Surge XT will stop a playing voice to make room for the new one. To change how Surge stops voices at the polyphony limit, see [**Note Priority**](/surge-xt/manual-nightly/scene-controls/#other-sound-generation-parameters) and [**Play Mode**](/surge-xt/manual-nightly/scene-controls/#other-sound-generation-parameters) options.
+If you try to play more voices than the polyphony limit allows, Surge XT will stop a playing voice to make room for the new one. To change how Surge XT stops voices at the polyphony limit, see [**Note Priority**](/surge-xt/manual-nightly/scene-controls/#other-sound-generation-parameters) and [**Play Mode**](/surge-xt/manual-nightly/scene-controls/#other-sound-generation-parameters) options.
 
 To change the polyphony limit, drag the **Poly** control up or down. **Poly** displays a count of playing voices.
 
 ### Patch Browser
 
-![Illustration 9: Patch browser](./images/patchbrowser.png)
+![Illustration 9: Patch Browser](./images/patchbrowser.png)
 
 A modified or unsaved patch displays with an asterisk in the patch name area.
 
-**Note**: To deactivate the **Confirm Patch Loading** dialog that protects you from losing unsaved changes, select **Don't ask me again** when the dialog displays. You can also toggle this from [the main menu](/surge-xt/manual-nightly/main-menu/) > [Workflow](/surge-xt/manual-nightly/main-menu/#workflow) > **Confirm patch loading if unsaved changes exist**.
+**Note**: To deactivate the **Confirm Patch Loading** dialog that protects you from losing unsaved changes, select **Don't ask me again** when the dialog displays. You can also toggle this from [the main menu](/surge-xt/manual-nightly/main-menu/) > [Workflow](/surge-xt/manual-nightly/main-menu/#workflow) > <oscase>Confirm Patch Loading if Unsaved Changes Exist</oscase>.
 
 #### Navigation
 
-To cycle through patches, select the **Patch** arrow buttons.
+To cycle through patches, click the **Patch** arrow buttons.
 
-To cycle through patch categories, select the **Category** arrow buttons.
+To cycle through patch categories, click the **Category** arrow buttons.
 
-To select a random patch, middle-click the **Patch** or **Category** arrow buttons.
+To select a random patch, middle click the **Patch** or **Category** arrow buttons.
 
-To select a patch in the current category, right-click the **Patch Browser** area where the patch name displays, then select a patch.
+To select a patch in the current category, right click the **Patch Browser** area where the patch name displays, then navigate and choose a patch.
 
-To list all patches, select the **Patch Browser** area where the patch name displays. In the pop-up, patch categories display in columns:
+To list all patches, click the **Patch Browser** area where the patch name displays. In the pop-up, patch categories display in columns:
 
 - **Factory Patches** were created by authors of Surge 1.6. Select a category, then a patch.
 - **Third Party Patches** were contributed by users and the Surge Synth Team. Select a creator name, then a category, then a patch.
@@ -60,28 +60,29 @@ To list all patches, select the **Patch Browser** area where the patch name disp
 
 If [patch backups](/surge-xt/manual-nightly/main-menu/#patch-backups) are enabled and at least one backup has been written, a **Backups**
 submenu appears, which you can browse like any other category to load an earlier state of a patch.
-An **Open Backups Folder...** entry shows up alongside it.
+An <oscase>Open Backups Folder…</oscase> entry shows up alongside it.
 
-The patch browser also supports [MIDI program changes](/surge-xt/manual-nightly/technical-reference/#program-change-messages).
+The Patch Browser also supports [MIDI program changes](/surge-xt/manual-nightly/technical-reference/#program-change-messages).
 
 #### Loading More Patches
 
 To directly load a `.fxp` patch file, drop it onto the Surge XT window. Several other file types can be loaded
-the same way - see [Drag and Drop](/surge-xt/manual-nightly/user-interface-basics/#drag-and-drop).
+the same way - see [Drag&Drop](/surge-xt/manual-nightly/user-interface-basics/#dragdrop).
 
-To [download additional content](https://github.com/surge-synthesizer/surge-synthesizer.github.io/wiki/Additional-Content), select **Download Additional Content** from [the main menu](/surge-xt/manual-nightly/main-menu/) at the bottom-right of the window, or from the window context menu.
+To [download additional content](https://github.com/surge-synthesizer/surge-synthesizer.github.io/wiki/Additional-Content), select <oscase>Download Additional Content…</oscase> from [the main menu](/surge-xt/manual-nightly/main-menu/) at the bottom-right of the window, or from the window context menu.
 
 #### Managing Patches
 
-To set the current patch as default when you open a new instance of Surge XT, select **Set Current Patch As Default** from the patch context menu.
+Besides saving and loading, the Patch Browser's context menu lets you manage the current patch:
 
-To rename a user patch, select **Rename** from the patch context menu.
-
-To delete a user patch, select **Delete** from the patch context menu.
+-   <oscase>Set Current Patch as Default</oscase> - New instances of Surge XT open with this patch. Unavailable for a patch
+    loaded directly from a file, since Surge XT can only remember patches that are in its library.
+-   <oscase>Rename Patch…</oscase> and <oscase>Delete Patch</oscase> - Available for user patches only. Factory patches can't be
+    renamed or deleted.
 
 #### Searching Patches
 
-To search patches by name, select the magnifier glass icon to the left of the patch name area, then start entering text.
+To search patches by name, click the magnifier glass icon to the left of the patch name area, then start entering text.
 
 **Note**: Surge XT might first take a moment to update its patch database.
 
@@ -98,16 +99,16 @@ Each result loads as you move onto it, so you can audition your way down the lis
 Pressing the **Find Patch** shortcut again closes the results.
 
 By default, the list closes when you select a patch with the mouse.
-To leave the list open, select main menu > [Workflow](/surge-xt/manual-nightly/main-menu/#workflow) > **Retain Patch Search Results After Loading Via Click**.
-To close the list when this option is enabled, press Ctrl/Command while selecting a patch, or press Esc.
+To leave the list open, select main menu > [Workflow](/surge-xt/manual-nightly/main-menu/#workflow) > <oscase>Retain Patch Search Results After Loading Via Click</oscase>.
+To close the list when this option is enabled, hold <kbd>Ctrl</kbd> while selecting a patch, or press <kbd>Esc</kbd>.
 
 #### The Save Dialog
 
 A modified or unsaved patch displays with an asterisk in the patch name area.
 
-To save a patch, select **Save**, or press Ctrl/Command + S.
+To save a patch, select **Save**, or press <kbd>Ctrl+S</kbd>.
 
-**Hint**: To bypass the **Save** dialog when **Confirm Patch Loading** is enabled, hold Shift when confirming with **OK**.
+**Hint**: To bypass the **Save** dialog when **Confirm Patch Loading** is enabled, hold <kbd>Shift</kbd> when confirming with **OK**.
 
 
 ![Illustration 10: Save dialog](./images/store_dialog.png)
@@ -120,23 +121,23 @@ To save a patch, select **Save**, or press Ctrl/Command + S.
 
 #### Favoriting Patches
 
-To favorite a patch, select the heart icon in the patch name area.
-To load a favorite patch, right-click the heart icon to display the **Favorites** list and select a patch.
+To favorite a patch, click the heart icon in the Patch Browser.
+To load a favorite patch, right click the heart icon to display the **Favorites** list and select a patch.
 
 ### Status Area
 
 ![Illustration 11: Status area](./images/status.png)
 
-Select **MPE** to toggle MPE mode. Right-click to open a context menu of MPE settings.
+Click **MPE** to toggle MPE mode, or right click it for MPE settings.
 
-Select **Tune** to toggle [custom tuning](/surge-xt/manual-nightly/microtuning/). If there is no custom tuning, this opens the **Tuning** context menu.
+Click **Tune** to toggle [custom tuning](/surge-xt/manual-nightly/microtuning/). If there is no custom tuning, this opens its context menu instead.
 
 Hovering **Tune** shows the names of the currently loaded scale and keyboard mapping, so you can check what a patch
 is tuned to without opening the Tuning Editor.
 
-Select **Zoom** to open the context menu and change the size of the Surge XT window, or set its default size.
+Click **Zoom** to change the size of the Surge XT window, or set its default size.
 
-You can also access **MPE settings**, **Tuning**, and **Zoom** from [the main menu](/surge-xt/manual-nightly/main-menu/).
+You can also access <oscase>MPE Settings</oscase>, **Tuning**, and **Zoom** from [the main menu](/surge-xt/manual-nightly/main-menu/).
 
 ### <a name="fx-bypass-character-and-global-volume"></a>FX Bypass, Character, Global Volume
 
@@ -148,15 +149,15 @@ Select an effects type to deactivate:
 - **Send + Global** deactivates send and global effects.
 - **All** deactivates all effects.
 
-**Character** shapes the timbre of oscillators. Select **Warm**, **Neutral**, or **Bright**.
+**Character** shapes the timbre of oscillators. You can select between **Warm**, **Neutral**, or **Bright**.
 
 <a name="global-volume"></a>**Global Volume** is the final gain stage.
 
-To change clipping of global output, right-click **Global Volume** then select a **Global Hard Clip** option from the context menu:
+To change clipping of the global output, right click **Global Volume** then select one of:
 
-- **At +18 dBFS** (default),
-- **At 0 dBFS**
-- **Disabled**
+- <oscase>Global Hard Clip at +18 dBFS</oscase> (default)
+- <oscase>Global Hard Clip at 0 dBFS</oscase>
+- <oscase>Global Hard Clip Disabled</oscase>
 
 **Warning**: Change **Global Hard Clip** with care. Loud sounds increase the risk of damaging equipment or hearing. You should also limit sounds in your DAW or downstream equipment. Take special care with feedback, effects, and resonance features.
 
@@ -164,6 +165,6 @@ To change clipping of global output, right-click **Global Volume** then select a
 
 The level meter displays the current output level. Levels above 0 dBFS display red.
 
-To open the [oscilloscope](/surge-xt/manual-nightly/oscilloscope/), press Alt/Option + O, or right-click on the level meter and select **Oscilloscope**. The oscilloscope displays a waveform or a spectrum.
+To open the [oscilloscope](/surge-xt/manual-nightly/oscilloscope/), press <kbd>Alt+O</kbd>, or right click the level meter and select **Oscilloscope**. The oscilloscope displays a waveform or a spectrum.
 
-To display CPU usage in the level meter, right-click on the level meter and select **Show CPU Usage**.
+To display CPU usage in the level meter, right click the level meter and select <oscase>Show CPU Usage</oscase>.

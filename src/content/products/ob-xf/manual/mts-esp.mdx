@@ -1,0 +1,31 @@
+---
+title: MTS-ESP
+sidebar:
+  order: 7
+---
+
+OB-Xf supports microtuning via MTS-ESP. Whenever an MTS-ESP source (for example, ODDSound's MTS-ESP Master plugin, or even our own Surge XT!) is present in your session,
+OB-Xf automatically plays in its tuning - no further setup is needed. MTS-ESP sources which provide a different tuning for each MIDI channel are also supported.
+
+The MTS-ESP settings live on the second page of the [Master](../master) section.
+
+{/* ![Illustration 1: Master section showing the MTS-ESP page](INSERT-IMAGE-PATH-HERE) */}
+
+## MTS-ESP Page
+
+Clicking the small **tuning fork** button in the bottom right corner of the Master section swaps the Volume, Transpose and Tune knobs for the MTS-ESP page.
+Click it again to return.
+
+### Status Display
+
+Shows the name of the scale provided by the MTS-ESP source, or **Not Connected** if there is no MTS-ESP source in the session.
+If the scale name is too long to fit, hovering above the display will show it in full.
+
+### Dynamic
+
+By default, a note's tuning is taken from the MTS-ESP source when the note starts, so tuning changes only affect newly played notes.
+
+With **Dynamic** enabled, sounding notes follow tuning changes in real time. Pitch bend and MPE glides then also move through the scale:
+bending up by 2 semitones takes a note to the pitch of the key two keys above it in the current tuning, rather than two equal-tempered semitones.
+
+This setting is saved along with your DAW project.

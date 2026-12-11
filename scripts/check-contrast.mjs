@@ -52,6 +52,27 @@ const PAIRS = [
         floor: AA_BODY_TEXT,
         why: "--paper-link follows the product colour in dark, so it carries the same 5.52:1",
     },
+    { name: "spectrumworx console band", bg: "#2b2b2b", fg: "#ffffff" },
+    { name: "spectrumworx console link", bg: "#2b2b2b", fg: "#80c5db" },
+    { name: "spectrumworx chassis band", bg: "#231f20", fg: "#ffffff" },
+    { name: "spectrumworx chassis link", bg: "#231f20", fg: "#80c5db" },
+    { name: "spectrumworx abyss gradient, grey stop", bg: "#2b2b2b", fg: "#ffffff" },
+    { name: "spectrumworx abyss gradient, blue stop", bg: "#0a4a60", fg: "#ffffff" },
+    { name: "spectrumworx shore gradient, blue stop", bg: "#0a4a60", fg: "#ffffff" },
+    // Shore runs blue (top right) to raised paper (bottom left) with a 65%
+    // midpoint hint. On a wide band with its screenshot on the left, the middle
+    // of the copy sits about 30% of the way along and its bottom-left corner
+    // about 50%, which the hint turns into 14% and 33% of the way to the paper.
+    { name: "spectrumworx shore gradient, copy centre", bg: "#315e71", fg: "#ffffff" },
+    {
+        name: "spectrumworx shore gradient, copy corner",
+        bg: "#577987",
+        fg: "#ffffff",
+        floor: AA_BODY_TEXT,
+        why: "the copy's bottom-left corner, a third of the way to the paper",
+    },
+    // Not asserted, by decision: the lower lines when stacked, where the copy
+    // spans the full width and runs closer to the paper.
     // Shortcircuit XT. The hero is the one band declared outside the theme -
     // #1b1d20 at both polarities - so its pairs are asserted once, not twice.
     { name: "scxt accent (amber)", bg: "#ffb949", fg: "#171717" },
@@ -187,6 +208,27 @@ const PAIRS = [
         fg: "#ffffff",
         floor: AA_BODY_TEXT,
         why: "the wood cheek at its own value; 6.77:1, just under AAA",
+    },
+    { name: "ob-xf dusk gradient, dark stop", bg: "#1b1d20", fg: "#ffffff" },
+    { name: "ob-xf dusk gradient, ember stop", bg: "#7f282a", fg: "#ffffff" },
+    { name: "ob-xf hearth gradient, ember stop", bg: "#7f282a", fg: "#ffffff" },
+    {
+        name: "ob-xf hearth gradient, walnut stop",
+        bg: "#795336",
+        fg: "#ffffff",
+        floor: AA_BODY_TEXT,
+        why: "ends on the walnut band's own value, 6.77:1",
+    },
+    // Not asserted, by decision: the `leds` band. Black copy over its red
+    // corner measures 3.84:1 where the first paragraph starts, and no floor
+    // here would pass it without misrepresenting the band.
+    { name: "ob-xf smoke gradient, dark stop", bg: "#171717", fg: "#ffffff" },
+    {
+        name: "ob-xf smoke gradient, slate stop",
+        bg: "#6b717a",
+        fg: "#ffffff",
+        floor: AA_BODY_TEXT,
+        why: "ends on the slate band's own value, 4.92:1, which is where the copy sits",
     },
     { name: "ob-xf link, light base", bg: "#efece7", fg: "#43474e" },
     { name: "ob-xf link, light raised", bg: "#e5e1da", fg: "#43474e" },

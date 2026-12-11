@@ -12,7 +12,7 @@ _The four sections of Surge XT._
 
 ### <a name="the-scene-concept"></a>Scenes
 
-Every patch in Surge XT contains two scenes (A & B) and an effects section.
+Every patch in Surge XT contains two scenes (A/B) and an effects section.
 A scene is similar to a traditional synthesizer patch that stores all the information used to synthesize a voice.
 In a single patch, you can play a single scene, layer two scenes, or split the key range between two scenes.
 See [Scene Select and Scene Mode](/surge-xt/manual-nightly/header/#scene-select-and-scene-mode).
@@ -33,25 +33,25 @@ If your host allows, you can route and process those outputs separately.
 
 Surge XT parameters display as number fields, value fields, buttons, button groups, or sliders.
 
-If you select anywhere in the slider control, it enters drag mode.
+If you click anywhere in the slider control, it enters drag mode.
 
 Slider movement:
 
-- **Left-drag** moves the slider
-- **Shift + Left-drag** moves the slider with fine control
-- **Ctrl/Command + Left-drag** moves the slider in steps
-- **Scroll Wheel** moves the slider 10% of its range
-- **Shift + Scroll Wheel** moves the slider in small steps
+- **Left drag** moves the slider
+- <kbd>Shift</kbd> + **Left drag** moves the slider with fine control
+- <kbd>Ctrl</kbd> + **Left drag** moves the slider in steps
+- **Mousewheel** moves the slider 10% of its range
+- <kbd>Shift</kbd> + **Mousewheel** moves the slider in small steps
 
 Other slider actions:
 
-- If you have Alt/Option pressed when you release a left-drag, the slider snaps back to its initial position
-- **Double Left-click** resets the parameter to its default value
-- **Right-click** displays the context menu
+- If you have <kbd>Alt</kbd> pressed when you release a left drag, the slider snaps back to its initial position
+- **Double click** resets the parameter to its default value
+- **Right click** displays the context menu
 - **Hover** displays its value
 
 
-### Drag and Drop
+### Drag&Drop
 
 Many kinds of files can be loaded simply by dropping them anywhere on the Surge XT window - Surge XT works out
 what to do from the file extension:
@@ -70,13 +70,13 @@ itself and accepts WAV, AIFF and FLAC impulse responses instead.
 
 #### Undo and Redo
 
-To undo or redo your latest changes, select the curved arrow buttons to the left of the **Save** button
-below the [Patch Browser](/surge-xt/manual-nightly/header/#patch-browser). You can also press Ctrl/Command + Z to undo,
-and Ctrl/Command + Y to redo.
+To undo or redo your latest changes, click the curved arrow buttons to the left of the **Save** button
+below the [Patch Browser](/surge-xt/manual-nightly/header/#patch-browser). You can also press <kbd>Ctrl+Z</kbd> to undo,
+and <kbd>Ctrl+Y</kbd> to redo.
 
 #### Parameter Context Menu
 
-To display a parameter context menu, right-click.
+To display a parameter's context menu, right click its widget.
 
 ![Illustration 3: Slider context menu](./images/slider_context_menu.png)
 
@@ -86,7 +86,7 @@ For help with a parameter, select the **?** option, or hover the parameter and p
 
 ##### Edit Value
 
-Select **Edit Value** then enter a value. There is no need to enter the unit of the entered value.
+Select <oscase>Edit Value</oscase> then enter a value. There is no need to enter the unit of the entered value.
 Press Enter to commit the change. To exit without committing the change, press Esc or focus elsewhere.
 
 ![Illustration 4: Type-in window](./images/typein_window.png)
@@ -97,11 +97,11 @@ For a discrete parameter, like **Unison Voices** or a button row, select a value
 
 ##### Extend Range
 
-You can extend the range of some parameters, like **Pitch**. Select **Extend Range** from its context menu.
+You can extend the range of some parameters, like **Pitch**. Select <oscase>Extend Range</oscase> from its context menu.
 
 ##### Tempo Sync
 
-You can synchronize some parameters to the host tempo. Toggle **Tempo Sync**. With **Tempo Sync** enabled,
+You can synchronize some parameters to the host tempo. Toggle <oscase>Tempo Sync</oscase>. With <oscase>Tempo Sync</oscase> enabled,
 a slider displays "TS".
 
 ![Illustration 6: Tempo sync slider](./images/ts_slider.png)
@@ -119,40 +119,40 @@ Surge XT can use a modulation source to adjust a parameter value. If a modulatio
 track highlights, and its **Modulations** section displays in its context menu. Each row is a modulation.
 See [Routing](/surge-xt/manual-nightly/modulation-routing/#routing). For a modulation row:
 
-- To clear a modulation routing, select the red **X** icon.
-- To toggle bypassing a modulation routing, select the speaker icon.
-- To edit the modulation amount, select the pencil icon and type a value. See [Edit Value](#edit-value).
+- To clear a modulation routing, click the red **X** icon.
+- To toggle bypassing a modulation routing, click the speaker icon.
+- To edit the modulation amount, click the pencil icon and type a value. See [Edit Value](#edit-value).
 
 ##### Add Modulation From
 
-To select a new modulation source, select **Add Modulation From**, then select a modulation source and
+To add a new modulation source, select <oscase>Add Modulation from</oscase>, then select a modulation source and
 enter a modulation value.
 
 ##### Assign To MIDI CC
 
 To assign the parameter a MIDI controller:
 
-1. Select **Assign to MIDI CC** from the parameter context menu.
-2. Select a MIDI controller code. You can select codes 0 to 127, but some codes are reserved for other uses.
-3. Optionally, to change the listened MIDI channel, select **Assign to MIDI CC** > **MIDI Channel**, and
+1. Select **Assign to MIDI CC** from the parameter's context menu.
+2. Select a MIDI Continuous Controller number. You can select numbers 0 to 127, but some numbers are reserved for other uses.
+3. Optionally, to change the listened MIDI channel, select **Assign to MIDI CC** > <oscase>MIDI Channel</oscase>, and
 select a new channel or **Omni**.
 
 You can select only one assigned or learned MIDI controller for a parameter.
 
 ##### MIDI Learn
 
-To assign a MIDI controller to a parameter, select **MIDI Learn** from the parameter context menu, then
+To assign a MIDI controller to a parameter, select <oscase>MIDI Learn…</oscase> from the parameter's context menu, then
 move a controller on a connected MIDI device. This works for on/off and stepped parameters, as well.
 
-To exit MIDI learn, select **Abort MIDI Learn** from the parameter context menu.
+To exit MIDI learn, select <oscase>Abort MIDI Learn</oscase> from the parameter's context menu.
 
 You can select only one assigned or learned MIDI controller for a parameter.
 
 ##### Clear Learned MIDI
 
-The assigned or learned MIDI controller displays next to **Clear Learned MIDI** in the parameter context menu.
+The assigned or learned MIDI controller displays next to <oscase>Clear Learned MIDI</oscase> in the parameter's context menu.
 
-To clear the assigned or learned MIDI controller, select **Clear Learned MIDI**.
+To clear the assigned or learned MIDI controller, select <oscase>Clear Learned MIDI</oscase>.
 
 ##### Host-Provided Menu Options
 

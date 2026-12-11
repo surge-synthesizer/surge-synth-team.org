@@ -4,10 +4,18 @@ title: Frequently Asked Questions
 
 import FaqItem from "~/components/FaqItem.astro";
 
-<FaqItem q="Is Shortcircuit XT free?">
+<FaqItem q="If I make sounds or songs with Shortcircuit XT, can I distribute, sell or commercially license them?">
 
-Yes. It is free and open source. The source is MIT licensed, and released binaries are distributed
-under the AGPL v3 or later.
+Yes.
+
+Shortcircuit XT is free and open source software. Its licenses - MIT for the source code, AGPL v3
+for the binaries we release - govern what happens if you modify the source code or distribute a
+binary of it. They do not constrain your use of Shortcircuit XT in your music in any way.
+
+If you make songs, samples, sounds, patches, glitches, noise bombs, soundscapes, videos, movies, dog
+beats or any other intellectual property using Shortcircuit XT, you own it, and you need no license
+or permission from us or anyone else. That applies whether your sounds are given away for free or
+commercially licensed and sold. The output of Shortcircuit XT is yours to do with as you want.
 
 </FaqItem>
 
@@ -18,10 +26,40 @@ a nightly build of the current code. Use a limiter while experimenting.
 
 </FaqItem>
 
-<FaqItem q="Which systems and plugin formats are supported?">
+<FaqItem q="Where is Shortcircuit XT installed on Windows?">
 
-Windows, macOS 10.15 or later, and Linux. Shortcircuit XT runs as a CLAP or VST3 plugin, as an Audio
-Unit on macOS, and as a standalone application.
+Shortcircuit XT installs to the default VST3 and CLAP plugin paths:
+
+- VST3 - `C:\Program Files\Common Files\VST3\Surge Synth Team\`
+- CLAP - `C:\Program Files\Common Files\CLAP\Surge Synth Team\`
+
+We advise you not to move the plugin to any other folder on your system, or bad things will happen.
+
+</FaqItem>
+
+<FaqItem q="Where is VST2?">
+
+VST2 is not free and open source software, and Steinberg, the copyright owner of VST2, no longer
+makes licenses available to developers, so we do not distribute Shortcircuit XT as a VST2. Use it
+as a CLAP or VST3 plugin, or as an Audio Unit on macOS.
+
+</FaqItem>
+
+<FaqItem q="I am a Pro Tools user. What about us?">
+
+Unfortunately, since AVID binds their AAX plugin format to the iLok copy protection mechanism and a
+signing procedure, both of which are closed source, we cannot support the AAX plugin format at all.
+
+You can, however, use a third party plugin host or chainer such as Blue Cat Patchwork or Kushview
+Element to load the Shortcircuit XT plugin in a roundabout fashion.
+
+</FaqItem>
+
+<FaqItem q="Shortcircuit XT doesn't show up in Ableton Live!">
+
+First, make sure you are running at least Live 10.1, since Live did not support VST3 plugins before
+that version. Second, make sure Preferences > Plug-ins > Use VST3 Plug-In System Folders is set to
+On.
 
 </FaqItem>
 
@@ -39,10 +77,37 @@ instrument saves as a `.scm` multi and a single part as a `.scp`.
 
 </FaqItem>
 
-<FaqItem q="Where do I get help or report a bug?">
+<FaqItem q="I got a 404 when downloading!">
 
-Ask in the `#using-shortcircuit` channel of the
-[Surge Synth Team Discord](https://discord.com/invite/spGANHw), and report bugs on the
-[issue tracker](https://github.com/surge-synthesizer/shortcircuit-xt/issues).
+Every download of Shortcircuit XT is a nightly, and nightlies come at you fast around here. We build
+a new one for each commit, and uploading the binaries to GitHub takes a couple of minutes. If you
+are unlucky enough to try to download while the upload is still going on, you will get a 404. Try
+again in a few minutes and you should be fine.
+
+</FaqItem>
+
+<FaqItem q="How do I make a feature request?">
+
+Feature requests are the source of some of the best ideas in our plugins and we love to have them.
+But Shortcircuit XT also has a lot of features, so what you want may already be there.
+
+The best mechanism for a feature request is to suggest it on our
+[Discord](https://discord.gg/spGANHw) and see whether someone says "oh, you can already do that",
+or "oh, that's totally impossible for reason XYZ", or "oh, we already have that as a feature
+request". If it is none of those, please open a [GitHub
+issue](https://github.com/surge-synthesizer/shortcircuit-xt/issues/new/choose) with the feature
+request, and perhaps a synopsis of the Discord conversation. We will add it to an upcoming
+milestone, depending on complexity and the various other priorities we constantly juggle.
+
+</FaqItem>
+
+<FaqItem q="I have a question and need help. What should I do?">
+
+Join our [Discord server](https://discord.gg/spGANHw), hop into the `#using-shortcircuit` channel
+and ask. Bugs go on the [issue tracker](https://github.com/surge-synthesizer/shortcircuit-xt/issues).
+
+To make things quicker: share your OS and your DAW if you are using one, be as specific as possible,
+and let us know whether you are using a screen reader. Finally, just ask - no need to ask whether
+you can ask.
 
 </FaqItem>

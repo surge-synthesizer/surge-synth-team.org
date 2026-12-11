@@ -63,7 +63,7 @@ const features: Feature[] = [
             },
             {
                 title: "Factory Sounds",
-                paragraphs: ["Over 2800 patches", "Over 700 wavetables"],
+                paragraphs: ["Over 3500 patches", "Over 900 wavetables"],
             },
         ],
     },
@@ -101,7 +101,7 @@ const features: Feature[] = [
                 paragraphs: [
                     "Two filter units in 8 different configurations, with feedback loop available in 7 of them.",
                     "Available filter algorithms: Lowpass (12 and 24 dB/oct, each with 3 variations), Legacy Ladder Lowpass (6-24 dB/oct), Vintage Ladder Lowpass (2 variations, each with and without gain compensation), Highpass (12 and 24 dB/oct, each with 3 variations), Bandpass (12 and 24 dB/oct, each with 3 variations), Notch (12 and 24 dB/oct, each with 2 variations), Allpass (3 variations), Comb (positive and negative), S&H.",
-                    "Open-source additions to our filter algorithms include: K35 and Diode Ladder filter types from Odin 2 synthesizer, 12 and 24 dB/oct multimode filters from OB-Xd, and weird but fascinating Cutoff Warp, Resonance Warp and Tri-Pole filters by Jatin Chowdhury!",
+                    "Open-source additions to our filter algorithms include: K35 and Diode Ladder filter types from Odin 2 synthesizer, 12 and 24 dB/oct multimode filters from OB-Xd, clean state-variable filters from Andy Simpler (Cytomic), and weird but fascinating Cutoff Warp, Resonance Warp and Tri-Pole filters by Jatin Chowdhury!",
                     "Filters can self-oscillate (with excitation) and respond amazingly fast to cutoff frequency changes.",
                     "Waveshaper (43 shapes)",
                 ],
@@ -136,7 +136,7 @@ const features: Feature[] = [
                 title: "Effects",
                 paragraphs: [
                     "16 effect units arranged as 4 inserts per scene, 4 sends and 4 master effects.",
-                    "27 effect algorithms:",
+                    "31 effect algorithms:",
                 ],
             },
             {
@@ -148,6 +148,7 @@ const features: Feature[] = [
                 title: "Distortion",
                 level: 3,
                 items: [
+                    "Bonsai",
                     "CHOW",
                     "Distortion",
                     "Neuron",
@@ -177,13 +178,14 @@ const features: Feature[] = [
             {
                 title: "Time & Space",
                 level: 3,
-                items: ["Delay", "Reverb 1", "Reverb 2", "Spring Reverb"],
+                items: ["Convolution", "Delay", "Floaty Delay", "Reverb 1", "Reverb 2", "Spring Reverb"],
             },
             {
                 title: "Multieffects",
                 level: 3,
                 items: [
-                    "Airwindows (itself containing 56 effects!)",
+                    "Airwindows (itself containing 75 effects!)",
+                    "Audio Input",
                     "Conditioner",
                     "Mid-Side Tool",
                 ],
@@ -315,27 +317,26 @@ const systemRequirements = [
     {
         name: "Windows",
         items: [
-            "Minimum: Windows 7 and Intel or AMD processor featuring SSE2 instructions",
-            "Recommended: 64-bit Windows 7 or newer, 3 GHz quad-core processor featuring SSE2 instructions or better",
-            "Minimum of 4 GB of RAM",
+            "Windows 10 or above, x86 or ARM",
+            "3 GHz quad-core processor or above",
+            "4 GB of RAM or above",
             "VST3 or CLAP compatible host application",
-            "x64-compatible CPU, OS and host is required to use the 64-bit version",
         ],
     },
     {
         name: "macOS",
         items: [
-            "Surge XT is an Intel/Apple Silicon universal binary. Intel Mac requires macOS 10.11 or later, Apple Silicon Mac will run Surge XT with any Apple Silicon version of macOS",
-            "Minimum of 4 GB of RAM",
+            "macOS 10.15 or above",
+            "4 GB of RAM or above",
             "VST3, AU or CLAP compatible host application",
         ],
     },
     {
         name: "Linux",
         items: [
-            "PC or ARM system running a Linux distribution",
-            "x64-compatible CPU, OS and host is required to use the 64-bit version; for ARM processors you can build Surge XT for ARM on Raspberry Pi and similar (tested with RPi4/arm64)",
-            "Minimum of 4 GB of RAM",
+            "x86 or ARM system running a Linux distribution",
+            "3 GHz quad-core processor or above",
+            "4 GB of RAM or above",
             "VST3, CLAP or LV2 compatible host application",
         ],
     },
@@ -520,7 +521,8 @@ const platformLinks = (releases: { win64: string; macos: string; linux64: string
             <Cell>
                 <div>
                     <SoundCloudPlaylist
-                        label="One Synth Challenge playlists"
+                        label="Audio Demos"
+                        height={405}
                         playlists={[
                             { label: "OSC #181", id: "1803556615" },
                             { label: "OSC #159", id: "1447158379" },

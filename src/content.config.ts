@@ -16,14 +16,7 @@ import { docsSchema } from "@astrojs/starlight/schema";
  * assume src/content/docs. Neither is configured here, so both are inert.
  *
  * manual/archive/ holds frozen manuals for versions that have shipped and moved
- * on. Each is **one page, never split**: Surge 1.9 compiled an absolute
- * help_url into every binary, so its 152 anchors have to keep resolving
- * forever, and keeping them on a single page means the 5c shim passes the hash
- * through with no lookup table to drift. Splitting would need one row per
- * anchor, correct permanently, for an installed base nobody can patch - and a
- * single heading edit already broke in-app help once, in 2022.
- *
- * They live here, rather than in a collection of their own, so they get
+ * on. They live here, rather than in a collection of their own, so they get
  * Starlight's chrome, contents and search like any other manual.
  */
 const docs = defineCollection({
