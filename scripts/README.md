@@ -52,6 +52,53 @@ reported that everything resolved while 30 links dangled.
 
 ---
 
+## cutover.mjs: what happens on a release
+
+```sh
+node scripts/cutover.mjs --dry-run   # what a release would promote, without writing
+```
+
+When a product cuts a stable release, its repo notifies this one, and
+`receive-web-notification.yaml` commits the new `*-build-stable.json`. It then
+runs this script, which publishes whatever nightly docs that release covers and
+commits the result. The push deploys the site. So on release day nothing needs
+doing by hand, as long as the drafts follow these conventions:
+
+- **Draft notes are `changelog/nightlies.mdx`**, with `nightly: true` and
+  `sidebar.hidden: true`. Its `version` says which release it describes:
+  `1.2.0` covers only that release, and `1.2.x` covers any 1.2 release.
+- **A draft manual is `manual-nightly/`**, a full copy of `manual/` with
+  `version.json` saying what it documents (`{ "documentsVersion": "1.2 nightlies" }`).
+  A product without one is left alone.
+
+On a release whose version the draft covers:
+
+- `nightlies.mdx` becomes `<version>.mdx`. Its title becomes `<Product> <version>`,
+  its label and `date:` take the day of the run, its order moves one ahead of
+  the previous release, and the nightly flags are dropped. A new `nightlies.mdx`
+  is written from `nightlies.template`, for `<major>.<minor>.x`.
+- `manual-nightly/` replaces everything in `manual/` except `archive/`, links into
+  `/<product>/manual-nightly/` are rewritten to `/<product>/manual/`, and
+  `manual/version.json` records `<major>.<minor>`. `manual-nightly/` stays as the
+  working copy for the next version.
+
+If the draft does not cover the release, for example a 1.1.1 hotfix while
+`nightlies.mdx` says `1.2.0`, the script logs it and promotes nothing; write that
+release's notes by hand. The script never touches anything already promoted, so
+rerunning it is harmless.
+
+The "draft changelog" notice on nightly notes comes from
+`src/components/starlight/PageTitle.astro`, not from the file, so the promoted
+page needs no editing. Sidebars, `/<product>/changelog/` and the other doc-set
+redirects are all read from the folders at build time (`src/sidebar.ts`), so a
+new release, a renamed chapter or a new product's manual needs no config edits.
+
+What remains manual: writing the notes and the nightly manual, and regenerating
+the manual PDFs (below) after a manual is promoted. The daily report flags those
+PDFs as stale.
+
+---
+
 ## build-manual-pdf.py
 
 Flattens an MDX manual under `src/content/docs/<slug>/manual/` into one PDF at

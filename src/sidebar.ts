@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /*
@@ -40,12 +40,14 @@ function field(front: string, name: string) {
 export function pagesIn(directory: string, include: "visible" | "hidden" = "visible") {
     const root = join(PRODUCTS, directory);
 
+    if (!existsSync(root)) return [];
+
     return (
         readdirSync(root, { withFileTypes: true })
             .filter((entry) => entry.isFile() && /\.mdx?$/.test(entry.name))
             .map((entry) => {
                 const text = readFileSync(join(root, entry.name), "utf8");
-                const front = /^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? "";
+                const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? "";
                 const name = entry.name.replace(/\.mdx?$/, "");
 
                 return {
@@ -63,7 +65,9 @@ export function pagesIn(directory: string, include: "visible" | "hidden" = "visi
              * shipped ones.
              */
             .filter((entry) => entry.hidden === (include === "hidden"))
-            .sort((a, b) => a.order - b.order)
+            // readdirSync order is the filesystem's, and differs between the
+            // Windows and Linux builds, so pages sharing an order need a tiebreak.
+            .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))
             .map(({ label, slug }) => ({ label, slug }))
     );
 }
@@ -91,11 +95,62 @@ export function nightlyIn(directory: string, label = "Nightly releases") {
  * static host is a meta-refresh page that flashes "Redirecting from..." on its
  * way through, so the site's own links skip it and go here directly.
  */
-export const manualEntry = (product: string) => `/${product}/manual/getting-started/`;
+export function manualEntry(product: string, set = "manual") {
+    const [page] = pagesIn(`${product}/${set}`);
+
+    return page && `/${page.slug}/`;
+}
 
 /** The newest shipped release notes; undefined while only nightly notes exist. */
 export function changelogEntry(product: string) {
     const [page] = pagesIn(`${product}/changelog`);
 
     return page && `/${page.slug}/`;
+}
+
+/** Every product folder, with the display name its meta.json gives. */
+export function products() {
+    return readdirSync(PRODUCTS, { withFileTypes: true })
+        .filter(
+            (entry) => entry.isDirectory() && existsSync(join(PRODUCTS, entry.name, "meta.json")),
+        )
+        .map(({ name }) => {
+            const meta = JSON.parse(readFileSync(join(PRODUCTS, name, "meta.json"), "utf8"));
+
+            return { slug: name, title: meta.title as string };
+        });
+}
+
+type Link = { label: string; slug: string };
+type Group = { label: string; collapsed?: boolean; items: (Link | Group)[] };
+
+/** A product's release notes, newest first, then the nightly notes and any archive. */
+export function changelogGroups(product: string, title: string): Group[] {
+    const items: (Link | Group)[] = [
+        ...pagesIn(`${product}/changelog`),
+        ...nightlyIn(`${product}/changelog`),
+    ];
+    const archive = pagesIn(`${product}/changelog/archive`);
+
+    if (archive.length) items.push({ label: "Older releases", collapsed: true, items: archive });
+
+    return items.length ? [{ label: `${title} Changelogs`, items }] : [];
+}
+
+/*
+ * The released manual and, while one is being written, the next version's.
+ * scripts/cutover.mjs copies manual-nightly/ over manual/ on release, so both
+ * are read from their folders: a chapter added or renamed in the nightly
+ * manual must reach the sidebar without anyone editing the config.
+ */
+export function manualGroups(product: string, title: string): Group[] {
+    const stable = pagesIn(`${product}/manual`);
+    const nightly = pagesIn(`${product}/manual-nightly`);
+
+    return [
+        ...(stable.length ? [{ label: `${title} Manual`, items: stable }] : []),
+        ...(nightly.length
+            ? [{ label: `${title} Manual (nightly)`, collapsed: true, items: nightly }]
+            : []),
+    ];
 }

@@ -16,11 +16,42 @@
  */
 
 import Default from "@astrojs/starlight/components/PageTitle.astro";
+import { getEntry } from "astro:content";
 
 import { searchPool } from "../../search-pool";
 
-const pool = searchPool(Astro.locals.starlightRoute.entry.id);
+const { entry } = Astro.locals.starlightRoute;
+const pool = searchPool(entry.id);
+const product = entry.id.split("/")[0]!;
+
+/*
+ * Draft release notes carry this notice from here rather than in their text, so
+ * scripts/cutover.mjs can publish the file as it stands: dropping `nightly: true`
+ * is what takes the notice away.
+ */
+const draftOf = entry.data.nightly
+    ? ((await getEntry("projects", product))?.data.title ?? product)
+    : undefined;
 ---
 
 <span hidden data-pagefind-filter={`product:${pool}`}></span>
 <Default><slot /></Default>
+{
+    draftOf && (
+        <div class="sl-markdown-content nightly-notice">
+            <p>
+                This is a draft changelog for {draftOf} nightly builds, which will be periodically
+                updated as development moves along.
+            </p>
+            <p>
+                You can access all nightly downloads <a href={`/${product}/nightly`}>here</a>.
+            </p>
+        </div>
+    )
+}
+
+<style>
+    .nightly-notice {
+        margin-top: 1rem;
+    }
+</style>

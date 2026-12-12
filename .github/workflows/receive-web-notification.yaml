@@ -10,3 +10,14 @@ jobs:
           token: ${{ secrets.WEB }}
 
       - uses: surge-synthesizer/sst-githubactions/receive-web-notification@main
+
+      # A stable release publishes that product's nightly notes and manual. The
+      # action above has already committed and pushed the build data, and set
+      # the bot identity this commit reuses.
+      - name: Promote nightly docs to the release
+        if: endsWith(github.event.action, '-build-stable')
+        run: |
+          node scripts/cutover.mjs
+          git add -A
+          git commit -m "github-actions: Promote nightly docs to the release" || exit 0
+          git push origin master

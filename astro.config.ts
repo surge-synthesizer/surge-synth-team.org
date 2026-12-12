@@ -4,29 +4,43 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import rehypeKeys from "./src/plugins/rehype-keys";
 import rehypeOSCase from "./src/plugins/rehype-oscase";
-import { changelogEntry, manualEntry, nightlyIn, pagesIn } from "./src/sidebar";
+import {
+    changelogEntry,
+    changelogGroups,
+    manualEntry,
+    manualGroups,
+    nightlyIn,
+    products,
+} from "./src/sidebar";
+
+// Their doc-set roots are pages instead, which also resolve the #fragment links
+// old builds still open: see src/pages/surge-xt/[...set].astro.
+const SHIMMED = new Set(["surge-xt"]);
 
 /*
- * A stable URL for the draft notes of whatever is next, which otherwise live at
- * the version number they will ship under and move every release. Pages that
- * link to the draft changelog - and, after cutover, the redirect shell - point
- * here instead of chasing the number.
+ * Each doc set's root opens on its first page, and /<product>/changelog/ on the
+ * newest shipped release. /<product>/changelog/nightly is a stable URL for the
+ * draft notes, so links to them survive the draft being promoted.
  */
-const nightlyChangelog = (product: string) => {
-    const [page] = nightlyIn(`${product}/changelog`);
+function docRedirects(product: string) {
+    const routes: Record<string, string> = {};
+    const [nightlyNotes] = nightlyIn(`${product}/changelog`);
 
-    return page ? { [`/${product}/changelog/nightly`]: `/${page.slug}/` } : {};
-};
+    if (nightlyNotes) routes[`/${product}/changelog/nightly`] = `/${nightlyNotes.slug}/`;
+    if (SHIMMED.has(product)) return routes;
 
-/*
- * The newest shipped release. /<product>/changelog/ opens straight on it,
- * there being no landing page in front of the list any more.
- */
-const latestChangelog = (product: string) => {
-    const page = changelogEntry(product);
+    const roots = {
+        "changelog": changelogEntry(product),
+        "manual": manualEntry(product),
+        "manual-nightly": manualEntry(product, "manual-nightly"),
+    };
 
-    return page ? { [`/${product}/changelog/`]: page } : {};
-};
+    for (const [set, entry] of Object.entries(roots)) {
+        if (entry) routes[`/${product}/${set}/`] = entry;
+    }
+
+    return routes;
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -39,16 +53,9 @@ export default defineConfig({
     site: "https://surge-synth-team.org",
     vite: { plugins: [tailwindcss()] },
     redirects: {
-        // Surge XT's doc-set roots are not here: src/pages/surge-xt/[...set].astro
-        // redirects them, resolving old #fragment links on the way.
-        ...latestChangelog("ob-xf"),
-        ...nightlyChangelog("surge-xt"),
-        ...nightlyChangelog("ob-xf"),
-        "/ob-xf/manual/": manualEntry("ob-xf"),
+        ...Object.assign({}, ...products().map(({ slug }) => docRedirects(slug))),
         // The changelog moved under its product when content went product-first.
         "/ob-xf-changelog": "/ob-xf/changelog/",
-        "/spectrumworx/manual/": manualEntry("spectrumworx"),
-        "/shortcircuit-xt/manual/": manualEntry("shortcircuit-xt"),
     },
     integrations: [
         starlight({
@@ -73,49 +80,13 @@ export default defineConfig({
                 Search: "./src/components/starlight/Search.astro",
                 TableOfContents: "./src/components/starlight/TableOfContents.astro",
             },
+            // Each page shows only the group it belongs to (src/starlightRouteData.ts),
+            // so the order of the groups here does not matter.
             sidebar: [
-                {
-                    label: "Surge XT Changelogs",
-                    items: [
-                        ...pagesIn("surge-xt/changelog"),
-                        ...nightlyIn("surge-xt/changelog"),
-                        {
-                            label: "Older releases",
-                            collapsed: true,
-                            items: pagesIn("surge-xt/changelog/archive"),
-                        },
-                    ],
-                },
-                {
-                    label: "OB-Xf Changelogs",
-                    items: [...pagesIn("ob-xf/changelog"), ...nightlyIn("ob-xf/changelog")],
-                },
-                {
-                    label: "Surge XT Manual",
-                    items: [
-                        { label: "Getting Started", slug: "surge-xt/manual/getting-started" },
-                        {
-                            label: "Installing or Building Surge XT",
-                            slug: "surge-xt/manual/installing-or-building",
-                        },
-                        {
-                            label: "User Interface Basics",
-                            slug: "surge-xt/manual/user-interface-basics",
-                        },
-                        { label: "Header", slug: "surge-xt/manual/header" },
-                        { label: "Scene Controls", slug: "surge-xt/manual/scene-controls" },
-                        { label: "Modulation/Routing", slug: "surge-xt/manual/modulation-routing" },
-                        { label: "Effects", slug: "surge-xt/manual/effects" },
-                        { label: "Microtuning", slug: "surge-xt/manual/microtuning" },
-                        { label: "Main Menu", slug: "surge-xt/manual/main-menu" },
-                        { label: "Oscilloscope", slug: "surge-xt/manual/oscilloscope" },
-                        { label: "Accessibility", slug: "surge-xt/manual/accessibility" },
-                        {
-                            label: "Technical Reference",
-                            slug: "surge-xt/manual/technical-reference",
-                        },
-                    ],
-                },
+                ...products().flatMap(({ slug, title }) => [
+                    ...changelogGroups(slug, title),
+                    ...manualGroups(slug, title),
+                ]),
                 {
                     label: "Surge XT VCV Modules Manual",
                     items: [
@@ -200,155 +171,6 @@ export default defineConfig({
                         {
                             label: "Technical Reference",
                             slug: "surge-xt/manual/archive/1.9/technical-reference",
-                        },
-                    ],
-                },
-                {
-                    // Unreleased: linked for review in place, kept out of search
-                    // engines by the Head override.
-                    label: "Surge XT Manual (nightly)",
-                    collapsed: true,
-                    items: [
-                        {
-                            label: "Getting Started",
-                            slug: "surge-xt/manual-nightly/getting-started",
-                        },
-                        {
-                            label: "Installing or Building Surge XT",
-                            slug: "surge-xt/manual-nightly/installing-or-building",
-                        },
-                        {
-                            label: "User Interface Basics",
-                            slug: "surge-xt/manual-nightly/user-interface-basics",
-                        },
-                        { label: "Header", slug: "surge-xt/manual-nightly/header" },
-                        { label: "Scene Controls", slug: "surge-xt/manual-nightly/scene-controls" },
-                        {
-                            label: "Modulation/Routing",
-                            slug: "surge-xt/manual-nightly/modulation-routing",
-                        },
-                        { label: "Effects", slug: "surge-xt/manual-nightly/effects" },
-                        { label: "Microtuning", slug: "surge-xt/manual-nightly/microtuning" },
-                        { label: "Main Menu", slug: "surge-xt/manual-nightly/main-menu" },
-                        { label: "Oscilloscope", slug: "surge-xt/manual-nightly/oscilloscope" },
-                        { label: "Accessibility", slug: "surge-xt/manual-nightly/accessibility" },
-                        {
-                            label: "Technical Reference",
-                            slug: "surge-xt/manual-nightly/technical-reference",
-                        },
-                    ],
-                },
-                {
-                    label: "OB-Xf Manual",
-                    items: [
-                        { label: "Getting Started", slug: "ob-xf/manual/getting-started" },
-                        {
-                            label: "Installing or Building OB-Xf",
-                            slug: "ob-xf/manual/installing-or-building",
-                        },
-                        {
-                            label: "User Interface Basics",
-                            slug: "ob-xf/manual/user-interface-basics",
-                        },
-                        { label: "Patch Memory", slug: "ob-xf/manual/programmer" },
-                        { label: "Master", slug: "ob-xf/manual/master" },
-                        { label: "Global", slug: "ob-xf/manual/global" },
-                        { label: "Control", slug: "ob-xf/manual/control" },
-                        { label: "Oscillators", slug: "ob-xf/manual/oscillators" },
-                        { label: "Mixer", slug: "ob-xf/manual/mixer" },
-                        { label: "Filter", slug: "ob-xf/manual/filter" },
-                        { label: "LFO", slug: "ob-xf/manual/lfo" },
-                        { label: "Envelopes", slug: "ob-xf/manual/envelopes" },
-                        { label: "Voice Variation", slug: "ob-xf/manual/voice-variation" },
-                        { label: "Theme Authoring", slug: "ob-xf/manual/theme-authoring" },
-                    ],
-                },
-                {
-                    label: "SpectrumWorx Manual",
-                    items: [
-                        { label: "Getting Started", slug: "spectrumworx/manual/getting-started" },
-                        {
-                            label: "Installing SpectrumWorx",
-                            slug: "spectrumworx/manual/installing",
-                        },
-                        { label: "Interface", slug: "spectrumworx/manual/the-interface" },
-                        { label: "Main Window", slug: "spectrumworx/manual/main-window" },
-                        { label: "LFOs", slug: "spectrumworx/manual/lfo" },
-                        { label: "Module Bank", slug: "spectrumworx/manual/module-bank" },
-                        { label: "Settings", slug: "spectrumworx/manual/settings" },
-                        { label: "Presets", slug: "spectrumworx/manual/presets" },
-                        {
-                            label: "Controls and Shortcuts",
-                            slug: "spectrumworx/manual/controls-and-shortcuts",
-                        },
-                        // One page: the nine categories are sections of it, so
-                        // they and their 57 modules belong in the contents
-                        // panel rather than the sidebar.
-                        { label: "Modules", slug: "spectrumworx/manual/modules" },
-                    ],
-                },
-                {
-                    label: "Shortcircuit XT Manual",
-                    items: [
-                        {
-                            label: "What is Shortcircuit XT?",
-                            slug: "shortcircuit-xt/manual/getting-started",
-                        },
-                        {
-                            label: "Installing Shortcircuit XT",
-                            slug: "shortcircuit-xt/manual/installing",
-                        },
-                        {
-                            label: "Parts, Groups and Zones",
-                            slug: "shortcircuit-xt/manual/structure-parts-groups-zones",
-                        },
-                        {
-                            label: "Mixer and Mix Buses",
-                            slug: "shortcircuit-xt/manual/structure-mixer-buses",
-                        },
-                        { label: "Routing", slug: "shortcircuit-xt/manual/structure-routing" },
-                        {
-                            label: "Zone, Group and Part Editor",
-                            slug: "shortcircuit-xt/manual/ui-editor",
-                        },
-                        { label: "Mixer Screen", slug: "shortcircuit-xt/manual/ui-mixer-screen" },
-                        { label: "Play Mode", slug: "shortcircuit-xt/manual/ui-play-mode" },
-                        { label: "Browser", slug: "shortcircuit-xt/manual/ui-browser" },
-                        {
-                            label: "Sample, Variants and Empty Zones",
-                            slug: "shortcircuit-xt/manual/zone-sample",
-                        },
-                        { label: "Range", slug: "shortcircuit-xt/manual/zone-range" },
-                        { label: "Processors", slug: "shortcircuit-xt/manual/zone-processors" },
-                        { label: "Modulation", slug: "shortcircuit-xt/manual/zone-modulation" },
-                        {
-                            label: "Monophonic vs Polyphonic",
-                            slug: "shortcircuit-xt/manual/group-mono-poly",
-                        },
-                        {
-                            label: "Voice Management",
-                            slug: "shortcircuit-xt/manual/group-voice-management",
-                        },
-                        {
-                            label: "Trigger Conditions",
-                            slug: "shortcircuit-xt/manual/group-triggers",
-                        },
-                        {
-                            label: "Multitimbral Playback",
-                            slug: "shortcircuit-xt/manual/parts-multitimbral",
-                        },
-                        { label: "Part FX", slug: "shortcircuit-xt/manual/parts-fx" },
-                        { label: "Using the Mixer", slug: "shortcircuit-xt/manual/mixer" },
-                        { label: "Importing Formats", slug: "shortcircuit-xt/manual/importing" },
-                        { label: "MPE", slug: "shortcircuit-xt/manual/mpe" },
-                        { label: "Microtuning", slug: "shortcircuit-xt/manual/microtuning" },
-                        {
-                            label: "Keyboard Shortcuts",
-                            slug: "shortcircuit-xt/manual/keyboard-shortcuts",
-                        },
-                        {
-                            label: "License, Source and Credits",
-                            slug: "shortcircuit-xt/manual/credits",
                         },
                     ],
                 },

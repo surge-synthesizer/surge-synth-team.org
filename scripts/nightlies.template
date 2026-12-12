@@ -1,0 +1,9 @@
+---
+title: {{product}} Nightly Changelog
+version: "{{version}}"
+sidebar:
+    hidden: true
+    label: {{version}} - Unreleased
+    order: {{order}}
+nightly: true
+---
