@@ -85,3 +85,17 @@ export function nightlyIn(directory: string, label = "Nightly releases") {
 
     return pages.map((page) => ({ ...page, label }));
 }
+
+/*
+ * Where links into a doc set land. The set's root URL is a redirect, which on a
+ * static host is a meta-refresh page that flashes "Redirecting from..." on its
+ * way through, so the site's own links skip it and go here directly.
+ */
+export const manualEntry = (product: string) => `/${product}/manual/getting-started/`;
+
+/** The newest shipped release notes; undefined while only nightly notes exist. */
+export function changelogEntry(product: string) {
+    const [page] = pagesIn(`${product}/changelog`);
+
+    return page && `/${page.slug}/`;
+}

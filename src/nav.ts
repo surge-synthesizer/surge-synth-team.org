@@ -1,4 +1,5 @@
 import { getCollection } from "astro:content";
+import { changelogEntry, manualEntry } from "./sidebar";
 
 /*
  * One nav for the whole site.
@@ -84,20 +85,18 @@ async function changelogHref(slug: string) {
     const docs = await getCollection("docs");
     const hasNotes = docs.some((entry) => entry.id.startsWith(`${slug}/changelog/`));
 
-    return hasNotes ? `/${slug}/changelog/` : undefined;
+    return hasNotes ? changelogEntry(slug) : undefined;
 }
 
 /**
  * Manuals are detected from the docs collection rather than from the `manual`
- * field, which is populated on only one product today and would silently go
- * stale. `/<slug>/manual/` resolves through the redirects in astro.config.ts,
- * so the entry chapter stays the sidebar's business.
+ * field, which is populated on only some products and would silently go stale.
  */
 async function manualHref(slug: string, declared?: string) {
     const docs = await getCollection("docs");
     const hasManual = docs.some((entry) => entry.id.startsWith(`${slug}/manual/`));
 
-    return hasManual ? `/${slug}/manual/` : declared;
+    return hasManual ? manualEntry(slug) : declared;
 }
 
 export async function buildNav(currentProject?: string | null): Promise<Nav> {

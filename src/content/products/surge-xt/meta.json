@@ -18,11 +18,11 @@
             "Documentation": [
                 {
                     "label": "VCV Modules Manual",
-                    "href": "/surge-xt/manual-rack/"
+                    "href": "/surge-xt/manual-rack/getting-started/"
                 },
                 {
                     "label": "Microtuning Guide",
-                    "href": "/surge-xt/microtuning-guide/"
+                    "href": "/surge-xt/microtuning-guide/introduction/"
                 },
                 {
                     "label": "Accessibility Guide",

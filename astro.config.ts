@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import rehypeKeys from "./src/plugins/rehype-keys";
 import rehypeOSCase from "./src/plugins/rehype-oscase";
-import { nightlyIn, pagesIn } from "./src/sidebar";
+import { changelogEntry, manualEntry, nightlyIn, pagesIn } from "./src/sidebar";
 
 /*
  * A stable URL for the draft notes of whatever is next, which otherwise live at
@@ -23,9 +23,9 @@ const nightlyChangelog = (product: string) => {
  * there being no landing page in front of the list any more.
  */
 const latestChangelog = (product: string) => {
-    const [page] = pagesIn(`${product}/changelog`);
+    const page = changelogEntry(product);
 
-    return page ? { [`/${product}/changelog/`]: `/${page.slug}/` } : {};
+    return page ? { [`/${product}/changelog/`]: page } : {};
 };
 
 // https://astro.build/config
@@ -44,11 +44,11 @@ export default defineConfig({
         ...latestChangelog("ob-xf"),
         ...nightlyChangelog("surge-xt"),
         ...nightlyChangelog("ob-xf"),
-        "/ob-xf/manual/": "/ob-xf/manual/getting-started/",
+        "/ob-xf/manual/": manualEntry("ob-xf"),
         // The changelog moved under its product when content went product-first.
         "/ob-xf-changelog": "/ob-xf/changelog/",
-        "/spectrumworx/manual/": "/spectrumworx/manual/getting-started/",
-        "/shortcircuit-xt/manual/": "/shortcircuit-xt/manual/getting-started/",
+        "/spectrumworx/manual/": manualEntry("spectrumworx"),
+        "/shortcircuit-xt/manual/": manualEntry("shortcircuit-xt"),
     },
     integrations: [
         starlight({

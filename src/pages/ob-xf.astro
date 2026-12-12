@@ -24,6 +24,7 @@ import ObxfHero from "../content/products/ob-xf/images/ob-xf-hero.png";
 import obxf_logo from "../content/products/ob-xf/images/obxf_logo.svg";
 import Base from "../layouts/Base.astro";
 import { version } from "../version";
+import { changelogEntry, manualEntry } from "../sidebar";
 import SiteFooter from "../components/SiteFooter.astro";
 
 const platformLinks = (releases: { win64: string; macos: string; linux64: string }) => [
@@ -102,11 +103,11 @@ const systemRequirements = [
                     <a href="/ob-xf/downloads"> Downloads for other platforms and installers </a>
                 </p>
                 <p>
-                    <a href="/ob-xf/changelog/">
+                    <a href={changelogEntry("ob-xf")}>
                         What's new in OB-Xf {version(obxf_build_stable.version)}?
                     </a>
                 </p>
-                <p><a href="/ob-xf/manual/">Read the manual</a></p>
+                <p><a href={manualEntry("ob-xf")}>Read the manual</a></p>
             </Cell>
 
             {
