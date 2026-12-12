@@ -4,10 +4,19 @@ sidebar:
   order: 8
 ---
 
-OB-Xf supports MPE (MIDI Polyphonic Expression), which gives every note its own pitch bend, pressure and timbre adjustments.
-The MPE settings live on a second page of the [Global](../global) section.
+export const upDownChevron = (
+  <span
+    className="not-content inline-flex flex-col items-center justify-center leading-none text-[1.0em] align-baseline select-none mx-0.5"
+    aria-hidden="true"
+  >
+    <span className="leading-none">&#x2303;</span>
+    <span className="leading-none -mt-[1.2em]">&#x2304;</span>
+  </span>
+);
 
-{/* ![Illustration 1: Global section showing the MPE page, with the Strike gesture selected](INSERT-IMAGE-PATH-HERE) */}
+![Illustration 1: MPE settings](./images/mpe.png)
+
+OB-Xf supports MPE (MIDI Polyphonic Expression), which gives every note its own pitch bend, pressure and timbre adjustments.
 
 ## Enabling MPE
 
@@ -21,7 +30,7 @@ With MPE enabled, pitch bend messages received on channels 2-16 bend only the no
 
 The MPE on/off state is saved along with your DAW project.
 
-## MPE Page
+## MPE Settings
 
 Clicking the small **cogwheel** button below the **MPE** button swaps the Global section controls for the MPE page. Click it again to return.
 The **Menu**, **MPE** and **Learn** buttons remain available on both pages.
@@ -30,10 +39,10 @@ The **Menu**, **MPE** and **Learn** buttons remain available on both pages.
 
 The four buttons at the top of the page select which gesture's routings are shown below them:
 
-- **Strike:** Note on velocity.
-- **Lift:** Note-off (release) velocity.
-- **Press:** Channel pressure (aftertouch).
-- **Slide:** MIDI CC 74. This gesture is bipolar - a CC value of 64 means no modulation.
+- **Strike ∨:** Note on velocity.
+- **Lift ∧:** Note-off (release) velocity.
+- **Press ⊙:** Channel pressure (aftertouch).
+- **Slide {upDownChevron}:** MIDI CC 74. This gesture is bipolar - a CC value of 64 means no modulation.
 
 Each gesture has two routings, each consisting of a **destination** menu and an **amount** knob. The amount knob is bipolar, ranging from -100% to 100%,
 so a gesture can also push its destination down.
@@ -61,7 +70,7 @@ In addition, **Strike** can be routed to **Filter Env Attack** and **Amp Env Att
 
 ### MPE Glide Range
 
-This menu sets the per-note pitch bend range used by MPE, from 0 to 96 semitones (default: 48). It should match the setting of your MPE controller.
+The **\<\>** gesture menu sets the per-note pitch bend range used by MPE, from 0 to 96 semitones (default: 48). It should match the setting of your MPE controller.
 
 The range can also be set remotely by sending RPN 0 (Pitch Bend Sensitivity) on any of the channels 2-16.
 

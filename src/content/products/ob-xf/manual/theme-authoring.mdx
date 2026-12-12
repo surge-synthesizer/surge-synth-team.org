@@ -8,7 +8,7 @@ This guide explains how to create a custom skin (theme) for OB-Xf. A theme lives
 folder and consists of a `theme.xml` layout file plus a collection of graphical assets - either
 PNG bitmaps or SVG vectors.
 
-## Where Themes Live
+## Location
 
 Themes are stored in the OB-Xf user data directory under:
 
@@ -19,7 +19,7 @@ Themes are stored in the OB-Xf user data directory under:
 To create a new theme, make a new folder with your theme name and place your `theme.xml` and
 assets inside it.
 
-### Default Bitmap Theme - Installed Location
+### Default Bitmap Theme
 
 The built-in **Default** bitmap theme is installed by the OB-Xf installer and is a good
 reference for bitmap-based skins. The installer also provides the **Vintage Wood** bitmap theme,
@@ -38,22 +38,20 @@ the Default theme at:
 > plugin's **About** screen. If the path differs from the defaults above (e.g. because
 > `CMAKE_INSTALL_PREFIX` or `XDG_DATA_HOME` is set), use the path shown there instead.
 
-### Vector Theme - Downloading from GitHub
+### Vector Theme
 
-The **VectorTheme** is the reference for SVG-based skins. It is built into OB-Xf itself,
-where it can be selected as **Default Vector** in the Themes menu, but its files are not
-installed anywhere on disk. To get editable copies, download them from the OB-Xf source
+The **Default Vector** is the reference for SVG-based skins. It is built into OB-Xf itself,
+selectable from the Themes menu, but its files are not installed anywhere on disk.
+To get the editable copy of this theme, download it from the OB-Xf source
 repository on GitHub. You can do so without cloning the entire repo using `git
 sparse-checkout`, or simply browse and download the folder directly from GitHub.
 
-**Option 1 - Download the folder via the GitHub web UI:**
+**Option 1 - Download the folder via GitHub:**
 
-1. Go to (OB-Xf Github)[https://github.com/surge-synthesizer/OB-Xf]
-2. Navigate to `assets/binary/VectorTheme/`
-3. Use the **Download ZIP** button (or a tool such as
-   [DownGit](https://minhaskamal.github.io/DownGit)) to download just that folder.
-4. Extract the contents into a new folder inside your OB-Xf Themes directory, e.g.
-   `UserData/Surge Synth Team/OB-Xf/Themes/MyVectorTheme/`.
+1. Go to (OB-Xf GitHub)[https://github.com/surge-synthesizer/OB-Xf/tree/main/assets/binary/VectorTheme]
+2. Click the ... button in top right of the screen, and choose "Download directory" option.
+3. Extract the contents into a new folder inside your OB-Xf Themes directory, e.g.
+   `Documents/Surge Synth Team/OB-Xf/Themes/My Theme/`.
 
 **Option 2 - Sparse clone with Git:**
 

@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-{/* ![Illustration 1: Programmer section]() */}
+![Illustration 1: Programmer section](./images/programmer.png)
 
 ## Patch Organization
 
@@ -42,7 +42,7 @@ while dropping an `.fxb` file imports it as an OB-Xd bank, as described above.
 
 ## Save Patch Dialog
 
-{/* ![Illustration 1: Save Patch dialog]() */}
+![Illustration 2: Save Patch dialog](./images/save-patch.png)
 
 This dialog allows you to specify the **Name** of your patch, your own name as patch **Author**, sound **Category** of the patch, which **License** you'd like to assign to your patch, and the **Project** to which your patch belongs to (entirely optionally).
 
@@ -50,7 +50,7 @@ This dialog allows you to specify the **Name** of your patch, your own name as p
 
 **Category** menu offers a fixed list of sound categories to choose from, but also allows none to be selected. In this case, no subfolder will be created when saving the patch.
 
-Holding **Ctrl (⌘ on macOS)** while clicking the **Save** button saves the patch right away, using the current name, author, category and project, without opening the dialog.
+Holding <kbd>Ctrl</kbd> while clicking the **Save** button saves the patch right away, using the current name, author, category and project, without opening the dialog.
 
 ## Other Facilities
 
@@ -71,8 +71,9 @@ Holding **Ctrl (⌘ on macOS)** while clicking the **Save** button saves the pat
 
   The Master section, HQ, Unison Voices, pitch bend ranges and MPE routings are never mutated. Which sections are enabled is saved with your DAW project.
 
-## MIDI Program Changes
+## MIDI Program Change
 
-OB-Xf can switch patches when it receives MIDI Program Change messages. These select patches from a folder named `MIDI Programs`, which you need to create
+OB-Xf supports MIDI Program Change messages. Receiving a Program Change message will select patches from a folder named `MIDI Programs`, which you need to create
 inside the User patches folder: program change 0 loads the first patch in that folder, 1 the second one, and so on.
-Sending Bank Select MSB with a value of 1 beforehand reaches patches 128 to 255 in that folder.
+
+Sending Bank Select MSB with a value of 1 beforehand reaches patches 128 to 255 in that folder. This matches what the 16 direct access buttons can address when you toggle between 16 groups of 16 patches.

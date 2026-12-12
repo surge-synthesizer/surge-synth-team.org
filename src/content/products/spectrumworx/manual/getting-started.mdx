@@ -4,29 +4,7 @@ sidebar:
   order: 1
 ---
 
-SpectrumWorx is a modular spectral processor. It decomposes your audio into the frequency
-domain, lets you stack and chain effects on that spectrum, then resynthesizes the result.
-
-It was originally developed and released by Little Endian, where development ended in 2016.
-The plugin was open sourced in 2024, and the Surge Synth Team picked it up in 2026 to
-modernize it. It is now available as CLAP, VST3, AUv2 (macOS only), and a standalone
-application on Windows, macOS and Linux.
-
-SpectrumWorx is free and open source software, which you can use for your music in whatever form
-you see fit.
-
-To ask questions, report bugs or issues, or help develop SpectrumWorx, visit the
-[Surge Synth Team Discord server](https://discord.com/invite/spGANHw).
-
-Menu entries are capitalized the way SpectrumWorx shows them on your system, for example
-<oscase os="mac">Reset to Default</oscase> on macOS and Linux, and
-<oscase os="windows">Reset to Default</oscase> on Windows. Keyboard shortcuts are shown the way
-your system labels its keys, for example <kbd os="pc">Ctrl+N</kbd> on Windows and Linux, and
-<kbd os="mac">Ctrl+N</kbd> on macOS.
-
-A [PDF version of this manual](/spectrumworx-manual.pdf) is also available for download.
-
-![The SpectrumWorx main window and module bank](./images/main-window-with-bank.png)
+![SpectrumWorx user interface](./images/spectrumworx-light.png)
 
 ## What is SpectrumWorx?
 
@@ -40,9 +18,11 @@ their own LFO. Some modules also combine the main signal with a second one, the 
 can be the host's sidechain input, an audio file, or one of the factory samples.
 
 There are 57 modules in nine categories, and up to five can be loaded at once. You can add,
-remove and rearrange them while audio is playing without interrupting it.
+remove and rearrange them while audio is playing without any interruptions.
 
-## What is spectral processing?
+SpectrumWorx is free and open source software, which you can use for your music in whatever form you see fit.
+
+## What is Spectral Processing?
 
 Most effects that come with a DAW - reverb, delay, phasers, compressors, equalizers - descend
 from hardware devices and work on the waveform as it passes through. SpectrumWorx works on the
@@ -55,5 +35,22 @@ Finally the result is resynthesized into audio. If you know your synthesis techn
 will sound a bit like additive, granular or FFT synthesis, and you would not be far off the
 mark.
 
-Not long ago, processing like this could only be done offline. SpectrumWorx does it in real
+Not so long ago, processing like this could only be done offline. SpectrumWorx does it in real
 time, so you can tweak it while the audio plays, just as you would any other effect.
+
+
+## Manual Conventions
+
+Images in this manual use the Classic Blue theme.
+
+Menu entries are capitalized the way SpectrumWorx shows them on your system, for example
+<oscase os="mac">Reset to Default</oscase> on macOS and Linux, and
+<oscase os="windows">Reset to Default</oscase> on Windows.
+
+Keyboard shortcuts are shown the way your operating system labels its keys,
+for example <kbd os="pc">Ctrl+N</kbd> on Windows and Linux,
+and <kbd os="mac">Ctrl+N</kbd> on macOS.
+
+## PDF Manual
+
+You can download the PDF version of this manual [here](/spectrumworx-manual.pdf).

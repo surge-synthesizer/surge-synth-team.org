@@ -4,6 +4,8 @@ sidebar:
   order: 6
 ---
 
+![Illustration 1: Global section](./images/global.png)
+
 The Global section contains parameters that affect the entire synthesizer.
 
 This section has a second page containing the MPE settings, which is opened by the small cogwheel button below the **MPE** button. See [MPE](../mpe) for details.
@@ -32,9 +34,9 @@ Adjusts the amount of pitch variation between voices from 0 to 100 cents. Increa
 
 
 ## HQ (High Quality)
-Enables 2x oversampling of the whole voice structure. This improves audio quality at the cost of increased CPU usage.
+Enables 2x oversampling of the whole voice structure. This increases audio quality, but also the CPU usage of OB-Xf.
 
-The small padlock button next to **HQ** locks its current setting, so that it is kept when loading other patches. The lock is saved with your DAW project, not with the patch.
+The small padlock button next to **HQ** locks its current setting, so that it is kept when loading other patches. The lock state is saved with your DAW project, not with the patch.
 
 
 ## Glide
@@ -67,6 +69,7 @@ Sets which note is prioritized either when the maximum number of voices is reach
 ## Voice Reassign
 
 The small button at the bottom right of the **Note Priority** menu changes how voices are assigned to notes.
+
 By default, each new note takes the next available voice in turn. With **Voice Reassign** enabled, playing a key which already has a voice assigned to it
 (for example, a note that is still in its release stage) reuses that same voice instead.
 
@@ -77,6 +80,8 @@ Switches MPE mode on and off. See [MPE](../mpe) for details.
 
 
 ## Learn
+
+![Illustration 2: MIDI Learn enabled](./images/midi-learn.png)
 
 Enables MIDI learn mode. When enabled, clicking on a parameter will focus it for receiving a MIDI CC message.
 Once you tweak your wanted MIDI controller, you can click on another parameter to repeat the procedure.
