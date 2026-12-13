@@ -1,0 +1,95 @@
+# Rebuild the manual PDFs and commit them to master.
+#
+# macOS, not ubuntu: the script sets mainfont=Helvetica, which only a Mac has,
+# so a Mac build matches one made locally. Free on a public repo.
+#
+# A dispatch commits; a branch push touching this file or the script only
+# builds and uploads the PDFs as an artifact, so changes here can be tried
+# before they reach master.
+
+name: Manual PDFs
+
+on:
+  workflow_dispatch:
+    inputs:
+      manual:
+        description: "Which manual to rebuild"
+        type: choice
+        options: [all, ob-xf, spectrumworx]
+        default: all
+      commit:
+        description: "Commit and push the result to master"
+        type: boolean
+        default: true
+  push:
+    branches-ignore: [master]
+    paths:
+      - .github/workflows/manual-pdfs.yaml
+      - scripts/build-manual-pdf.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manual-pdfs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # a push with the built-in token would not trigger build.yaml, so
+          # the new PDF would sit undeployed until the next master push
+          token: ${{ secrets.WEB || github.token }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      - name: Install pandoc and TeX
+        run: |
+          brew install pandoc
+          brew install --cask basictex
+          echo /Library/TeX/texbin >> "$GITHUB_PATH"
+
+      # BasicTeX lacks some of what pandoc's LaTeX template loads; this is the
+      # set a recorder run of both manuals reads, named so it stays explicit
+      - name: Install the LaTeX packages pandoc needs
+        run: |
+          export PATH="/Library/TeX/texbin:$PATH"
+          sudo tlmgr update --self
+          sudo tlmgr install \
+            amsfonts amsmath booktabs etoolbox fancyvrb fontspec footnotehyper \
+            geometry hyperref iftex bookmark lm lm-math microtype parskip \
+            unicode-math upquote url xcolor xurl
+
+      - name: Build
+        run: |
+          pandoc --version | head -1
+          xelatex --version | head -1
+          python3 scripts/build-manual-pdf.py "${{ inputs.manual || 'all' }}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: manual-pdfs
+          path: public/*-manual.pdf
+
+      - name: Commit and push
+        # only from master, or HEAD:master would push a branch's commits too
+        if: >-
+          github.event_name == 'workflow_dispatch' && inputs.commit &&
+          github.ref == 'refs/heads/master'
+        run: |
+          git add public/*-manual.pdf
+          if git diff --cached --quiet; then
+            echo "No PDF changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "github-actions: Regenerate manual PDFs (${{ inputs.manual }})"
+          # master may have moved while TeX ran
+          git pull --rebase origin master
+          git push origin HEAD:master

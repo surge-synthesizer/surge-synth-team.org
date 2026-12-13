@@ -34,6 +34,20 @@ The title is the display name for the post, the summary is the text in the card 
 
 The body section of a post is where you can write a description of the project in markdown. It is everything after the frontmatter section.
 
+# Regenerating the manual PDFs
+
+The downloadable manual PDFs in `public/` (`ob-xf-manual.pdf`, `spectrumworx-manual.pdf`) are built from the manual pages with pandoc and committed, not built on every deploy. The site build warns when one has fallen behind its manual.
+
+To rebuild them on GitHub:
+
+1. Go to the [Actions tab](https://github.com/surge-synthesizer/surge-synth-team.org/actions) of this repo.
+2. Pick **Manual PDFs** from the workflow list on the left.
+3. Click **Run workflow**, leave the branch as `master`, choose which manual to rebuild (or `all`), and click **Run workflow**.
+
+The run takes about a minute. If a PDF changed it commits it to `master`, which redeploys the site. Untick **Commit and push the result to master** to build without committing; the PDFs are attached to the run as a downloadable artifact either way.
+
+To build them locally instead you need a Mac (the PDFs are set in Helvetica), pandoc, and a TeX install with `xelatex` (e.g. MacTeX or BasicTeX), then run `python3 scripts/build-manual-pdf.py ob-xf` (or `spectrumworx`, or no argument for both) and commit the result.
+
 # Editor setup
 
 ## Official guides
