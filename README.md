@@ -44,9 +44,9 @@ To rebuild them on GitHub:
 2. Pick **Manual PDFs** from the workflow list on the left.
 3. Click **Run workflow**, leave the branch as `master`, choose which manual to rebuild (or `all`), and click **Run workflow**.
 
-The run takes about a minute. If a PDF changed it commits it to `master`, which redeploys the site. Untick **Commit and push the result to master** to build without committing; the PDFs are attached to the run as a downloadable artifact either way.
+The run takes a few minutes, most of it installing TeX. If a PDF changed it commits it to `master`, which redeploys the site. Untick **Commit and push the result to master** to build without committing; the PDFs are attached to the run as a downloadable artifact either way.
 
-To build them locally instead you need a Mac (the PDFs are set in Helvetica), pandoc, and a TeX install with `xelatex` (e.g. MacTeX or BasicTeX), then run `python3 scripts/build-manual-pdf.py ob-xf` (or `spectrumworx`, or no argument for both) and commit the result.
+To build them locally instead you need pandoc and a TeX install with `xelatex` (MacTeX, BasicTeX plus `tlmgr install newunicodechar`, or `texlive-xetex` on Linux); the fonts come from `scripts/fonts`. Then run `python3 scripts/build-manual-pdf.py ob-xf` (or `spectrumworx`, or no argument for both) and commit the result.
 
 # Editor setup
 

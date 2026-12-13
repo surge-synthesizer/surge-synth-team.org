@@ -2,6 +2,7 @@
 """Convert an MDX manual under src/content/docs to a single PDF via pandoc."""
 
 import argparse
+import html
 import json
 import re
 import subprocess
@@ -14,12 +15,17 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 SITE = "https://surge-synth-team.org"
 AUTHOR = "Surge Synth Team"
+FONTS = Path(__file__).parent / "fonts"
+# arrows through misc symbols: no product face has them, and xetex has no fallback
+SYMBOLS = re.compile("[←-⯿]")
 
 
 @dataclass(frozen=True)
 class Manual:
     slug: str
     title: str
+    # the product face from src/layouts/tokens.css, as a file prefix in scripts/fonts
+    font: str
     exclude: tuple[str, ...] = field(default=())
 
     @property
@@ -47,8 +53,8 @@ class Manual:
 MANUALS = {
     m.slug: m
     for m in (
-        Manual("ob-xf", "OB-Xf Manual"),
-        Manual("spectrumworx", "SpectrumWorx Manual"),
+        Manual("ob-xf", "OB-Xf Manual", "Saira"),
+        Manual("spectrumworx", "SpectrumWorx Manual", "Rubik"),
     )
 }
 
@@ -90,8 +96,25 @@ def oscase(match: re.Match[str]) -> str:
     return f"**{label}**"
 
 
+def inline_jsx_consts(body: str) -> str:
+    """Replace `{name}` with the text of a multi-line `export const name = (...);`."""
+    consts = {}
+
+    def take(match: re.Match[str]) -> str:
+        text = re.sub(r"<[^>]*>", "", match.group(2), flags=re.DOTALL)
+        consts[match.group(1)] = html.unescape("".join(text.split()))
+        return ""
+
+    body = re.sub(r"^export const (\w+) = \(\n(.*?)\n\);\s*$", take, body,
+                  flags=re.MULTILINE | re.DOTALL)
+    for name, text in consts.items():
+        body = body.replace(f"{{{name}}}", text)
+    return body
+
+
 def clean_mdx(body: str) -> str:
     """Strip MDX-specific syntax that pandoc can't handle."""
+    body = inline_jsx_consts(body)
     body = re.sub(r"<oscase(\s[^>]*)?>(.*?)</oscase>", oscase, body)
     # Remove JSX block comments: {/* ... */} (possibly multiline)
     body = re.sub(r"\{/\*.*?\*/\}", "", body, flags=re.DOTALL)
@@ -140,15 +163,45 @@ def build_combined_markdown(pages: list[tuple[int, str, str]]) -> str:
     return "\n\n\\newpage\n\n".join(chunks)
 
 
+def font_args(kind: str, family: str, upright: str, bold: str) -> list[str]:
+    """fontspec loads these by file name, so nothing has to be installed."""
+    italic = "Italic" if upright == "Regular" else f"{upright}Italic"
+    options = [
+        f"Path={FONTS}/",
+        "Extension=.ttf",
+        f"BoldFont={family}-{bold}",
+        f"ItalicFont={family}-{italic}",
+        f"BoldItalicFont={family}-{bold}Italic",
+    ]
+    args = ["-V", f"{kind}font={family}-{upright}"]
+    for option in options:
+        args += ["-V", f"{kind}fontoptions={option}"]
+    return args
+
+
+def symbol_fallback(markdown: str) -> list[str]:
+    chars = sorted(set(SYMBOLS.findall(markdown)))
+    if not chars:
+        return []
+    lines = [
+        r"\usepackage{newunicodechar}",
+        rf"\newfontfamily\symbolfallback{{DejaVuSans-Symbols}}[Path={FONTS}/,Extension=.ttf]",
+        # \char, not the character itself, which is now active and would recurse
+        *(rf'\newunicodechar{{{c}}}{{{{\symbolfallback\char"{ord(c):X}}}}}' for c in chars),
+    ]
+    return ["-V", "header-includes=" + "\n".join(lines)]
+
+
 def build(manual: Manual) -> None:
     pages = collect_pages(manual)
     if not pages:
         sys.exit(f"No .mdx files found in {manual.source_dir}")
 
+    markdown = build_combined_markdown(pages)
     with tempfile.NamedTemporaryFile(
         suffix=".md", mode="w", encoding="utf-8", delete=False
     ) as tmp:
-        tmp.write(build_combined_markdown(pages))
+        tmp.write(markdown)
         tmp_path = tmp.name
 
     cmd = [
@@ -164,7 +217,10 @@ def build(manual: Manual) -> None:
         "--toc-depth=2",
         "-V", "geometry:margin=25mm",
         "-V", "fontsize=11pt",
-        "-V", "mainfont=Helvetica",
+        # the site's --weight-body and --weight-heading
+        *font_args("main", manual.font, "Light", "SemiBold"),
+        *font_args("mono", "IBMPlexMono", "Regular", "SemiBold"),
+        *symbol_fallback(markdown),
     ]
 
     print(f"Building {manual.output.name} from {len(pages)} pages...")
@@ -175,6 +231,10 @@ def build(manual: Manual) -> None:
     if result.returncode != 0:
         print("pandoc stderr:", result.stderr, file=sys.stderr)
         sys.exit(result.returncode)
+
+    # a glyph the face lacks prints as nothing, so surface it
+    if result.stderr.strip():
+        print(result.stderr, file=sys.stderr)
 
     print(f"Done: {manual.output}")
 

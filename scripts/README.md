@@ -130,6 +130,26 @@ Both exist because pandoc reads a temp file, not the page's own directory:
 - **Site-absolute links become `https://surge-synth-team.org/…`.** A PDF has no
   site root, so `/ob-xf/manual/lfo/` would otherwise be a dead link.
 
+### Fonts
+
+Each manual is set in its product face from `src/layouts/tokens.css` (Saira
+for OB-Xf, Rubik for SpectrumWorx) at the site's body and heading weights,
+Light and SemiBold, with IBM Plex Mono for code. fontspec loads them by path
+from `scripts/fonts/`, so nothing needs installing and every machine gets the
+same PDF.
+
+The site's own `.woff2` files can't be used: XeTeX reads only TTF/OTF, they
+are variable fonts XeTeX can't pick a weight from, and they are web subsets.
+The files here are static instances cut from the Google Fonts variable TTFs
+with `fontTools.varLib.instancer` (Saira at `wdth=100`); Plex Mono is used as
+Google ships it. Each family's `OFL.txt` sits beside it.
+
+XeTeX has no glyph fallback, so a character the face lacks prints as nothing.
+Anything in U+2190-2BFF (arrows, maths operators, ⌘ ⌥ and friends) is routed
+through `newunicodechar` to `DejaVuSans-Symbols.ttf`, a subset of DejaVu Sans
+to that range. The build prints pandoc's warnings even on success, so a
+`Missing character` from outside that range still shows up.
+
 ### Gotcha: images carry `{alt=""}`
 
 Pandoc 3.9 emits `\includegraphics[alt={…}]`, and the `alt` key only arrived in

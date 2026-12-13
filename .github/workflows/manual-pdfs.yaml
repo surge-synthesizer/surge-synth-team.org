@@ -1,7 +1,6 @@
 # Rebuild the manual PDFs and commit them to master.
 #
-# macOS, not ubuntu: the script sets mainfont=Helvetica, which only a Mac has,
-# so a Mac build matches one made locally. Free on a public repo.
+# The fonts ship in scripts/fonts, so any runner builds the same PDF.
 #
 # A dispatch commits; a branch push touching this file or the script only
 # builds and uploads the PDFs as an artifact, so changes here can be tried
@@ -36,7 +35,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
         with:
@@ -48,22 +47,21 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Install pandoc and TeX
+      # apt's pandoc is 3.1; pinned to the release the PDFs are built with locally
+      - name: Install pandoc
+        env:
+          PANDOC: 3.9.0.2
         run: |
-          brew install pandoc
-          brew install --cask basictex
-          echo /Library/TeX/texbin >> "$GITHUB_PATH"
+          curl -sSfL -o "$RUNNER_TEMP/pandoc.deb" \
+            "https://github.com/jgm/pandoc/releases/download/$PANDOC/pandoc-$PANDOC-1-$(dpkg --print-architecture).deb"
+          sudo dpkg -i "$RUNNER_TEMP/pandoc.deb"
 
-      # BasicTeX lacks some of what pandoc's LaTeX template loads; this is the
-      # set a recorder run of both manuals reads, named so it stays explicit
-      - name: Install the LaTeX packages pandoc needs
+      # texlive-xetex pulls in latex-extra, which has newunicodechar and footnotehyper
+      - name: Install TeX
         run: |
-          export PATH="/Library/TeX/texbin:$PATH"
-          sudo tlmgr update --self
-          sudo tlmgr install \
-            amsfonts amsmath booktabs etoolbox fancyvrb fontspec footnotehyper \
-            geometry hyperref iftex bookmark lm lm-math microtype parskip \
-            unicode-math upquote url xcolor xurl
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            texlive-xetex texlive-latex-recommended texlive-fonts-recommended lmodern
 
       - name: Build
         run: |
