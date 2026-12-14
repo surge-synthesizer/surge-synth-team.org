@@ -3,6 +3,7 @@ import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import rehypeKeys from "./src/plugins/rehype-keys";
+import rehypeMedium from "./src/plugins/rehype-medium";
 import rehypeOSCase from "./src/plugins/rehype-oscase";
 import {
     changelogEntry,
@@ -179,7 +180,7 @@ export default defineConfig({
         mdx(),
     ],
     markdown: {
-        rehypePlugins: [rehypeKeys, rehypeOSCase],
+        rehypePlugins: [rehypeMedium, rehypeKeys, rehypeOSCase],
         shikiConfig: {
             themes: {
                 light: "dark-plus",

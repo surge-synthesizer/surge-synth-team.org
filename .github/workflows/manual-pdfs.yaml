@@ -25,6 +25,8 @@ on:
     paths:
       - .github/workflows/manual-pdfs.yaml
       - scripts/build-manual-pdf.py
+      - scripts/manual-pdf-preamble.tex
+      - scripts/manual-pdf.lua
 
 permissions:
   contents: read

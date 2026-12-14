@@ -1,0 +1,44 @@
+% passed to pandoc by build-manual-pdf.py with --include-in-header
+
+% alt text already reads "Illustration N: ...", so no "Figure N:" in front
+\usepackage{caption}
+\captionsetup[figure]{labelformat=empty}
+
+% images sit where the manual puts them, never floated away
+\usepackage{float}
+\floatplacement{figure}{H}
+
+% pandoc's \pandocbounded, but no image taller than half a page
+\makeatletter
+\renewcommand*\pandocbounded[1]{%
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{0.5\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi%
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+\makeatother
+
+% no orphans or widows; pinned images leave short pages, so let them be short
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+% keep a list, nested or not, with the line that introduces it
+\makeatletter
+\@beginparpenalty=10000
+\makeatother
+\raggedbottom
+
+% no heading stranded at the foot of a page
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.15\textheight}
+
+% code at a size where the widest examples fit, broken with a marker if not
+\usepackage{fvextra}
+\fvset{fontsize=\footnotesize,breaklines}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+\let\verbatim\relax
+\let\endverbatim\relax
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{}
