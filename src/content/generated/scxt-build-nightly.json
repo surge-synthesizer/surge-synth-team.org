@@ -1,10 +1,28 @@
 {
-    "build_time": "2026-12-12T23:07:23.051843011",
+    "build_time": "2026-12-14T21:07:46.223466178",
     "data": {},
-    "latest_commit": "ed22c53",
+    "latest_commit": "a3295d0",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "a3295d0",
+            "date": "2026-12-14T15:31:59-05:00",
+            "message": "Akai S5000 WAVs and AKP programs import in tune, with key follow and envelope times (#2874)"
+        },
+        {
+            "author": "Paul",
+            "commit": "bc5d0ac",
+            "date": "2026-12-14T13:18:55-05:00",
+            "message": "Add a placeholder accessibility menu for keyboard and screen reader users (#2873)"
+        },
+        {
+            "author": "Paul",
+            "commit": "80b2ab5",
+            "date": "2026-12-14T09:34:55-05:00",
+            "message": "Add guidance for agent-assisted contributions and drop the CLA (#2872)"
+        },
         {
             "author": "Paul",
             "commit": "ed22c53",
@@ -16,32 +34,14 @@
             "commit": "1161eeb",
             "date": "2026-12-12T09:54:53-05:00",
             "message": "Single EXS samples look beside the .exs like a full import does (#2869)"
-        },
-        {
-            "author": "Paul",
-            "commit": "f004b38",
-            "date": "2026-12-12T09:10:14-05:00",
-            "message": "AKP import applies keygroup and program tune (#2868)"
-        },
-        {
-            "author": "Björn Bojahr",
-            "commit": "3699648",
-            "date": "2026-12-12T14:25:26+01:00",
-            "message": "EXS import: handle deleted objects and short group/sample blocks (#2866)"
-        },
-        {
-            "author": "George Stavrinos",
-            "commit": "5d83bdd",
-            "date": "2026-12-12T15:02:12+02:00",
-            "message": "added support for more opcodes (#2865)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-12-ed22c53.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-12-ed22c53.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-14-a3295d0.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-14-a3295d0.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-12-ed22c53.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-12-ed22c53.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-14-a3295d0.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-14-a3295d0.zip"
     },
     "version": "main"
 }
