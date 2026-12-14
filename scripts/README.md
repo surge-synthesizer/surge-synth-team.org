@@ -115,10 +115,30 @@ committed artifacts; regenerate and commit them when you change manual content.
 CI only *checks* that you did - see below.
 
 Manuals are registered in the `MANUALS` table at the top. Pages are ordered by
-their `sidebar.order` frontmatter and joined with a `\newpage`, so the PDF
-follows the same order as the sidebar. A manual's `exclude` lists page stems to
-leave out, for site scaffolding that is not manual content. No manual uses it
-at the moment.
+their `sidebar.order` frontmatter, so the PDF follows the same order as the
+sidebar, and each page becomes a chapter that starts on a new page. A manual's
+`exclude` lists page stems to leave out, for site scaffolding that is not
+manual content. No manual uses it at the moment.
+
+### Content for one medium
+
+Wrap a passage in `<webonly>` to keep it out of the PDF (the "PDF Manual" link
+on each Getting Started page), or in `<pdfonly>` to keep it off the site. Leave
+a blank line inside each tag so MDX still reads the contents as markdown.
+`src/plugins/rehype-medium.ts` handles the site side.
+
+### Layout
+
+LaTeX settings live in `manual-pdf-preamble.tex`, and `manual-pdf.lua` is a
+pandoc filter. Together they:
+
+- **Keep images in place.** Figures are pinned where the page puts them
+  (`[H]`) rather than floated, and capped at half a page tall.
+- **Drop the "Figure N:" label.** The alt text already says "Illustration N: …".
+- **Prevent widows and orphans.** That covers lines of a paragraph, a heading
+  left at the foot of a page, and the first or last item of a list.
+- **Set code at `\footnotesize`.** A line still too long wraps at a space, with
+  a ↪ marking the break.
 
 ### Two rewrites happen before pandoc sees the text
 

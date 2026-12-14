@@ -16,6 +16,8 @@ ROOT = Path(__file__).parent.parent
 SITE = "https://surge-synth-team.org"
 AUTHOR = "Surge Synth Team"
 FONTS = Path(__file__).parent / "fonts"
+PREAMBLE = Path(__file__).parent / "manual-pdf-preamble.tex"
+FILTER = Path(__file__).parent / "manual-pdf.lua"
 # arrows through misc symbols: no product face has them, and xetex has no fallback
 SYMBOLS = re.compile("[←-⯿]")
 
@@ -115,6 +117,9 @@ def inline_jsx_consts(body: str) -> str:
 def clean_mdx(body: str) -> str:
     """Strip MDX-specific syntax that pandoc can't handle."""
     body = inline_jsx_consts(body)
+    # src/plugins/rehype-medium.ts does the reverse for the site
+    body = re.sub(r"<webonly>.*?</webonly>", "", body, flags=re.DOTALL)
+    body = re.sub(r"</?pdfonly>", "", body)
     body = re.sub(r"<oscase(\s[^>]*)?>(.*?)</oscase>", oscase, body)
     # Remove JSX block comments: {/* ... */} (possibly multiline)
     body = re.sub(r"\{/\*.*?\*/\}", "", body, flags=re.DOTALL)
@@ -160,7 +165,7 @@ def collect_pages(manual: Manual) -> list[tuple[int, str, str]]:
 
 def build_combined_markdown(pages: list[tuple[int, str, str]]) -> str:
     chunks = [f"# {title}\n\n{body.strip()}" for _order, title, body in pages]
-    return "\n\n\\newpage\n\n".join(chunks)
+    return "\n\n".join(chunks)
 
 
 def font_args(kind: str, family: str, upright: str, bold: str) -> list[str]:
@@ -179,17 +184,17 @@ def font_args(kind: str, family: str, upright: str, bold: str) -> list[str]:
     return args
 
 
-def symbol_fallback(markdown: str) -> list[str]:
+def symbol_fallback(markdown: str) -> str:
     chars = sorted(set(SYMBOLS.findall(markdown)))
     if not chars:
-        return []
+        return ""
     lines = [
         r"\usepackage{newunicodechar}",
         rf"\newfontfamily\symbolfallback{{DejaVuSans-Symbols}}[Path={FONTS}/,Extension=.ttf]",
         # \char, not the character itself, which is now active and would recurse
         *(rf'\newunicodechar{{{c}}}{{{{\symbolfallback\char"{ord(c):X}}}}}' for c in chars),
     ]
-    return ["-V", "header-includes=" + "\n".join(lines)]
+    return "\n".join(lines) + "\n"
 
 
 def build(manual: Manual) -> None:
@@ -198,35 +203,40 @@ def build(manual: Manual) -> None:
         sys.exit(f"No .mdx files found in {manual.source_dir}")
 
     markdown = build_combined_markdown(pages)
-    with tempfile.NamedTemporaryFile(
-        suffix=".md", mode="w", encoding="utf-8", delete=False
-    ) as tmp:
-        tmp.write(markdown)
-        tmp_path = tmp.name
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp) / "manual.md"
+        source.write_text(markdown, encoding="utf-8")
+        header = Path(tmp) / "header.tex"
+        header.write_text(
+            PREAMBLE.read_text(encoding="utf-8") + symbol_fallback(markdown),
+            encoding="utf-8",
+        )
 
-    cmd = [
-        "pandoc",
-        tmp_path,
-        "--from=markdown",
-        "--to=pdf",
-        f"--output={manual.output}",
-        f"--metadata=title:{manual.title}",
-        f"--metadata=author:{AUTHOR}",
-        "--pdf-engine=xelatex",
-        "--toc",
-        "--toc-depth=2",
-        "-V", "geometry:margin=25mm",
-        "-V", "fontsize=11pt",
-        # the site's --weight-body and --weight-heading
-        *font_args("main", manual.font, "Light", "SemiBold"),
-        *font_args("mono", "IBMPlexMono", "Regular", "SemiBold"),
-        *symbol_fallback(markdown),
-    ]
+        cmd = [
+            "pandoc",
+            str(source),
+            "--from=markdown",
+            "--to=pdf",
+            f"--output={manual.output}",
+            f"--metadata=title:{manual.title}",
+            f"--metadata=author:{AUTHOR}",
+            "--pdf-engine=xelatex",
+            # each page a chapter, so it starts a fresh page and #### is not run-in
+            "--top-level-division=chapter",
+            "-V", "documentclass=report",
+            "--toc",
+            "--toc-depth=2",
+            "-V", "geometry:margin=25mm",
+            "-V", "fontsize=11pt",
+            # the site's --weight-body and --weight-heading
+            *font_args("main", manual.font, "Light", "SemiBold"),
+            *font_args("mono", "IBMPlexMono", "Regular", "SemiBold"),
+            f"--include-in-header={header}",
+            f"--lua-filter={FILTER}",
+        ]
 
-    print(f"Building {manual.output.name} from {len(pages)} pages...")
-    result = subprocess.run(cmd, capture_output=True, text=True)
-
-    Path(tmp_path).unlink(missing_ok=True)
+        print(f"Building {manual.output.name} from {len(pages)} pages...")
+        result = subprocess.run(cmd, capture_output=True, text=True)
 
     if result.returncode != 0:
         print("pandoc stderr:", result.stderr, file=sys.stderr)
