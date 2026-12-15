@@ -140,11 +140,17 @@
 }
 
 @layer base {
-    /* Weights come from --weight-body / --weight-heading, which tokens.css sets
-       per product; this is only where the body one is applied. Headings read
+    /* Weights come from --weight-body / --weight-heading / --weight-strong,
+       which tokens.css sets per product; this is where body and strong apply. Headings read
        theirs through the block typography in base.css. */
     [data-project] {
         font-weight: var(--weight-body);
+    }
+
+    /* Set outright rather than left to the UA's `bolder`, which steps a 300
+       body only to 400 - barely bold in Saira, Rubik or Blinker. */
+    [data-project] :is(b, strong) {
+        font-weight: var(--weight-strong);
     }
 
     /* A px over the body default, to carry the lighter weight. Both shapes an

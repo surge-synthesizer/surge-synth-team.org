@@ -68,6 +68,7 @@
            typography can honour that instead of overriding it. */
         --weight-body: 400;
         --weight-heading: 700;
+        --weight-strong: 700;
 
         --font-chrome: "Blinker", sans-serif;
         --font-product: "Lato", sans-serif;
@@ -142,6 +143,7 @@
         --font-product: "Rubik", "Lato", sans-serif;
         --weight-body: 300;
         --weight-heading: 600;
+        --weight-strong: 600;
         /* Off the plugin itself: `console` is its panel grey, `abyss` that grey
            running into a darkened brand blue, `shore` that blue breaking into
            light paper. All are fixed at either theme polarity, so each spells
@@ -235,6 +237,7 @@
         --font-product: "Saira", "Lato", sans-serif;
         --weight-body: 300;
         --weight-heading: 600;
+        --weight-strong: 600;
 
         --paper-link: #43474e;
 
