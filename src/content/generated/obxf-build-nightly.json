@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-10T22:01:46.538106499",
+    "build_time": "2026-12-15T14:34:18.378257902",
     "data": {},
-    "latest_commit": "6c1d73f",
+    "latest_commit": "b4a19de",
     "name": "ob-xf",
     "project_repo": "https://github.com/surge-synthesizer/OB-Xf",
     "recent_commits": [
+        {
+            "author": "EvilDragon",
+            "commit": "b4a19de",
+            "date": "2026-12-15T15:19:27+01:00",
+            "message": "Make pan menu actions and Randomize Patch single undo steps (#757)"
+        },
         {
             "author": "Paul",
             "commit": "6c1d73f",
@@ -28,20 +34,14 @@
             "commit": "04bb65d",
             "date": "2026-12-07T13:08:22-05:00",
             "message": "Rework the main remote controls page around the most-played params (#753)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "fc876d2",
-            "date": "2026-12-07T14:04:26+01:00",
-            "message": "Apply toOSCase to menu scaling entries, not to section headers (#752)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-10-6c1d73f.deb",
-        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-10-6c1d73f.dmg",
+        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-15-b4a19de.deb",
+        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-15-b4a19de.dmg",
         "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-10-6c1d73f.exe",
-        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-10-6c1d73f.zip"
+        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-15-b4a19de.exe",
+        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-15-b4a19de.zip"
     },
     "version": "main"
 }
