@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-16T03:57:49.92946991",
+    "build_time": "2026-12-16T21:34:28.502868467",
     "data": {},
-    "latest_commit": "a2e9d27",
+    "latest_commit": "f43b18b",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "f43b18b",
+            "date": "2026-12-16T11:26:35-05:00",
+            "message": "The Windows standalone opens at the zoom it was left at, and uses its own ASIO backend (#2878)"
+        },
         {
             "author": "Paul",
             "commit": "a2e9d27",
@@ -28,20 +34,14 @@
             "commit": "bc5d0ac",
             "date": "2026-12-14T13:18:55-05:00",
             "message": "Add a placeholder accessibility menu for keyboard and screen reader users (#2873)"
-        },
-        {
-            "author": "Paul",
-            "commit": "80b2ab5",
-            "date": "2026-12-14T09:34:55-05:00",
-            "message": "Add guidance for agent-assisted contributions and drop the CLA (#2872)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-16-a2e9d27.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-16-a2e9d27.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-16-f43b18b.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-16-f43b18b.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-16-a2e9d27.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-16-a2e9d27.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-16-f43b18b.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-16-f43b18b.zip"
     },
     "version": "main"
 }
