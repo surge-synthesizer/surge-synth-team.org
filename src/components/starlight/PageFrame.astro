@@ -228,6 +228,11 @@ const product = entry.id.split('/')[0];
 		}
 
 		.main-frame {
+			/* Without this, absolutely positioned content (the sr-only key names
+			   in <kbd>) overflows the document instead of this pane, and the
+			   document's hidden overflow can still be scrolled, leaving a blank
+			   band below the page. */
+			position: relative;
 			/* Margin, not padding: padding would scroll away with the content
 			   and let it slide under the fixed header. */
 			margin-top: var(--sl-nav-height);

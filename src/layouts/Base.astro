@@ -104,12 +104,13 @@ const { title, project, noindex = false } = Astro.props;
              *
              * Anything that scrolls the page must therefore address this element
              * rather than window; SmoothScroll finds it by walking up from its
-             * target.
+             * target. The pane is `relative` so absolutely positioned content
+             * overflows it rather than the hidden, but still scrollable, document.
              */
 
             <body class="flex h-screen flex-col overflow-hidden">
                 <slot name="nav" />
-                <div class="scroll-pane min-h-0 flex-1 overflow-y-auto">
+                <div class="scroll-pane relative min-h-0 flex-1 overflow-y-auto">
                     {/* A column at least as tall as the pane, so a page with
                            little on it still puts its footer along the bottom
                            edge rather than halfway up. The footer takes the
