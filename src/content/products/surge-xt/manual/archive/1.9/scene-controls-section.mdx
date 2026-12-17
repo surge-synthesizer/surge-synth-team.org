@@ -24,7 +24,7 @@ according to the notes played. They are then summed up in the mixer.
 ### Oscillators
 
 **1/2/3-buttons** – Chooses the active oscillator for editing. You can right-click on one of them
-and a context menu with the name, **Copy** and **Copy (with modulation)** options will show up.
+and a context menu with the name, **Copy** and <oscase>Copy With Modulation</oscase> options will show up.
 
 **Display** – Shows the active waveform. When the **Wavetable** or **Window** oscillator
 is used, it will also work as wavetable selector by clicking on the orange bar or on the arrows
@@ -114,7 +114,7 @@ tempo-synced.
 
 Portamento has some interesting options accessible in its context menu:
 
--   **Constant rate** - If this option is enabled, the time to cover **one octave** is
+-   <oscase>Constant Rate</oscase> - If this option is enabled, the time to cover **one octave** is
     defined by the Portamento slider value. From there on, gliding between 2 octaves
     for instance will take twice as long, and so on.
     By default, this option is disabled, so the **glide rate**
@@ -122,7 +122,7 @@ Portamento has some interesting options accessible in its context menu:
     always takes the same time to glide between **any two keys**.
 -   **Glissando** - If this option is enabled, the pitch slide will be quantized
     to the scale degrees.
--   **Retrigger at scale degrees** - If this option is enabled, the FEG and AEG
+-   <oscase>Retrigger at Scale Degrees</oscase> - If this option is enabled, the FEG and AEG
     (see [Envelope Generators](#envelope-generators)) will be triggered each time the portamento
     slide crosses a scale degree.
 -   **Curve options** - You can choose between a **Logarithmic**, **Linear** or **Exponential**
@@ -164,11 +164,11 @@ additional options related to mono note priority:
 -   **Legacy note priority** - When multiple notes are played together, it will play the latest note once hit and play
     the highest remaining note once released.
 
--   **Sustain pedal in mono mode**
-    -   **Sustain pedal holds all notes (no note off retrigger)** - If sustain is engaged and multiple notes are hit then
+-   <oscase>Sustain Pedal In Mono Mode</oscase>
+    -   <oscase>Sustain Pedal Holds All Notes (No Note Off Retrigger)</oscase> - If sustain is engaged and multiple notes are hit then
         held one after the other, Surge will stay on the latest note when releasing that note instead of switching to the previous
         note.
-    -   **Sustain pedal allows note off retrigger** - If sustain is engaged and multiple notes are hit then held one after
+    -   <oscase>Sustain Pedal Allows Note Off Retrigger</oscase> - If sustain is engaged and multiple notes are hit then held one after
         the other, Surge will switch to the previous note when the latest note is released.
 
 ## Sound shaping
@@ -214,7 +214,7 @@ very useful when using the filter for melodic and tuning purposes.
 You can also right-click on this control and choose the option
 **Reset cutoff to keytrack root** which makes it very easy to tune filters
 when using filter keytracking. Finally, the **Apply SCL/KBM tuning to filter cutoff**
-option can be accessed when the **Apply tuning after modulation** option is enabled in the Tuning menu.
+option can be accessed when the <oscase>Apply Tuning After Modulation</oscase> option is enabled in the Tuning menu.
 See [this section](/surge-xt/manual/archive/1.9/technical-reference/#apply-tuning-options) in the
 technical reference for more information.
 

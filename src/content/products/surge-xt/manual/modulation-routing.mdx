@@ -115,7 +115,7 @@ and if they are routed in the current patch or not. (scene dependent)
 
 Some modulation source selectors in the routing bar have a hamburger menu. This serves as an indicator that
 different types of that modulation source are available. You can access them directly by clicking on that
-hamburger menu, by right-clicking and going into the **Switch to...** submenu, or simply by scrolling with
+hamburger menu, by right-clicking and going into the <oscase>Switch To</oscase> submenu, or simply by scrolling with
 the mouse wheel over the modulation source selector in question.
 
 ![Illustration 31: Modulation source hamburger menu](./images/hamburger_menu_modsource.png)
@@ -478,19 +478,19 @@ to the whole shape:
 
     -   **Split** - Splits the segment into two by adding a new node in its center
     -   **Delete** - Remove the segment and its starting node
-    -   **Double duration** - Doubles the total duration of the whole shape
-    -   **Half duration** - Halves the total duration of the whole shape
-    -   **Flip vertically** - Flips the whole shape vertically
-    -   **Flip horizontally** - Flips the whole shape horizontally
+    -   <oscase>Double Duration</oscase> - Doubles the total duration of the whole shape
+    -   <oscase>Half Duration</oscase> - Halves the total duration of the whole shape
+    -   <oscase>Flip Vertically</oscase> - Flips the whole shape vertically
+    -   <oscase>Flip Horizontally</oscase> - Flips the whole shape horizontally
     -   **Quantize notes to snap division** - Quantizes the nodes in the whole shape to the nearest horizontal grid position. Available in Envelope edit mode only.
     -   **Quantize notes to whole units** - Quantizes the nodes in the whole shape horizontally to the nearest whole time units. Available in Envelope edit mode only.
-    -   **Distribute nodes evenly** - Distributes the existing nodes from the whole shape evenly in the horizontal axis between the first and last node.
+    -   <oscase>Distribute Nodes Evenly</oscase> - Distributes the existing nodes from the whole shape evenly in the horizontal axis between the first and last node.
 
 -   **Create**
 
     -   **Minimal MSEG** - Loads a straight line going from 1 to 0 in value, a great starting point to build upon.
-    -   **Default voice MSEG** - Loads the default voice MSEG preset (envelope shape).
-    -   **Default scene MSEG** - Loads the default scene MSEG preset (triangle wave LFO shape).
+    -   <oscase>Default Voice MSEG</oscase> - Loads the default voice MSEG preset (envelope shape).
+    -   <oscase>Default Scene MSEG</oscase> - Loads the default scene MSEG preset (triangle wave LFO shape).
     -   **8 to 128 step sequencer** - Replaces the existing shape by an 8 to 128-step sequencer shape.
     -   **8 to 128 sawtooth plucks** - Replaces the existing shape by an 8 to 128 sawtooth plucks shape.
     -   **8 to 128 lines sine** - Replaces the existing shape by a sine wave made out of 8 to 128 segments.
@@ -504,23 +504,23 @@ to the whole shape:
 
 -   **Settings**
 
-    -   **Link start and end nodes** - Links the value of the start and end nodes (useful for seamless
+    -   <oscase>Link Start and End Nodes</oscase> - Links the value of the start and end nodes (useful for seamless
         looping for example).
-    -   **Deform applied to segment** - Sets if the selected segment is affected by the
+    -   <oscase>Deform Applied to Segment</oscase> - Sets if the selected segment is affected by the
         Deform parameter found in the LFO editor or not (see [deform parameter](#parameters)).
-    -   **Invert deform value** - Inverts the deform polarity applied to the selected segment.
+    -   <oscase>Invert Deform Value</oscase> - Inverts the deform polarity applied to the selected segment.
 
 -   **Segment types** - List of line types from which a segment can be. The control point, if present, will have a different effect depending on the type used.
     -   **Hold** - Holds the value of the previous node up to the segment's end node. No control point available.
     -   **Linear** - Single line. The control point controls the curvature of the segment.
     -   **Bezier** - Single line. The control point can freely bend the segment.
-    -   **S-curve** - Curved line. The control point determines how abrupt the S-shape is and its direction.
+    -   <oscase>S-Curve</oscase> - Curved line. The control point determines how abrupt the S-shape is and its direction.
     -   **Bump** - Single line. The control point can be moved up or down to create a "bump" in the segment.
     -   **Sine, sawtooth, triangle, square** - Sine, sawtooth, triangle or square waves.
         The control point determines how many wave cycles there are between the segment's beginning and end node.
-    -   **Stairs, smooth stairs** - Stair or smooth stairs line types. The control point determines
+    -   **Stairs**, <oscase>Smooth Stairs</oscase> - Stair or smooth stairs line types. The control point determines
         how many steps there are between the segment's beginning and end node.
-    -   **Brownian bridge** - Random between the beginning and end node every time it's being triggered.
+    -   <oscase>Brownian Bridge</oscase> - Random between the beginning and end node every time it's being triggered.
         Moving the control point down adjusts the number of steps while quantizing them up to 24 equidistant steps
         (useful for random scales, for instance). Moving the control point up also adjusts the number of steps, but
         this time without any quantization. The horizontal value of the control point adjusts correlation.
@@ -631,7 +631,7 @@ Each LFO is comprised of three distinct modulation outputs: the full **LFO**, th
 the **envelope generator only**.
 
 While the full LFO output (default) will send the resulting LFO shape modulated with the integrated
-envelope generator, switching to **Raw Waveform** from the modulation source context-menu will bypass
+envelope generator, switching to <oscase>Raw Waveform</oscase> from the modulation source context-menu will bypass
 the envelope, and **Envelope Generator Only** will set aside the LFO shape itself and only produce an output
 from the envelope generator.
 Those three outputs are treated as three separate modulation sources.
@@ -649,7 +649,7 @@ another LFO. To do this, simply right-click on the source LFO in the routing bar
 ##### Renaming
 
 LFOs and S-LFOs can be renamed to be more representative of their role and to help the user keep track of what each modulation source is doing in a patch. To do this, simply right-click on the LFO or SLFO in question,
-select **Rename Modulator...** and enter the desired name.
+select <oscase>Rename Modulator…</oscase> and enter the desired name.
 
 For more information on LFO algorithms, see
 [LFOs](#lfos) in the Technical Reference section.
@@ -676,7 +676,7 @@ This modulation source operates at voice level. It will generate a single random
 for each voice every time a voice is played.
 
 By default, this modulation source is bipolar and its value distribution is uniform. However, you can
-switch to a unipolar and normal versions of it by right-clicking on it and selecting **Switch to...**, and then choosing the desired type from the list. All of those can be used at the same time,
+switch to a unipolar and normal versions of it by right-clicking on it and selecting <oscase>Switch To</oscase>, and then choosing the desired type from the list. All of those can be used at the same time,
 so they can be considered independent modulation sources.
 
 Note that multiple parameters routed to that modulation source will all receive the same value (in percentage).
@@ -690,7 +690,7 @@ This modulation operates at the voice level. It will generate alternating values
 extremums.
 
 By default, this modulation source is bipolar. However, you can switch to a unipolar version of it by
-right-clicking on it and selecting **Switch to -> Alternate Unipolar**. The two can also be used at the same time,
+right-clicking on it and selecting <oscase>Switch To</oscase> > **Alternate Unipolar**. The two can also be used at the same time,
 so they can be considered two independent modulation sources.
 
 #### Voice and Note Properties

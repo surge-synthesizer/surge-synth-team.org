@@ -1070,7 +1070,7 @@ Surge has a useful analysis feature for viewing
 information about the loaded Scala SCL and KBM files, and how
 the pitches are mapped to MIDI Notes on the keyboard controller. To
 open the loaded tuning data from an HTML file in a browser, right-click the **tun**
-button, and select, **Show current tuning**.
+button, and select, <oscase>Show Current Tuning Information…</oscase>.
 
 ![](./images/100002010000017D000000E831C359AF12FB1E78.png)
 
@@ -1083,7 +1083,7 @@ with its 1/1 starting note on C.60 @ 261.626 Hz.
 
 To change the 1/1 mapping to another MIDI Note, drag-and-drop a
 different KBM file on the Surge interface, then open the HTML page again
-with the **Show current tuning** option to see how it changed the
+with the <oscase>Show Current Tuning Information…</oscase> option to see how it changed the
 mapping.
 
 ![](./images/100002010000040B000000E98D19CA7CD906A2A8.png)
@@ -1183,8 +1183,8 @@ to apply to the keyboard and the modulation to appear in semitone space, not key
 of your modulator to be tuning (key) + 12-TET frequency shift (modulation). In this case, the constraint that "pitch bend
 of 2 semitones up from C is the same frequency as D" is violated, but constant frequency shifts are possible.
 In Surge 1.9, we have introduced the ability to choose how tuning will be applied. This behavior is chosen in the Tuning
-menu toggle **Apply tuning at MIDI input**. If this is checked (which it is by default), then modulation is tuned to the loaded scale,
-and pitch bends are in key space. If, instead, **Apply tuning after modulation** is checked, then tuning is only applied at the
+menu toggle <oscase>Apply Tuning at MIDI Input</oscase>. If this is checked (which it is by default), then modulation is tuned to the loaded scale,
+and pitch bends are in key space. If, instead, <oscase>Apply Tuning After Modulation</oscase> is checked, then tuning is only applied at the
 keyboard, and modulation is in 12-TET space. Since this fundamentally changes how a patch would play in tuned mode,
 this option is stored at the patch level.
 

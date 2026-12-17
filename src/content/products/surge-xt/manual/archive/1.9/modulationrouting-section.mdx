@@ -434,43 +434,43 @@ to the whole shape:
 
     -   **Split** - Splits the segment into two by adding a new node in its center
     -   **Delete** - Remove the segment and its starting node
-    -   **Double duration** - Doubles the total duration of the whole shape
-    -   **Half duration** - Halfs the total duration of the whole shape
-    -   **Flip vertically** - Flips the whole shape vertically
-    -   **Flip horizontally** - Flips the whole shape horizontally
+    -   <oscase>Double Duration</oscase> - Doubles the total duration of the whole shape
+    -   <oscase>Half Duration</oscase> - Halfs the total duration of the whole shape
+    -   <oscase>Flip Vertically</oscase> - Flips the whole shape vertically
+    -   <oscase>Flip Horizontally</oscase> - Flips the whole shape horizontally
     -   **Quantize notes to snap division** - Quantizes the nodes in the whole shape to the nearest horizontal grid position. Available in Envelope edit mode only.
     -   **Quantize notes to whole units** - Quantizes the nodes in the whole shape horizontally to the nearest whole time units. Available in Envelope edit mode only.
-    -   **Distribute nodes evenly** - Distributes the existing nodes from the whole shape evenly in the horizontal axis between the first and last node.
+    -   <oscase>Distribute Nodes Evenly</oscase> - Distributes the existing nodes from the whole shape evenly in the horizontal axis between the first and last node.
 
 -   **Create**
 
     -   **Minimal MSEG** - Loads a straight line going from 1 to 0 in value, a great starting point to build upon.
-    -   **Default voice MSEG** - Loads the default voice MSEG preset (envelope shape)
-    -   **Default scene MSEG** - Loads the default scene MSEG preset (triangle wave LFO shape)
+    -   <oscase>Default Voice MSEG</oscase> - Loads the default voice MSEG preset (envelope shape)
+    -   <oscase>Default Scene MSEG</oscase> - Loads the default scene MSEG preset (triangle wave LFO shape)
     -   **8, 16, 32 step sequencer** - Replaces the existing shape by an 8, 16 or 32-step sequencer shape
     -   **8, 16, 32 sawtooth plucks** - Replaces the existing shape by an 8, 16 or 32 sawtooth plucks shape
     -   **8, 16, 32 lines sine** - Replaces the existing shape by a sine wave made out of 8, 16 or 32 segments.
 
 -   **Settings**
 
-    -   **Link start and end nodes** - Links the value of the start and end nodes (useful for seamless
+    -   <oscase>Link Start and End Nodes</oscase> - Links the value of the start and end nodes (useful for seamless
         looping for example).
-    -   **Deform applied to segment** - Sets if the selected segment is affected by the
+    -   <oscase>Deform Applied to Segment</oscase> - Sets if the selected segment is affected by the
         Deform parameter found in the LFO editor or not (see [deform parameter](#parameters)).
-    -   **Invert deform value** - Inverts the deform polarity applied to the selected segment.
+    -   <oscase>Invert Deform Value</oscase> - Inverts the deform polarity applied to the selected segment.
 
 -   **Segment types** - List of line types from which a segment can be. The control point, if present,
     will have a different effect depending on the type used.
     -   **Hold** - Holds the value of the previous node up to the segment's end node. No control point available.
     -   **Linear** - Single line. The control point controls the curvature of the segment.
     -   **Bezier** - Single line. The control point can freely bend the segment.
-    -   **S-curve** - Curved line. The control point determines how abrupt the S-shape is and its direction.
+    -   <oscase>S-Curve</oscase> - Curved line. The control point determines how abrupt the S-shape is and its direction.
     -   **Bump** - Single line. The control point can be moved up or down to create a "bump" in the segment.
     -   **Sine, sawtooth, triangle, square** - Sine, sawtooth, triangle or square waves.
         The control point determines how many wave cycles there are between the segment's beginning and end node.
-    -   **Stairs, smooth stairs** - Stair or smooth stairs line types. The control point determines
+    -   **Stairs**, <oscase>Smooth Stairs</oscase> - Stair or smooth stairs line types. The control point determines
         how many steps there are between the segment's beginning and end node.
-    -   **Brownian bridge** - Random between the beginning and end node every time it's being triggered.
+    -   <oscase>Brownian Bridge</oscase> - Random between the beginning and end node every time it's being triggered.
         Moving the control point down adjusts the number of steps while quantizing them up to 24 equidistant steps
         (useful for random scales, for instance). Moving the control point up also adjusts the number of steps, but
         this time without any quantization. The horizontal value of the control point adjusts correlation.
