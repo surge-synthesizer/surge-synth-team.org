@@ -130,6 +130,11 @@ def clean_mdx(body: str) -> str:
     body = re.sub(r"<webonly>.*?</webonly>", "", body, flags=re.DOTALL)
     body = re.sub(r"</?pdfonly>", "", body)
     body = re.sub(r"<oscase(\s[^>]*)?>(.*?)</oscase>", oscase, body)
+    # pandoc's LaTeX writer drops raw HTML, and with it the anchors links point at.
+    # One inside a heading is lost even as a span, so it goes just before it.
+    anchor = r'<a (?:name|id)="([^"]+)"></a>'
+    body = re.sub(rf"^(#+ +){anchor}", r"[]{#\2}\n\n\1", body, flags=re.MULTILINE)
+    body = re.sub(anchor, r"[]{#\1}", body)
     # Remove JSX block comments: {/* ... */} (possibly multiline)
     body = re.sub(r"\{/\*.*?\*/\}", "", body, flags=re.DOTALL)
     # Remove any remaining bare JSX expressions on their own line: {expression}
@@ -174,7 +179,17 @@ def collect_pages(manual: Manual) -> list[tuple[int, str, str]]:
 
 def build_combined_markdown(pages: list[tuple[int, str, str]]) -> str:
     chunks = [f"# {title}\n\n{body.strip()}" for _order, title, body in pages]
-    return "\n\n".join(chunks)
+    # A page's title is a heading only in the PDF, so an anchor on the page may
+    # repeat the id pandoc gives it, as "installing-or-building-surge-xt" does.
+    chapters = {
+        re.sub(r"\s+", "-", re.sub(r"[^\w\s.-]", "", title).strip().lower())
+        for _order, title, _body in pages
+    }
+    return re.sub(
+        r"\[\]\{#([^}]+)\}",
+        lambda m: "" if m.group(1) in chapters else m.group(0),
+        "\n\n".join(chunks),
+    )
 
 
 def font_args(kind: str, family: str, upright: str, bold: str) -> list[str]:
