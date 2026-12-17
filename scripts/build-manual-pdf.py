@@ -28,6 +28,9 @@ class Manual:
     title: str
     # the product face from src/layouts/tokens.css, as a file prefix in scripts/fonts
     font: str
+    # the product's --weight-body and --weight-heading, as font file suffixes
+    body: str = "Light"
+    heading: str = "SemiBold"
     exclude: tuple[str, ...] = field(default=())
 
     @property
@@ -48,6 +51,11 @@ class Manual:
         return [d for d in (self.source_dir, self.image_dir) if d.is_dir()]
 
     @property
+    def skipped(self) -> tuple[Path, ...]:
+        """Older manuals kept under manual/, which the PDF leaves out."""
+        return (self.source_dir / "archive",)
+
+    @property
     def fix_command(self) -> str:
         return f"python3 scripts/build-manual-pdf.py {self.slug}"
 
@@ -57,6 +65,7 @@ MANUALS = {
     for m in (
         Manual("ob-xf", "OB-Xf Manual", "Saira"),
         Manual("spectrumworx", "SpectrumWorx Manual", "Rubik"),
+        Manual("surge-xt", "Surge XT Manual", "Lato", body="Regular", heading="Bold"),
     )
 }
 
@@ -229,7 +238,7 @@ def build(manual: Manual) -> None:
             "-V", "geometry:margin=25mm",
             "-V", "fontsize=11pt",
             # the site's --weight-body and --weight-heading
-            *font_args("main", manual.font, "Light", "SemiBold"),
+            *font_args("main", manual.font, manual.body, manual.heading),
             *font_args("mono", "IBMPlexMono", "Regular", "SemiBold"),
             f"--include-in-header={header}",
             f"--lua-filter={FILTER}",
@@ -256,11 +265,12 @@ def git(*args: str) -> str:
     return result.stdout.strip() if result.returncode == 0 else ""
 
 
-def last_commit_date(paths: list[Path]) -> datetime | None:
-    """When any of these paths was last committed, or None if never."""
+def last_commit_date(paths: list[Path], skip: tuple[Path, ...] = ()) -> datetime | None:
+    """When any of these paths, less those under skip, was last committed, or None if never."""
     if not paths:
         return None
     rel = [str(p.relative_to(ROOT)) for p in paths]
+    rel += [f":(exclude){p.relative_to(ROOT).as_posix()}" for p in skip]
     stamp = git("log", "-1", "--format=%cI", "--", *rel)
     return datetime.fromisoformat(stamp) if stamp else None
 
@@ -274,7 +284,7 @@ def stamp(when: datetime | None) -> str | None:
 def check(manual: Manual) -> dict:
     """Is the committed PDF older than the manual it was built from?"""
     pdf = last_commit_date([manual.output])
-    source = last_commit_date(manual.sources)
+    source = last_commit_date(manual.sources, manual.skipped)
     stale = pdf is None or (source is not None and source > pdf)
     return {
         "slug": manual.slug,
@@ -333,7 +343,16 @@ def main() -> None:
         metavar="FILE",
         help="with --check, write the verdict for surge_report.py to read",
     )
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="print the slug of each manual that has a PDF, one per line, and exit",
+    )
     args = parser.parse_args()
+
+    if args.list:
+        print("\n".join(MANUALS))
+        return
 
     targets = list(MANUALS.values()) if args.manual == "all" else [MANUALS[args.manual]]
 

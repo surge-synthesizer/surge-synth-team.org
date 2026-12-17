@@ -4,6 +4,11 @@ on:
 jobs:
   receive-web-notification:
     runs-on: ubuntu-latest
+    # Pushes go through the WEB token checkout leaves behind; github.token only
+    # has to start the PDF rebuild.
+    permissions:
+      contents: read
+      actions: write
     steps:
       - uses: actions/checkout@v5
         with:
@@ -15,9 +20,27 @@ jobs:
       # action above has already committed and pushed the build data, and set
       # the bot identity this commit reuses.
       - name: Promote nightly docs to the release
+        id: cutover
         if: endsWith(github.event.action, '-build-stable')
         run: |
           node scripts/cutover.mjs
           git add -A
           git commit -m "github-actions: Promote nightly docs to the release" || exit 0
           git push origin master
+
+      # The PDF is of the stable manual, so it follows the promotion. Runs after
+      # the push, so the rebuild checks out the promoted manual. A dispatch is
+      # the one event github.token may start another workflow with.
+      - name: Rebuild the promoted manuals' PDFs
+        if: steps.cutover.outputs.manuals != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pdfs=$(python3 scripts/build-manual-pdf.py --list)
+          for manual in ${{ steps.cutover.outputs.manuals }}; do
+            if grep -qx "$manual" <<< "$pdfs"; then
+              gh workflow run manual-pdfs.yaml --ref master -f manual="$manual" -f commit=true
+            else
+              echo "$manual has no PDF, nothing to rebuild"
+            fi
+          done

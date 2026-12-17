@@ -21,7 +21,15 @@
  * the drafts describe the next minor version therefore promotes nothing.
  */
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+    appendFileSync,
+    existsSync,
+    mkdirSync,
+    readdirSync,
+    readFileSync,
+    rmSync,
+    writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 
 const PRODUCTS = "src/content/products";
@@ -196,7 +204,11 @@ function promoteManual(product, version) {
     copyManual(nightly, stable, product);
     write(join(stable, "version.json"), `{ "documentsVersion": "${documents}" }\n`);
     log(product, `copied manual-nightly over manual, now documenting ${documents}`);
+
+    return true;
 }
+
+const promotedManuals = [];
 
 for (const name of readdirSync(GENERATED).filter((file) => file.endsWith("-build-stable.json"))) {
     const build = JSON.parse(read(join(GENERATED, name)));
@@ -215,7 +227,11 @@ for (const name of readdirSync(GENERATED).filter((file) => file.endsWith("-build
     }
 
     promoteNotes(product, JSON.parse(read(meta)).title, version);
-    promoteManual(product, version);
+
+    if (promoteManual(product, version)) promotedManuals.push(product);
 }
 
 if (dryRun) console.log("(dry run: nothing written)");
+// receive-web-notification.yaml rebuilds these manuals' PDFs once the promotion is pushed.
+else if (process.env.GITHUB_OUTPUT)
+    appendFileSync(process.env.GITHUB_OUTPUT, `manuals=${promotedManuals.join(" ")}\n`);

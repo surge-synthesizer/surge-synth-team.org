@@ -14,7 +14,7 @@ on:
       manual:
         description: "Which manual to rebuild"
         type: choice
-        options: [all, ob-xf, spectrumworx]
+        options: [all, ob-xf, spectrumworx, surge-xt]
         default: all
       commit:
         description: "Commit and push the result to master"

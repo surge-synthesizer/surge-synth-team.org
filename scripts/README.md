@@ -80,7 +80,10 @@ On a release whose version the draft covers:
 - `manual-nightly/` replaces everything in `manual/` except `archive/`, links into
   `/<product>/manual-nightly/` are rewritten to `/<product>/manual/`, and
   `manual/version.json` records `<major>.<minor>`. `manual-nightly/` stays as the
-  working copy for the next version.
+  working copy for the next version. Once that is pushed, the workflow starts
+  `manual-pdfs.yaml` for the product, if `build-manual-pdf.py --list` names it,
+  so its PDF follows the stable manual. The script hands the workflow those
+  products as the `manuals` step output.
 
 If the draft does not cover the release, for example a 1.1.1 hotfix while
 `nightlies.mdx` says `1.2.0`, the script logs it and promotes nothing; write that
@@ -93,9 +96,8 @@ page needs no editing. Sidebars, `/<product>/changelog/` and the other doc-set
 redirects are all read from the folders at build time (`src/sidebar.ts`), so a
 new release, a renamed chapter or a new product's manual needs no config edits.
 
-What remains manual: writing the notes and the nightly manual, and regenerating
-the manual PDFs (below) after a manual is promoted. The daily report flags those
-PDFs as stale.
+What remains manual: writing the notes and the nightly manual. A PDF rebuild
+that fails leaves the old PDF in place, which the daily report flags as stale.
 
 ---
 
@@ -107,6 +109,7 @@ Flattens an MDX manual under `src/content/docs/<slug>/manual/` into one PDF at
 ```sh
 python3 scripts/build-manual-pdf.py              # every manual
 python3 scripts/build-manual-pdf.py spectrumworx # just one
+python3 scripts/build-manual-pdf.py --list       # the manuals that have a PDF
 ```
 
 CI does **not** run this - `ubuntu-slim` has neither `pandoc` nor a TeX
@@ -114,7 +117,8 @@ distribution, and installing a TeX would cost minutes per run. The PDFs are
 committed artifacts; regenerate and commit them when you change manual content.
 CI only *checks* that you did - see below.
 
-Manuals are registered in the `MANUALS` table at the top. Pages are ordered by
+Manuals are registered in the `MANUALS` table at the top, and in the `manual`
+choices of `.github/workflows/manual-pdfs.yaml`. Pages are ordered by
 their `sidebar.order` frontmatter, so the PDF follows the same order as the
 sidebar, and each page becomes a chapter that starts on a new page. A manual's
 `exclude` lists page stems to leave out, for site scaffolding that is not
@@ -153,16 +157,17 @@ Both exist because pandoc reads a temp file, not the page's own directory:
 ### Fonts
 
 Each manual is set in its product face from `src/layouts/tokens.css` (Saira
-for OB-Xf, Rubik for SpectrumWorx) at the site's body and heading weights,
-Light and SemiBold, with IBM Plex Mono for code. fontspec loads them by path
+for OB-Xf, Rubik for SpectrumWorx, Lato for Surge XT) at the site's body and
+heading weights (Light and SemiBold, but Regular and Bold for Lato), with IBM
+Plex Mono for code. fontspec loads them by path
 from `scripts/fonts/`, so nothing needs installing and every machine gets the
 same PDF.
 
 The site's own `.woff2` files can't be used: XeTeX reads only TTF/OTF, they
 are variable fonts XeTeX can't pick a weight from, and they are web subsets.
 The files here are static instances cut from the Google Fonts variable TTFs
-with `fontTools.varLib.instancer` (Saira at `wdth=100`); Plex Mono is used as
-Google ships it. Each family's `OFL.txt` sits beside it.
+with `fontTools.varLib.instancer` (Saira at `wdth=100`); Plex Mono and Lato,
+which are static already, are used as Google ships them. Each family's `OFL.txt` sits beside it.
 
 XeTeX has no glyph fallback, so a character the face lacks prints as nothing.
 Anything in U+2190-2BFF (arrows, maths operators, ⌘ ⌥ and friends) is routed
@@ -195,7 +200,8 @@ announced on the days the report posts. If the report step itself fails there
 is no Discord post at all, so the notice waits for the next run.
 
 The rubric is **commit dates, not mtimes** - `git log -1 --format=%cI` over the
-manual directory and `src/images/<slug>/` versus the same for the PDF. A fresh
+manual directory and `src/images/<slug>/` versus the same for the PDF. The
+manual's `archive/` is left out of both the PDF and the dates. A fresh
 checkout gives every file the same mtime, so mtimes would say nothing. Two
 consequences:
 
