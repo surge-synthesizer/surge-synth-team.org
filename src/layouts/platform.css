@@ -1,0 +1,22 @@
+/*
+ * Picks one of the two forms rehype-keys.ts and rehype-oscase.ts emit for a
+ * shortcut or a menu label, by the data-os SwapRootState sets on the root.
+ * Shared by base.css and starlight.css, since both kinds of page carry them.
+ */
+.keys-mac,
+:root[data-os="mac"] .keys-pc {
+    display: none;
+}
+
+:root[data-os="mac"] .keys-mac {
+    display: inline;
+}
+
+.oscase-win,
+:root[data-os="windows"] .oscase-title {
+    display: none;
+}
+
+:root[data-os="windows"] .oscase-win {
+    display: inline;
+}

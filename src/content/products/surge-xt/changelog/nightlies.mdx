@@ -8,7 +8,7 @@ sidebar:
 nightly: true
 ---
 
-# Wavetable Script Editor
+## Wavetable Script Editor
 
 - New Lua scripting environment, allowing for the generation, programming, and configuration of wavetables from Lua code
 - Generated wavetables are applied directly to the wavetable oscillator and can be exported as `.wav` and `.wt` files or specifically for Serum and VCV Rack
@@ -16,7 +16,7 @@ nightly: true
 - Support for a new `.wtscript` preset format that generates the resulting wavetable when loaded
 - FFT functions and a new Prelude library with helper functions specifically for wavetable scripting
 
-# Formula Modulator
+## Formula Modulator
 
 - Increased the amount of outputs a single Formula modulator can have from 8 to 16
 - Added a global table named `shared` which is available to all Formula instances across all voices
@@ -34,21 +34,21 @@ nightly: true
 - Prelude changes:
   - Added `lin_to_dB`, `dB_to_lin`, `cumprod`, `cumsum`, `linspace`, `logspace`, `full`, `zeros`, `ones`, `offset`, `max_abs`, `random_normal`, `random_poisson`, `random_exponential`, `random_bernoulli` and `sinc` math functions
   - Added `pb_to_st` and `cosine_fade` modulation functions
-  - Added support for Find and Go To Line functionality (Ctrl+F and Ctrl+G, respectively)
+  - Added support for Find and Go To Line functionality (<kbd>Ctrl+F</kbd> and <kbd>Ctrl+G</kbd>, respectively)
   - Moved registered C functions `clamp` and its alias `limit_range` to Prelude library
 
-# Code Editor
+## Code Editor
 
-- Added search (Ctrl/Cmd+F), replace (Ctrl/Cmd+H) and go to line (Ctrl/Cmd+G) functionality
+- Added search (<kbd>Ctrl+F</kbd>), replace (<kbd>Ctrl+H</kbd>) and go to line (<kbd>Ctrl+G</kbd>) functionality
 - New syntax highlighting color schemes
 - Added occurrence highlighting for selected text, search results and current line for readability
 - Syntax highlighting now supports multiline comments
 - Code editor now auto-indents for `function`, `while` and `if` statements
-- New line will keep the current indentation level, tab now always adds an indent at the caret position and tab also indents selections
-- Backspace now removes one indentation level at a time instead of a single space
+- New line will keep the current indentation level, <kbd>Tab</kbd> now always adds an indent at the caret position and also indents selections
+- <kbd>Backspace</kbd> now removes one indentation level at a time instead of a single space
 - Added auto-insert and auto-enclosure for square brackets, parentheses, curly braces and quotation marks
 - Code apply now trims trailing whitespace
-- Code editor can scroll and select at the same time and scroll horizontally (Shift+Mousewheel)
+- Code editor can scroll and select at the same time and scroll horizontally (<kbd>Shift</kbd> + mousewheel)
 - Double-click now selects only one word at a time, triple click selects a line and quadruple click selects all
 - Undo/Redo now respond to keys set in the Keyboard Shortcut Editor
 - Code editor now saves state for caret position, selection and search/replace/go to line on focus loss
@@ -58,50 +58,57 @@ nightly: true
 - Fixed a possible crash due to recursion in the debugger
 - Fixed a bug where moving an LFO parameter with the debugger open would cause the LFO display to stop working
 
-# Other Lua Changes
+## Other Lua Changes
 
 - Added `pairs`, `unpack`, `next`, `type`, `tostring`, `tonumber`, `setmetatable`, `pcall` and `xpcall` functions to sandbox environment
 - Added `string`, `table` function tables and `bit` module
 - Added `print` function for console output
 - Improved error reporting for script compilation
 
-# Plugin
+## Plugin
 
-- Don't use VST3/CLAP host-side context menus in case of an unknown host (fixes crashing on right-click in Mixcraft and a few other hosts that are still using older versions of JUCE), or DaVinci Resolve (working around a bug in its VST3 implementation)
+- Fixed crashing on right-click in hosts which don't provide VST3 host-side context menus (Mixcraft, DaVinci Resolve and a few others) - these host-side menu entries are now simply skipped
+- VST3 now receives MIDI program changes
 - Improved defensiveness for CLAP preset discovery under unexpected input
 - Grouping of parameters in the host automation list is now consistent between CLAP and VST3 (as far as names of groups)
 - Hosts are now notified when Tempo Sync, Extend Range or Absolute change a parameter's value or display, as a proper automation gesture, so Touch and Latch recording pick them up
+- Hosts are now notified of edits made by non-parameters (MPE, tuning, MIDI learn, modulation routing, Lua content, renames, FX presets, undo and OSC), so they register the project as changed and offer to save it
+- Parameter value typeins and tempo sync submenu entries now send a proper automation gesture
+- Tempo sync submenu entry changes are now undoable
+- All sound is now stopped when the host resets the plugin (i.e. when it stops processing)
 - Fixed some issues with keyboard input in CLAP format
 - Fixed an incorrectly sent automation `beginEdit()` (without an accompanying `endEdit()`) when a parameter was armed for assigning modulation
 - Fixed CLAP and VST3 hosts showing stale parameter text - changing Filter 1 Type, for instance, left Filter 1 Subtype reading the old subtype name
 - Fixed stale audio being played when the host uses an unsupported bus layout
 - Fixed the bypass fade-out never completing
 
-# FX Plugin
+## FX Plugin
 
 - Implemented preset menu - you can now browse, save, delete FX presets as in the instrument plugin!
-  - Right-click the preset menu to quickly edit the preset name, then press Enter to save it (of course, the menu option also exists)
+  - Right-click the preset menu to quickly edit the preset name, then press <kbd>Enter</kbd> to save it (of course, the menu option also exists)
 - Both FX type and FX preset menus now have up-down arrows for quick jogging through the lists. Mousewheel is also supported!
 - Moved the zero latency, zoom and OSC options out of FX type menu into bottom left Surge logo menu
 - Exposed tempo sync/extendable/absolutable/disabled buttons as host automatable parameters
 - Implemented host-side context menu when right-clicking controls on the GUI
 - Double-click on a knob now resets the parameter to its default value
-- Ctrl/Cmd+click on a knob now does quantized parameter changes, matching Surge XT behavior
-- Shift+click on a knob now does fine-tune, matching Surge XT behavior
-- Alt/Opt+drag on a knob now does rubberband drag (temporary edit), matching Surge XT behavior
+- <kbd>Ctrl</kbd> + click on a knob now does quantized parameter changes, matching Surge XT behavior
+- <kbd>Shift</kbd> + click on a knob now does fine-tune, matching Surge XT behavior
+- <kbd>Alt</kbd> + drag on a knob now does rubberband drag (temporary edit), matching Surge XT behavior
 - Adjusted the mouse sensitivity on knobs, removed velocity sensitivity when doing fine-tune adjustments
 - The plugin now responds to `reset()` properly
 - Output hard clip now resolves non-finite values, matching the synth
 - Fixed a bug where the plugin would reset its state in some situations (observed in Renoise on Linux, see [#8267](https://github.com/surge-synthesizer/surge/issues/8267))
+- Fixed a possible crash when duplicating a track containing the Surge XT Effects plugin
+- Changing the effect type now always happens on the UI thread - as such, host automation of FX Type parameter takes effect on the next UI refresh instead of in the same processing block
 - Improved behavior when changing zoom level (widgets would get missized and misaligned, some widgets did not even resize properly, etc.)
 - Updated the look and feel to match Surge XT: popup menus, titlebar and Audio/MIDI Settings are not using the default JUCE green anymore
 - Added the necessary entitlements to the macOS standalone app
 
-# Standalone
+## Standalone
 
 - Added ASIO audio device support on Windows!
 
-# DSP
+## DSP
 
 - Added two new Multi filters: Xpander (15 subtypes) and Fast SVF (6 subtypes)!
 - Added a new Type 3 subtype for Vintage Ladder filter (based on the corrected model from Huovilainen paper - it is similar to Type 1 in sound but a lot more performant!)
@@ -123,6 +130,9 @@ nightly: true
 - Window oscillator can now play samples, oneshot or looped, just like the Wavetable oscillator - Morph becomes the start point offset
 - Wavetable oscillator now uses all available mipmap levels, lowering CPU usage at high pitches
 - Fixed the first frame of a sample being skipped when Morph pointed at it
+- Fixed the last three frames not being played back from `.wt` files flagged as samples, which don't contain trailing silent frames (Surge's own exports were not affected)
+- Twist oscillator no longer allocates memory when starting and ending a note
+- Fixed a possible crash when the host changed the Unison Voices parameter right before switching to Modern or Alias oscillator
 - Fixed incorrect TX 2, TX 4, TX 6 and TX 8 waveforms (existing incorrect ones are now legacy entries at the bottom of the list)
 - Fixed pitch modulation of Sine, FM2 and FM3 oscillators not being smoothed within a processing block, which created additional buzzy sidebands that were not supposed to be there (issue [#3784](https://github.com/surge-synthesizer/surge/issues/3784))
 - Fixed an onset pitch slide in String oscillator when scene tuning was changed
@@ -135,11 +145,12 @@ nightly: true
 - BP filter's 12 dB Driven and Clean subtypes had incorrect coefficients - similar to above, legacy subtypes were added
 - Removed dependency on `juce::dsp` in Ensemble and Neuron effects
 
-# Effects
+## Effects
 
 - Added two new effects: Floaty Delay and Convolution:
-  - For Convolution effect, around 450 factory impulse responses are included
+  - For Convolution effect, around 490 factory impulse responses are included
   - You can load your own impulse response by drag&drop onto any Convolution effect parameter or the impulse response menu
+  - Changes to Size, Start and Reverse are applied when the slider is released, and these parameters cannot be modulated
 - Nimbus now uses the same resampling method as Twist oscillator
 - Added FX chain preset saving and loading functionality, which saves the 4 FX slots belonging to a particular FX chain (scene A insert, scene B insert, send, global) and makes that available to be loaded in any other chain!
 - Phaser got an added Saw waveform and other waveforms got reordered (old Saw is now called Ramp)
@@ -149,7 +160,7 @@ nightly: true
 - Fixed extendable parameters in Waveshaper not responding to Extend Range option
 - Fixed loss of audio in Tape effect when using high sample rates (176.4k and above was the most egregious)
 
-# MIDI
+## MIDI
 
 - Implemented support for sostenuto pedal (MIDI CC #66)
 - Added option to use MPE Timbre as unipolar or bipolar (right-click the MPE Timbre modbutton)
@@ -158,8 +169,11 @@ nightly: true
 - Default MIDI smoothing mode is Fast Linear for all new installs now
 - Sustain pedal can now be detached from sustaining voices, only to be used as a modulator - right-click the Sustain modbutton to uncover the option "Detach Sustain Pedal from Voicing", which is global for the patch (affects both scenes)
 - Sustain pedal is not used as an anchor point for trilling in monophonic modes anymore (when using "Sustain pedal allows note-off retrigger" option)
+- In monophonic modes, a note played during the amp envelope release now takes over the sounding voice instead of starting a new one
+  - With envelopes set to continue from their latest value, oscillator phase, filter and delay line states now also continue across notes
+- Fixed a bug where note on messages would get progressively slower the longer a patch was played with sustain or sostenuto pedal in single scene mode
 
-# Tuning
+## Tuning
 
 - Fixed loading of SCL/KBM files that contain Unicode characters on Windows
 - Fixed a bug where some non-uniform KBM files could result in incorrectly mapped frequencies
@@ -175,14 +189,15 @@ nightly: true
 - Added showing the name of currently loaded scale and keyboard mapping in a tooltip when hovering the Tune button
 - Added right-click context menu on polar editor nodes and rows in interval matrix with options to modally rotate and invert the scale
 
-# Modulation
+## Modulation
 
 - Fixed MSEG gate mode snapping to zero on release when the loop endpoint has equal start and end values
 - Fixed LFO Amplitude extend range option to correctly use a -1 to 1 range rather than a rescaled 0 to 1 range in bipolar mode
 - LFO Phase is now going to max out at 359° instead of 360° (step sequencer, envelope, MSEG and formula LFO modes are unaffected by this change)
 - Added right-click menu option for Scene LFO Trigger Mode parameter, for enabling Retrigger on New Note functionality
+- Fixed MSEGs causing CPU spikes at note on, primarily on Linux (random seeding was done in an inefficient way)
 
-# Patch Browser
+## Patch Browser
 
 - Added filtering patches by favorites in the search bar using `FAV=` or `FAVORITES=` keywords
 - Patches now auto-load when navigating search results with the keyboard and arrow keys move to the next or previous result, rather than jumping to the first
@@ -192,39 +207,45 @@ nightly: true
 - Fixed patch info tooltip stealing window focus
 - Improved patch database robustness in various cases when patches are being deleted or renamed
 
-# Accessibility
+## Accessibility
 
 - Announce the tuning used in the patch, if applicable
 - Parameter type-in errors are now announced to screen readers
 - Improved keyboard navigation in modal alert boxes, MSEG Editor, Lua Editors (Formula and Wavetable Script) and Modulation List
 - Audio/MIDI Settings dialog in standalone has improved accessibility now
 - Surge XT standalone now grabs initial keyboard focus - previously one needed to click anywhere on the GUI in order to be able to receive keybindings
-- Wavetable and Convolution impulse response menus respond to Up/Down arrows now
+- Wavetable and Convolution impulse response menus respond to <kbd>Up</kbd> and <kbd>Down</kbd> now
+- Screen readers now announce when the patch has unsaved changes
+- Parameter changes made through the accessibility API (i.e. VoiceOver) are now undoable
+- Momentary buttons (Undo, Redo, jog buttons, etc.) no longer report an on or off state, and the MSEG/Formula editor button now reports whether the editor is open
+- Each macro slider is now named after its macro ("Macro 1", or "Macro 1: Cutoff" if the macro was renamed), and the name updates as soon as the macro is renamed
+- Keyboard Shortcut Editor had a complete accessibility overhaul
+- MIDI learn results are now announced to screen readers, whether started from the keyboard shortcut or the context menu
 - Added keyboard navigation and editing to MSEG editor!
-  - Alt(Opt)+, or Alt(Opt)+. swap between the MSEG area (selecting and modifying nodes) and the footer area (movement, editing, snapping options etc.)
-  - Tab/Shift+Tab select a node
-  - Arrow keys move the node around, holding Ctrl/Cmd moves snapping to the grid, Shift moves in fine increments
-  - Alt+arrows adjust the control point of the segment specified by the selected and the following node
-  - Enter opens a type-in for the node value, Alt+Enter for the control point of the associated segment
-  - Home/End select the first/last node
-  - Page Up/Down move to the previous/next segment
-  - Ctrl+A selects all nodes
-  - Delete or Backspace delete the node selection
-  - Shift+F10 opens the context menu for the segment
-  - Alt+N adds a new node (splits the currently selected segment into two equal parts)
-  - Alt+R resets the control point position
-  - Alt+S starts and ends a node selection
-  - Alt+I announces the state of the editor
-  - Alt+M rotates through movement modes (Single/Shift/Draw)
-  - Alt+T toggles between edit modes (Envelope/LFO)
-  - Alt+L rotates between loop modes (Off/On/Gate)
-  - Alt+D toggles Use Deform for the currently selected nodes
-  - Alt+V toggles Invert Deform for the currently selected nodes
-  - Alt+F toggles Trigger Filter EG for the currently selected nodes
-  - Alt+A toggles Trigger Amp EG for the currently selected nodes
-  - Enter and Escape end a node selection if one has been started
+  - <kbd>Alt+,</kbd> or <kbd>Alt+.</kbd> swap between the MSEG area (selecting and modifying nodes) and the footer area (movement, editing, snapping options etc.)
+  - <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> select a node
+  - Arrow keys move the node around, holding <kbd>Ctrl</kbd> moves snapping to the grid, <kbd>Shift</kbd> moves in fine increments
+  - <kbd>Alt</kbd> + arrow keys adjust the control point of the segment specified by the selected and the following node
+  - <kbd>Enter</kbd> opens a type-in for the node value, <kbd>Alt+Enter</kbd> for the control point of the associated segment
+  - <kbd>Home</kbd> / <kbd>End</kbd> select the first/last node
+  - <kbd>Page Up</kbd> / <kbd>Page Down</kbd> move to the previous/next segment
+  - <kbd>Ctrl+A</kbd> selects all nodes
+  - <kbd>Delete</kbd> or <kbd>Backspace</kbd> delete the node selection
+  - <kbd>Shift+F10</kbd> opens the context menu for the segment
+  - <kbd>Alt+N</kbd> adds a new node (splits the currently selected segment into two equal parts)
+  - <kbd>Alt+R</kbd> resets the control point position
+  - <kbd>Alt+S</kbd> starts and ends a node selection
+  - <kbd>Alt+I</kbd> announces the state of the editor
+  - <kbd>Alt+M</kbd> rotates through movement modes (Single/Shift/Draw)
+  - <kbd>Alt+T</kbd> toggles between edit modes (Envelope/LFO)
+  - <kbd>Alt+L</kbd> rotates between loop modes (Off/On/Gate)
+  - <kbd>Alt+D</kbd> toggles Use Deform for the currently selected nodes
+  - <kbd>Alt+V</kbd> toggles Invert Deform for the currently selected nodes
+  - <kbd>Alt+F</kbd> toggles Trigger Filter EG for the currently selected nodes
+  - <kbd>Alt+A</kbd> toggles Trigger Amp EG for the currently selected nodes
+  - <kbd>Enter</kbd> and <kbd>Esc</kbd> end a node selection if one has been started
 
-# UI/UX
+## UI/UX
 
 - Added option to use software renderer on Windows
 - Added support for portable user data folder on Linux
@@ -250,17 +271,17 @@ nightly: true
   - Invert odd/even harmonics
   - Soften (great to use after Randomize)
   - Window (linear and cosine)
-  - Alt/Opt+click on a harmonic will invert its phase
+  - <kbd>Alt</kbd> + click on a harmonic will invert its phase
 - Added a "Never Move Keyboard Focus" option in Workflow menu
   - It should prevent value typing issues in some situations in hosts like Logic or Bitwig
   - Needs to be enabled for those hosts, it's disabled by default as it impacts keyboard navigation for accessibility users
 - Fixed value type-in not getting keyboard focus when opened from a context menu on Linux
-- Added keyboard shortcut for toggling the Wavetable Script editor (Alt/Opt+W by default)
+- Added keyboard shortcut for toggling the Wavetable Script editor (<kbd>Alt+W</kbd> by default)
 - Added a new virtual keyboard mapping that covers two octaves (using QWERTY layout as basis)
 - Replaced hardcoded virtual keyboard velocity shortcuts with a new option in Workflow menu to set overall velocity by clicking on the virtual keyboard
 - Right-clicking a key on the virtual keyboard will hold it down forever (latch it) until you click it again
 - Virtual keyboard now keeps playing while a context menu is open
-- Fixed tapping Ctrl, Shift or Alt releasing notes held on the virtual keyboard
+- Fixed tapping <kbd os="pc">Ctrl</kbd>, <kbd os="pc">Shift</kbd> or <kbd os="pc">Alt</kbd> releasing notes held on the virtual keyboard on Windows and Linux
 - Added a popup when hovering the Tune button, showing the currently loaded scale and/or mapping, if applicable
 - Improved patch selector comment tooltip, which could in some cases clip text on the right side, which was unintentional
 - Patch search results are now sorted by category non-case-sensitive (previously, lower-cased categories would sink to the bottom of the list)
@@ -269,6 +290,12 @@ nightly: true
   - This will happen when learning actions, or when loading virtual keyboard layouts
 - Fixed a bug where in some cases E and F keys in virtual keyboard would be triggered alongside other played keys (primarily happening on Linux)
 - Keyboard shortcut descriptions in menus now reflect user-customized or disabled bindings
+- Added "Toggle MIDI Learn for Current Control" keyboard shortcut (<kbd>Alt+L</kbd> by default), which starts MIDI learn on the focused or hovered control - pressing it again aborts the MIDI learn, and pressing it on another control refocuses the learn
+- <kbd>Esc</kbd> now cancels an active MIDI learn before closing any overlay, and only one MIDI learn can be active at a time
+- "Toggle Layout Grid" keyboard shortcut moved from <kbd>Alt+L</kbd> to <kbd>Alt+G</kbd> - keyboard shortcuts saved by earlier versions are updated accordingly
+- Macro and modulator rename dialogs are now pre-filled with the default name, and submitted names are trimmed of excess whitespace - submitting an empty field, a dash or the default name leaves the macro or modulator unnamed
+- Standalone now scales the UI to fit when the window manager imposes the window size (tiling window managers, maximizing or snapping the window), instead of endlessly resizing or cutting the UI off
+- Fixed a bug where resizing the standalone window by dragging its border could get stuck on Linux
 - Added support for forward/back mouse buttons, currently they will do the same thing as the middle mouse button (arm the modulators)
 - Fixed mousewheel not working on modbuttons that contained indexed modulators
 - Fixed glitchy behavior when dragging modbuttons (also, the modbutton is now showing a bit more transparent while being dragged around)
@@ -283,9 +310,9 @@ nightly: true
   - Added controls for selecting a node and adjusting its Deform and Trigger EG options to the footer of MSEG editor
   - Added duration, value and control point menu entries to right-click context menu - this also allows editing those values by typing them in
   - Added actually useful value readouts when dragging control points (curvature/tension nodes) - previously it was showing
-  - Added Shift+mousewheel hovering above a segment changes its type (Linear, S-Curve, Bézier...)
-  - Added zoom lasso, Ctrl+Shift+drag will zoom into the selected area straight away
-  - Added freehand drawing mode, Ctrl+Shift+Alt+drag - finger-pointing cursor shows up and whatever you draw in will be curve-fitted!
+  - Added <kbd>Shift</kbd> + mousewheel hovering above a segment changes its type (Linear, S-Curve, Bézier...)
+  - Added zoom lasso, <kbd>Ctrl+Shift</kbd> + drag will zoom into the selected area straight away
+  - Added freehand drawing mode, <kbd>Ctrl+Shift+Alt</kbd> + drag - finger-pointing cursor shows up and whatever you draw in will be curve-fitted!
   - Loop start and end points can now be placed on start and end nodes together
   - Context menu in the MSEG editor is now split into two columns for easier overview
   - Renamed "Link Start and End Nodes" option to "Link Edge Nodes"
@@ -315,7 +342,7 @@ nightly: true
   - Trigger Mode right-click context menu was not working properly
 - Fixed some incorrect mouse hitzones in Filter Analysis overlay (clicks outside of the graph used to be recognized as valid)
 - Fixed incorrect value display for FM3 oscillator's M3 Frequency parameter (it was displaying the value based on A440, rather than middle C)
-- Fixed Alt/Opt+click to clear FX slot not working
+- Fixed <kbd>Alt</kbd> + click to clear FX slot not working
 - Fixed multibuttons (Scene Mode, Character, FX Bypass, Osc/Scene Octave...) not updating their state on mouse drag
 - Fixed an issue where overlay dialogs could end up being overly zoomed on first tearout
 - Fixed toggling Waveshaper on or off not being added to the undo/redo stack
@@ -326,7 +353,7 @@ nightly: true
 - Show a warning message if the factory data folder cannot be found
 - Properly support UTF-8 in a few spots that still didn't do that
 
-# Open Sound Control
+## Open Sound Control
 
 - OSC connection is now established only after the patch has been fully loaded from plugin state - this should remedy issues with starting OSC in Ardour and non-mixer-xt upon loading a project
 - FX Parameter name changes update in a more granular fashion
@@ -334,8 +361,9 @@ nightly: true
 - Multiple Surge XT instances can now be connected to an OSC client (or clients) on the same machine, by automatically trying a different input port incrementally
 - Fixed a possible crash when receiving OSC note commands due to an incorrectly set active state
 - Messages sent outbound will now go through the configured OSC output port, instead of a random one
+- OSC input is now reported as unavailable in sandboxed hosts which block it (i.e. Logic), where it previously silently did nothing and kept one CPU core fully busy
 
-# Command Line Interfaces
+## Command Line Interfaces
 
 - Added Rust bindings!
 - Explicitly set process input to false
@@ -347,23 +375,24 @@ nightly: true
 - Fixed MIDI device discovery on Linux
 - Don't use `SURGE_SKIP_ODDSOUND_MTS` or VST2 SDK for SurgePy builds
 
-# Infrastructure
+## Infrastructure
 
 - Minimum requirements are now Windows 10 and macOS 10.15
-- Updated our JUCE fork to version 8.0.12, alongside some cherry-picks from JUCE 9.x and a `String` allocation security fix
+- Updated our JUCE fork to version 8.0.18-security, bringing upstream fixes to XML, JSON, ValueTree, zip, UTF-8 handling, and plugin wrappers
 - Updated to latest `clap-juce-extensions`
 - Updated C++ standard from C++17 to C++20
 - Raised the minimum CMake version to 3.22
 - Removed Windows 32-bit build
 - Enabled SSE4.1 compiler optimizations on x86 platforms
 - Moved from Azure to GitHub Actions
-- Moved Linux binary distribution to a Ubuntu 20 Docker image
+- Moved Linux binary distribution to Ubuntu 22 Docker images, for both x64 and ARM64 (glibc 2.35 or newer is required)
 - Moved to Clang on Windows 64-bit
 - Moved from using JUCE binary data to using CMakeRC
 - Made sure that the codebase can be built with either JUCE 7 or JUCE 8
 - Moved to latest CLAP JUCE Extensions library
 - Added `ARM64` and `ARM64EC` Windows builds
-- Added `ARM64` Linux build built with Ubuntu 24 - should also work well on Raspberry Pi!
+- Added `ARM64` Linux build - should also work well on Raspberry Pi!
+- Linux `.deb` packages now declare the dependencies the binaries actually use, and are versioned so that `apt` orders nightlies and releases correctly
 - Added `SURGE_BUILD_CLAP` option to CMake
 - Added SurgePy as a CI step
 - Added several tests for `load_xml()` method, preventing segfaults on bad data inputs
@@ -375,8 +404,10 @@ nightly: true
 - Fixed a build error with glibc 2.43 caused by stricter const-correctness in bundled SQLite library
 - Fixed some configure and build time errors for VS2026
 - Prevented exporting LuaJIT and zstd symbols to Linux plugin binaries, fixing a crash in Ardour
+- Releases are now built from `vX.Y.Z` tags and published on the main Surge repository, rather than `surge-synthesizer/releases-xt` (consequence of moving from Azure to GitHub Actions)
+- Added guidance for agent-assisted contributions
 
-# Installers
+## Installers
 
 - Updated Inno Setup to version 6.7.1 and switched to `lzma2/ultra64` for maximum compression
   - This also makes our Windows installer support dark mode!
@@ -386,8 +417,9 @@ nightly: true
   - Existing installations are not affected
   - User can move their data folder to the new path as well, and things will continue working normally
   - This is recommended, because other Surge Synth Team products like OB-Xf and Shortcircuit XT will use the new user data folder path by default
+  - On macOS, new installations use `~/Music/Surge Synth Team/Surge XT` instead (as recommended by Apple), while an existing folder in `Documents` is still found and used
 
-# Code Factoring and Quality
+## Code Factoring and Quality
 
 - Moved oscillator unison/drift/character support to `sst-basic-blocks` submodule
 - Moved Reverb 2, Treemonster, Nimbus, Rotary Speaker to `sst-effects` submodule
@@ -408,7 +440,7 @@ nightly: true
 - Hardened a number of places in code as far as parsing XML, memory allocation, bounds checking, etc.
 - Hardened FX and patch changes against the UI thread and the host reading parameters while the audio thread rewrites them, removing a long-standing family of crashes (issue [#6619](https://github.com/surge-synthesizer/surge/issues/6619))
 
-# Smaller Changes and Fixes
+## Smaller Changes and Fixes
 
 - Better error reporting when a file operation fails
 - Cleaned up and improved verbiage across various error messages
@@ -425,7 +457,7 @@ nightly: true
 - Currently selected effect or oscillator is now ticked in their respective context menus
 - All template patches now have enabled filters and waveshaper (previously, some had them bypassed, which confused some users)
 
-# Content
+## Content
 
 - 50 new wavetables from Ocean Swift Synthesis
 - 48 new wavetables from Philippe Favre
@@ -433,7 +465,7 @@ nightly: true
 - 46 new patches from Aleksey Zhehanov
 - 47 new patches from Black-Sided Sun (Yuri Ilyin)
 - 135 new patches from Intuitive Instruments, made especially for their Exquis MPE controller
-- 23 new patches from John Valentine and updated several existing patches
+- 25 new patches from John Valentine and updated several existing patches
 - 195 new patches from Lopyt
 - 103 new patches from qb
 - 13 new wavetable scripts by Surge Synth Team
@@ -442,7 +474,7 @@ nightly: true
 - Updated 700+ old factory patches with correct names of wavetables they were embedding
 
 {/*
-# Diffs Not Processed Into Changelog
+## Diffs Not Processed Into Changelog
 
 These commits have not yet turned into human readable changelog, and are ordered from oldest to latest.
 */}

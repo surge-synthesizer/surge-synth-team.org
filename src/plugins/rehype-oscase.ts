@@ -7,8 +7,8 @@
  * is written in Title Case, as the source string reads and as macOS and Linux
  * show it. On Windows, Surge XT and OB-Xf pass labels through toOSCase(), which
  * this file reimplements, so a Windows reader sees "Retain patch search results
- * after loading via click". Both forms are emitted, as with <kbd>; ThemeProvider
- * marks a Windows reader with data-os="windows" and starlight.css shows the
+ * after loading via click". Both forms are emitted, as with <kbd>; SwapRootState
+ * marks a Windows reader with data-os="windows" and platform.css shows the
  * matching one. Without that attribute, the Title Case form shows.
  *
  * Only wrap labels the product's source passes through toOSCase(). Where it

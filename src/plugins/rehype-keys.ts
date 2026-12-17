@@ -5,13 +5,16 @@
  *     <kbd>Ctrl+Shift+F</kbd>
  *
  * renders as Ctrl+Shift+F on Windows and Linux, and as ⇧⌘F on macOS. Both forms
- * are emitted; ThemeProvider marks a Mac reader with data-os="mac" before first
- * paint and starlight.css shows the matching one, so there is no flash and no
+ * are emitted; SwapRootState marks a Mac reader with data-os="mac" before first
+ * paint and platform.css shows the matching one, so there is no flash and no
  * script is needed to read the page. Without that attribute, the PC form shows.
  *
  * Ctrl means the platform's primary modifier (Command on macOS), matching how
  * Surge itself treats Ctrl/Cmd. Write Control for a literal ⌃ on macOS, and a
  * mac="..." attribute when the macOS shortcut is a different combination.
+ *
+ * Keys are joined by a + with no spaces around it. A key that is itself a plus
+ * is written after a space or last: <kbd>Shift+Num +</kbd>, <kbd>Ctrl++</kbd>.
  *
  * A <kbd> whose content is anything other than plain text is left alone.
  */
@@ -50,18 +53,60 @@ const el = (tagName: string, properties: Record<string, unknown>, children: Node
     children,
 });
 
-const key = (label: string) => el("kbd", {}, [text(label)]);
+// Screen readers skip punctuation at their default verbosity, so these get a word.
+const PUNCTUATION: Record<string, string> = {
+    ".": "Period",
+    ",": "Comma",
+    "/": "Slash",
+    "\\": "Backslash",
+    ";": "Semicolon",
+    "'": "Apostrophe",
+    "`": "Grave",
+    "[": "Left Bracket",
+    "]": "Right Bracket",
+    "=": "Equals",
+    "-": "Minus",
+    "+": "Plus",
+};
 
 // The symbol alone means nothing to a screen reader, so the word rides along.
-const macKey = (m: Modifier) =>
-    el("kbd", { title: m.name }, [
-        el("span", { ariaHidden: "true" }, [text(m.mac)]),
-        el("span", { className: ["sr-only"] }, [text(m.name)]),
+const namedKey = (symbol: string, name: string) =>
+    el("kbd", { title: name }, [
+        el("span", { ariaHidden: "true" }, [text(symbol)]),
+        el("span", { className: ["sr-only"] }, [text(name)]),
     ]);
+
+// Written as words in the source, drawn as the arrows printed on the keys.
+const ARROWS: Record<string, [string, string]> = {
+    Up: ["↑", "Up Arrow"],
+    Down: ["↓", "Down Arrow"],
+    Left: ["←", "Left Arrow"],
+    Right: ["→", "Right Arrow"],
+};
+
+const key = (label: string) => {
+    const arrow = ARROWS[label];
+
+    if (arrow) {
+        return namedKey(...arrow);
+    }
+
+    const name = PUNCTUATION[label];
+
+    return name ? namedKey(label, name) : el("kbd", {}, [text(label)]);
+};
+
+const macKey = (m: Modifier) => namedKey(m.mac, m.name);
 
 const joinWithPlus = (keys: Node[]) => keys.flatMap((k, i) => (i ? [text("+"), k] : [k]));
 
-const split = (source: string) => source.split(/\s*\+\s*/).filter(Boolean);
+// Only a + with no space on either side joins keys, so a + after a space or at
+// the end is part of a key's name: Shift+Num + is Shift and Num +, Ctrl++ is Ctrl and +.
+const split = (source: string) =>
+    source
+        .split(/(?<=\S)\+(?=\S)/)
+        .map((t) => t.trim())
+        .filter(Boolean);
 
 const modifiersOf = (tokens: string[]) => tokens.map((t) => MODIFIERS[t.toLowerCase()]);
 

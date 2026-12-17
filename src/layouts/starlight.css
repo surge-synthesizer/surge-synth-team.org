@@ -26,6 +26,7 @@
 @import "./fonts.css";
 @import "./nav.css" layer(base);
 @import "./transitions.css";
+@import "./platform.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -377,8 +378,8 @@ body {
 
 /*
  * Keyboard shortcuts from rehype-keys.ts. The outer <kbd class="keys"> is the
- * combination and carries no box; each inner <kbd> is one key cap. Both platform
- * forms are in the page and data-os on the root picks one.
+ * combination and carries no box; each inner <kbd> is one key cap. Which
+ * platform form shows is platform.css's job.
  */
 .sl-markdown-content kbd.keys {
     white-space: nowrap;
@@ -397,22 +398,4 @@ body {
     font-size: var(--sl-text-code-sm);
     line-height: 1.4;
     text-align: center;
-}
-
-.keys-mac,
-:root[data-os="mac"] .keys-pc {
-    display: none;
-}
-
-:root[data-os="mac"] .keys-mac {
-    display: inline;
-}
-
-.oscase-win,
-:root[data-os="windows"] .oscase-title {
-    display: none;
-}
-
-:root[data-os="windows"] .oscase-win {
-    display: inline;
 }

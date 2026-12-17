@@ -11,7 +11,7 @@ We released Surge XT 1.1.0 on August 3, 2022. It adds several big new features, 
 
 ## Action History
 
--   Surge XT now supports undo and redo for all actions (even loading patches!) - use either the common Ctrl+Z/Y keyboard shortcuts, or buttons on the GUI
+-   Surge XT now supports undo and redo for all actions (even loading patches!) - use either the common <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> keyboard shortcuts, or buttons on the GUI
 -   If a patch has been modified, it will be marked as dirty and an asterisk will be appended to the patch name
     -   By default, attempting to load a different patch will prompt the user to confirm the loading action in order not to lose your patch modifications
     -   This can be disabled in Menu > Workflow
@@ -27,7 +27,7 @@ We released Surge XT 1.1.0 on August 3, 2022. It adds several big new features, 
 -   Favorites are now also displayed in the Patch Browser, in User Patches section
 -   Much improved Find Patch feature!
     -   Search results will now stay open by default after loading a patch, so you can quickly navigate through this list
-    -   Ctrl+click or Ctrl+Enter will load the patch and close the search results
+    -   <kbd>Ctrl</kbd> + click or <kbd>Ctrl+Enter</kbd> will load the patch and close the search results
     -   There is now an option in Menu > Workflow to bring back the old Surge XT 1.0 behavior, if you so wish
     -   Magnifier button now acts properly as an on/off toggle button
     -   Your last search term is remembered after leaving the Find Patch mode
@@ -38,7 +38,7 @@ We released Surge XT 1.1.0 on August 3, 2022. It adds several big new features, 
 -   Our screen reader community gave us amazing feedback on Surge XT 1.0.1, leading to several changes, improvements and bugfixes
 -   Using the announcement API, we read several actions, including patch and favorites changes
 -   Fixed several components (oscillator copy/paste, scene copy/paste) which used mouse position improperly to find the source and target
--   Overlay buttons (Tuning, Mod List, MSEG Editor, Formula Editor, etc.) respond properly to Enter, Shift+F10, and so on
+-   Overlay buttons (Tuning, Mod List, MSEG Editor, Formula Editor, etc.) respond properly to <kbd>Enter</kbd>, <kbd>Shift+F10</kbd>, and so on
 -   Step sequencer rotate buttons are now exposed, and order of step and trigger parameters improved
 -   Mod List parameter names and accesibility works well
 -   Discrete parameters represented as menu buttons in the UI are now using the combo box element instead of a slider in screen readers
@@ -135,7 +135,7 @@ We released Surge XT 1.1.0 on August 3, 2022. It adds several big new features, 
 -   Typein for FM3 oscillator's Ratio parameter is correctly read when typing in a modulation amount
 -   Typing an out of range value for a parameter or modulation amount typein will now report the appropriate minimum or maximum value
 -   Audio In sliders that are unused will now appear deactivated (semi-transparent)
--   Ctrl+click on a currently unselected LFO modbutton will bring that modulator to focus in the lower area (same as clicking the orange arrow, but now you have a larger hitzone to do it)
+-   <kbd>Ctrl</kbd> + click on a currently unselected LFO modbutton will bring that modulator to focus in the lower area (same as clicking the orange arrow, but now you have a larger hitzone to do it)
 -   More consistent FX slot mouse gestures:
     -   Double-click on FX slots will now bypass them (previously this was on right-click)
     -   Right-click now pops up the more usefulFX presets menu
@@ -160,7 +160,7 @@ We released Surge XT 1.1.0 on August 3, 2022. It adds several big new features, 
 -   Fixed a bug where the Zoom menu wouldn't allow setting default zoom level, if default zoom level wasn't at all defined
 -   Wavetable oscillator's Morph parameter displayed wrong units in continuous and discrete modes
 -   Mute and Solo buttons no longer overlap, which created uncertainty in which parameter actually gets clicked
--   Pressing the F1 key will now open the relevant part of the manual for currently focused (or hovered) parameter
+-   Pressing the <kbd>F1</kbd> key will now open the relevant part of the manual for currently focused (or hovered) parameter
 -   Added Sustain button to the virtual keyboard
 -   Make PNG loading lazy, which resolved sporadic crashes with skins that use PNGs, like Royal Surge
 -   Improve Alias Harmonics editor mouse handling when mouse cursor is out of editor's bounds

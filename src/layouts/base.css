@@ -3,6 +3,7 @@
 @import "./fonts.css";
 @import "./nav.css" layer(base);
 @import "./transitions.css";
+@import "./platform.css";
 
 @plugin "@tailwindcss/typography";
 
@@ -142,6 +143,27 @@
     article:not(.page-prose) :is(p, li, td, th, blockquote) a {
         text-decoration: underline dotted;
         text-underline-offset: 4px;
+    }
+
+    /* Key caps from rehype-keys.ts, as starlight.css draws them in the manuals.
+       The --sl-* colours do not exist here, so these mix from the text colour,
+       which holds up on every surface and in both themes. */
+    article kbd.keys {
+        white-space: nowrap;
+    }
+
+    article kbd.keys kbd {
+        display: inline-block;
+        min-width: 1.6em;
+        margin-inline: 0.1em;
+        padding: 0.05em 0.4em;
+        border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-bottom-width: 2px;
+        border-radius: 0.3em;
+        background-color: color-mix(in srgb, currentColor 8%, transparent);
+        font-size: 0.875em;
+        line-height: 1.4;
+        text-align: center;
     }
 
     .product-image {

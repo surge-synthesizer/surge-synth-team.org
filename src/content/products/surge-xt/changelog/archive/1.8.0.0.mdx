@@ -63,7 +63,7 @@ The complete changelog is:
 -   New scene modulators: Lowest Key, Highest Key, Latest Key
 -   Drag&Drop
     -   Drag a Macro slot around to reorder it
-    -   Ctrl-drag any modulation source onto a slider in order to open an edit dialog for typing in a modulation amount
+    -   <kbd>Ctrl</kbd> + drag any modulation source onto a slider in order to open an edit dialog for typing in a modulation amount
 -   Added several MIDI controller smoothing modes in the MIDI Settings menu, which
     increase the responsiveness (at cost of smoothness) for MIDI CCs, aftertouch, etc.
 -   MPE Aftertouch and Timbre are now properly smoothed; MPE Pitch Bend has independent
@@ -76,7 +76,7 @@ The complete changelog is:
 
 -   Integrated 59 [Airwindows effects](https://github.com/airwindows/airwindows). Thanks to Airwindows
     for providing high quality open source effects!
--   Effects can be reordered via drag&drop, copied to another slot via Ctrl/Cmd+drag&drop, or replaced via Shift+drag&drop
+-   Effects can be reordered via drag&drop, copied to another slot via <kbd>Ctrl</kbd> + drag&drop, or replaced via <kbd>Shift</kbd> + drag&drop
 -   Phaser effect now has an adjustable number of stages (up to 16), with adjustable spread and distribution of stages (except in legacy setting)
 -   Extended phaser ringout time, allowing for long self-oscillations at high feedback
 -   Vocoder modulator signal can now be chosen between stereo, monosum, left, or right input
@@ -107,8 +107,8 @@ The complete changelog is:
 -   Allow scrubbing (when LFO Rate is deactivated) on step sequencers to trigger envelopes
 -   Waveshaper drive can now be extended to have twice as much gain as before (+/- 48 dB)
 -   Default scene polyphony is now set to 16
--   Solo buttons in the mixer now allow multiple active solos by default (Ctrl/Cmd+click for the old exclusive solo behavior)
--   Mute buttons in the mixer behave the same way as Solo buttons now, with exclusive mute behavior on Ctrl/Cmd+click
+-   Solo buttons in the mixer now allow multiple active solos by default (<kbd>Ctrl</kbd> + click for the old exclusive solo behavior)
+-   Mute buttons in the mixer behave the same way as Solo buttons now, with exclusive mute behavior on <kbd>Ctrl</kbd> + click
 -   Expanded .wt file format to support 16-bit full-range files - this also means compatibility with wavetables from Bitwig Studio's Wavetable device!
 -   "Show Current Tuning Information" now contains interval matrices
 -   Post-amplifier highpass filter can now be deactivated (right-click the HP slider)
@@ -176,8 +176,8 @@ The complete changelog is:
 -   Fixed a VSTGUI bug which caused artificial hover events at zoom levels other than 100% on Windows
 -   Fixed a VSTGUI aliasing problem with modulation assign buttons on Windows
 -   Activated non-integral mode consistently on Linux, improving drawing quality for all assets and working around an inconsistency in VSTGUI
--   Implemented "elastic" slider editing mode - move a slider while holding Alt/Option, and it will snap back to where it was when releasing the mouse button. Useful for quick auditioning of parameter changes without committing them
--   LFO Amplitude now properly quantizes to integer percent units when holding Ctrl/Cmd
+-   Implemented "elastic" slider editing mode - move a slider while holding <kbd>Alt</kbd>, and it will snap back to where it was when releasing the mouse button. Useful for quick auditioning of parameter changes without committing them
+-   LFO Amplitude now properly quantizes to integer percent units when holding <kbd>Ctrl</kbd>
 -   Currently selected modulator is preserved as scenes switch
 -   Completely redesigned the About screen, added more credits and links to relevant places
 -   Version info in About screen can now be copied to system clipboard by clicking on Copy Version Info

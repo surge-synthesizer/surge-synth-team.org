@@ -5,7 +5,8 @@
  * swapRootAttributes() removes every attribute from the document element and
  * then applies the incoming page's, so anything set at runtime is lost at each
  * navigation - no server-rendered page can declare it, because it is read from
- * localStorage. Two values depend on that and were being restored too late:
+ * localStorage or the platform. These depend on that and were being restored
+ * too late or not at all:
  *
  * - scroll-behavior. transitions.css sets `smooth` as the no-JavaScript
  *   fallback and SmoothScroll cancels it with an inline style. With the style
@@ -18,8 +19,14 @@
  *   after-swap listener does not exist at all until a manual has been visited
  *   once. Until then the manual paints expanded and then snaps narrow.
  *
+ * - data-os, which picks the form of a keyboard shortcut (rehype-keys.ts) and
+ *   of a menu label (rehype-oscase.ts) that platform.css shows. The router
+ *   never reruns this script, so without the stamp a Mac reader saw PC
+ *   shortcuts from the second page on. It is detected here, rather than in a
+ *   Starlight component, so a reader arriving on a product page gets it too.
+ *
  * Stamping the new document instead of the current one means the swap copies
- * both across as ordinary attributes, in place before anything paints.
+ * them across as ordinary attributes, in place before anything paints.
  */
 ---
 
@@ -29,6 +36,19 @@
         // The listener belongs to the session and window survives the swap.
         if (window.__sstSwapRootState) return;
         window.__sstSwapRootState = true;
+
+        // iPad reports itself as a Mac, and a hardware keyboard on it is one.
+        // Without platform information the PC shortcut and Title Case label show.
+        let os;
+
+        try {
+            const platform = navigator.userAgentData?.platform ?? navigator.platform ?? "";
+
+            if (/mac|iphone|ipad|ipod/i.test(platform)) os = "mac";
+            else if (/win/i.test(platform)) os = "windows";
+        } catch {}
+
+        if (os) document.documentElement.dataset.os = os;
 
         document.addEventListener("astro:before-swap", (event) => {
             const root = event.newDocument.documentElement;
@@ -43,6 +63,8 @@
                 // same one the stylesheet already assumes.
                 root.dataset.sidebar = "expanded";
             }
+
+            if (os) root.dataset.os = os;
         });
     })();
 </script>
