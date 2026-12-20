@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-20T14:41:14.76667474",
+    "build_time": "2026-12-20T17:05:28.815328802",
     "data": {},
-    "latest_commit": "bafef71",
+    "latest_commit": "41113d0",
     "name": "spectrumworx",
     "project_repo": "https://github.com/surge-synthesizer/SpectrumWorx",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "41113d0",
+            "date": "2026-12-20T11:50:47-05:00",
+            "message": "Move clap-wrapper to the tip of next (#294)"
+        },
         {
             "author": "Paul",
             "commit": "bafef71",
@@ -28,20 +34,14 @@
             "commit": "817ad41",
             "date": "2026-12-10T17:21:38-05:00",
             "message": "Update JUCE to 8.0.18-security and the sst libraries (#290)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "76252ef",
-            "date": "2026-12-09T01:38:08+01:00",
-            "message": "About page links to the website manual and the #introduction invite, and tech doc fixes (#289)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.0-nightly-2026-12-20-bafef71a.zip",
-        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.0-nightly-2026-12-20-bafef71a.dmg",
+        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.0-nightly-2026-12-20-41113d0a.zip",
+        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.0-nightly-2026-12-20-41113d0a.dmg",
         "other": "https://github.com/surge-synthesizer/SpectrumWorx/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-12-20-bafef71a.exe",
-        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-12-20-bafef71a.zip"
+        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-12-20-41113d0a.exe",
+        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.0-nightly-2026-12-20-41113d0a.zip"
     },
     "version": "main"
 }
