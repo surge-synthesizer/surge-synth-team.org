@@ -1,47 +1,47 @@
 {
-    "build_time": "2026-12-16T21:34:28.502868467",
+    "build_time": "2026-12-20T14:52:56.090376076",
     "data": {},
-    "latest_commit": "f43b18b",
+    "latest_commit": "92712ea",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
         {
             "author": "Paul",
-            "commit": "f43b18b",
-            "date": "2026-12-16T11:26:35-05:00",
-            "message": "The Windows standalone opens at the zoom it was left at, and uses its own ASIO backend (#2878)"
+            "commit": "92712ea",
+            "date": "2026-12-20T09:25:17-05:00",
+            "message": "Fix the Windows x64 release build, and build that config on PRs (#2900)"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "6bcf162",
+            "date": "2026-12-19T13:05:05-05:00",
+            "message": "Group envelope, modulator and processor knobs glide like zone ones"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "ba7956d",
+            "date": "2026-12-19T12:56:57-05:00",
+            "message": "Part and bus effect knobs glide rather than step"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "c235a27",
+            "date": "2026-12-19T12:51:39-05:00",
+            "message": "Bus level, pan and send sliders glide rather than step"
         },
         {
             "author": "Paul",
-            "commit": "a2e9d27",
-            "date": "2026-12-15T22:22:03-05:00",
-            "message": "The mouse wheel behaves the same on every platform, and pitch params move a semitone a notch (#2876)"
-        },
-        {
-            "author": "Paul",
-            "commit": "6265525",
-            "date": "2026-12-15T08:15:10-05:00",
-            "message": "The welcome screen reads its text from resources/welcome_screen.md and scrolls (#2875)"
-        },
-        {
-            "author": "Paul",
-            "commit": "a3295d0",
-            "date": "2026-12-14T15:31:59-05:00",
-            "message": "Akai S5000 WAVs and AKP programs import in tune, with key follow and envelope times (#2874)"
-        },
-        {
-            "author": "Paul",
-            "commit": "bc5d0ac",
-            "date": "2026-12-14T13:18:55-05:00",
-            "message": "Add a placeholder accessibility menu for keyboard and screen reader users (#2873)"
+            "commit": "2309a65",
+            "date": "2026-12-19T21:07:55-05:00",
+            "message": "Glide can start from silence, while gated or from release, each set separately (#2897)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-16-f43b18b.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-16-f43b18b.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-20-92712ea.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-20-92712ea.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-16-f43b18b.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-16-f43b18b.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-20-92712ea.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-20-92712ea.zip"
     },
     "version": "main"
 }
