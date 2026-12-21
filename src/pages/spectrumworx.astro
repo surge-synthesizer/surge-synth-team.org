@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import spectrumworx_build_stable from "../content/generated/spectrumworx-build-stable.json" with { type: "json" };
 import spectrumworx_build_nightly from "../content/generated/spectrumworx-build-nightly.json" with { type: "json" };
 import Block from "../components/Block.astro";
 import Cell from "../components/Cell.astro";
@@ -15,6 +16,7 @@ import HeroLight from "../content/products/spectrumworx/images/spectrumworx-ligh
 import Base from "../layouts/Base.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { manualEntry } from "../sidebar";
+import { version } from "../version";
 import spectrumworx_logo from "../content/products/spectrumworx/images/spectrumworx_logo_full.svg";
 
 /*
@@ -112,17 +114,17 @@ const platformLinks = (releases: { win64: string; macos: string; linux64: string
                 </p>
                 <div class="flex flex-wrap items-center gap-3">
                     <DownloadButton
-                        windows={spectrumworx_build_nightly.releases.win64}
-                        mac={spectrumworx_build_nightly.releases.macos}
-                        linux={spectrumworx_build_nightly.releases.linux64}
-                        other={spectrumworx_build_nightly.releases.other}
+                        windows={spectrumworx_build_stable.releases.win64}
+                        mac={spectrumworx_build_stable.releases.macos}
+                        linux={spectrumworx_build_stable.releases.linux64}
+                        other={spectrumworx_build_stable.releases.other}
                         id="spectrumworx-release-link"
                         buttonClass="button button-solid"
                     />
                 </div>
                 <p class="mt-4">
-                    <a href="/spectrumworx/nightly">
-                        Downloads for other platforms and installers
+                    <a href={spectrumworx_build_stable.releases.other}>
+                        All downloads for SpectrumWorx {version(spectrumworx_build_stable.version)}
                     </a>
                 </p>
                 <p><a href={manualEntry("spectrumworx")}>Read the manual</a></p>
@@ -288,6 +290,14 @@ const platformLinks = (releases: { win64: string; macos: string; linux64: string
                 <DownloadMatrix
                     heading="Download SpectrumWorx"
                     channels={[
+                        {
+                            label: `Version ${version(spectrumworx_build_stable.version)}`,
+                            links: platformLinks(spectrumworx_build_stable.releases),
+                            all: {
+                                label: "All available downloads",
+                                href: spectrumworx_build_stable.releases.other,
+                            },
+                        },
                         {
                             label: "Nightly Builds",
                             links: platformLinks(spectrumworx_build_nightly.releases),

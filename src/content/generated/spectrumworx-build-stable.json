@@ -1,0 +1,15 @@
+{
+    "build_time": "2026-12-21T00:41:50.000Z",
+    "data": {},
+    "latest_commit": "41113d0",
+    "name": "spectrumworx",
+    "project_repo": "https://github.com/surge-synthesizer/SpectrumWorx",
+    "releases": {
+        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/v3.0.0/spectrumworx-Linux-3.0.0.deb",
+        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/v3.0.0/spectrumworx-macOS-3.0.0.dmg",
+        "other": "https://github.com/surge-synthesizer/SpectrumWorx/releases/tag/v3.0.0",
+        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/v3.0.0/spectrumworx-Windows-3.0.0.exe",
+        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/v3.0.0/spectrumworx-Windows-3.0.0.zip"
+    },
+    "version": "v3.0.0"
+}
