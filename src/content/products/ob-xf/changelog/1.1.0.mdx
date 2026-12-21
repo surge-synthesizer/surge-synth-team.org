@@ -38,6 +38,16 @@ and a rewritten voice engine which processes four voices at a time.
 - The voice counter now resets when polyphony changes
 - Fixed a crash when stealing voices in HIGHEST mode with all voices at or above MIDI note 120
 
+## Performance
+
+- The DSP engine now renders in blocks instead of one sample at a time
+- Voice control, envelopes, oscillators and filter are now processed four voices at a time via SIMD
+- The BLEP and BLAMP tables were transposed to a row-major layout so lookups read contiguously
+- Oscillator and noise color paths are now unbranched
+- Smoothers now run from precomputed coefficients
+- Entering MIDI learn mode no longer rescans all 128 CCs for every learnable widget
+- The all-voices-silent check is now cached rather than recomputed per sample
+
 ## Patch Management
 
 - Clicking the RAND button now mutates the current patch instead of randomizing all parameters.
@@ -51,7 +61,7 @@ and a rewritten voice engine which processes four voices at a time.
 - Right-clicking the patch name now opens the Patch Browser
 
 ## Content
-- Added factory patches (including a full 128 patch General MIDI bank by Alexey Zhehanov!)
+- Added factory patches (including a full 128 patch General MIDI bank by Aleksey Zhehanov!)
 - Minor updates to several existing patches
 - Removed a duplicate Accordion 1 patch
 
@@ -88,16 +98,6 @@ and a rewritten voice engine which processes four voices at a time.
 - Host-side context menus are disabled in DaVinci Resolve and in hosts JUCE cannot identify
 - Fixed dropdown list values not round-tripping through host-side context menus
 - Fixed parameter updates being dropped when initializing a patch, which could leave a parameter (say, a long envelope attack) at its previous value
-
-## Performance
-
-- The DSP engine now renders in blocks instead of one sample at a time
-- Voice control, envelopes, oscillators and filter are now processed four voices at a time via SIMD
-- The BLEP and BLAMP tables were transposed to a row-major layout so lookups read contiguously
-- Oscillator and noise color paths are now unbranched
-- Smoothers now run from precomputed coefficients
-- Entering MIDI learn mode no longer rescans all 128 CCs for every learnable widget
-- The all-voices-silent check is now cached rather than recomputed per sample
 
 ## Stability
 
