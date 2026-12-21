@@ -334,10 +334,10 @@ library - and those sort to the top as the newest release. Add a repo there
 when it becomes something people download.
 
 `STABLE_RELEASE_SOURCE` handles products whose stable releases are cut in a
-different repo from the one they are developed in. Surge XT is the only one
-today: nightlies come from `surge`, but tagged releases live in `releases-xt`,
-so without the mapping Surge would show no version at all. The row keeps the
-product's name, links to the source repo, and says "via releases-xt".
+different repo from the one they are developed in. None does today: Surge XT
+tagged its releases in `releases-xt` up to 1.3.4, and from 1.4.0 tags them in
+`surge` itself. A mapped row keeps the product's name, links to the source
+repo, and says "via <source>".
 
 Nightly rows use the release's `updatedAt`, not `publishedAt`. A nightly keeps
 one tag and is re-uploaded in place, so `publishedAt` is when the tag was first

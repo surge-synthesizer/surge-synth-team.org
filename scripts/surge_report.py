@@ -223,12 +223,8 @@ RELEASE_PRODUCTS = [
     "tuning-note-claps",
 ]
 
-# Products whose stable releases are cut somewhere other than the repo they are
-# developed in. Surge XT builds nightlies in surge/ but tags stable in
-# releases-xt/, so without this it would show no stable version at all.
-STABLE_RELEASE_SOURCE = {
-    "surge": "releases-xt",
-}
+# products whose stable releases are tagged in a different repo
+STABLE_RELEASE_SOURCE: dict[str, str] = {}
 NIGHTLY_RE = re.compile(r"nightly", re.I)
 DORMANT_DAYS = 365
 
@@ -301,8 +297,6 @@ def collect_releases(org, public_only, now, verbose=True):
                 "age_days": (now.date() - when.date()).days,
             })
 
-        # Surge XT builds nightlies in surge/ but cuts stable releases in
-        # releases-xt/, so the stable row has to come from a different repo.
         source = STABLE_RELEASE_SOURCE.get(name, name)
         src_repo, src_rels = usable_releases(source)
         if src_repo is None:
