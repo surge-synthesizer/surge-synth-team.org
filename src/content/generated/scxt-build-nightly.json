@@ -1,10 +1,22 @@
 {
-    "build_time": "2026-12-21T01:07:51.051271032",
+    "build_time": "2026-12-21T04:12:56.005375988",
     "data": {},
-    "latest_commit": "42b9c62",
+    "latest_commit": "44745d0",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul Walker",
+            "commit": "44745d0",
+            "date": "2026-12-20T21:57:27-05:00",
+            "message": "Restart Sample and Restart Loop voice mod targets"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "0ce38e1",
+            "date": "2026-12-20T21:54:30-05:00",
+            "message": "Trigger and gate mod targets ignore depth"
+        },
         {
             "author": "Paul",
             "commit": "42b9c62",
@@ -22,26 +34,14 @@
             "commit": "c8ed587",
             "date": "2026-12-20T15:34:07-05:00",
             "message": "Zoom drags no longer pan the view, and a slow mac wheel notch always acts (#2906)"
-        },
-        {
-            "author": "Paul",
-            "commit": "f25e2f5",
-            "date": "2026-12-20T11:16:22-05:00",
-            "message": "AIFF loop markers by id, and AIFC with uncompressed audio (#2905)"
-        },
-        {
-            "author": "Paul",
-            "commit": "b66f914",
-            "date": "2026-12-20T10:42:01-05:00",
-            "message": "Samples with metadata past their audio load clamped rather than crash (#2902)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-21-42b9c62.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-21-42b9c62.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-21-44745d0.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-21-44745d0.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-21-42b9c62.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-21-42b9c62.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-21-44745d0.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-21-44745d0.zip"
     },
     "version": "main"
 }
