@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-21T04:33:37.910617894",
+    "build_time": "2026-12-21T21:25:11.455311433",
     "data": {},
-    "latest_commit": "e1b8137",
+    "latest_commit": "a7e4485",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "a7e4485",
+            "date": "2026-12-21T15:48:56-05:00",
+            "message": "Start with a temporary user folder when there is no home directory (#2912)"
+        },
         {
             "author": "Paul",
             "commit": "e1b8137",
@@ -28,20 +34,14 @@
             "commit": "42b9c62",
             "date": "2026-12-20T19:42:58-05:00",
             "message": "Quiet the CI compiler warnings (#2907)"
-        },
-        {
-            "author": "Paul",
-            "commit": "67cccd8",
-            "date": "2026-12-20T16:44:07-05:00",
-            "message": "The graphic and parametric EQs cost less per voice (#2908)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-21-e1b8137.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-21-e1b8137.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-21-a7e4485.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-21-a7e4485.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-21-e1b8137.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-21-e1b8137.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-21-a7e4485.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-21-a7e4485.zip"
     },
     "version": "main"
 }
