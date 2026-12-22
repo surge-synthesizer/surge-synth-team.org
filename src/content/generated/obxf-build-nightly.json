@@ -1,10 +1,22 @@
 {
-    "build_time": "2026-12-15T16:03:09.03858899",
+    "build_time": "2026-12-22T02:25:35.679335667",
     "data": {},
-    "latest_commit": "3d8505d",
+    "latest_commit": "e524e5e",
     "name": "ob-xf",
     "project_repo": "https://github.com/surge-synthesizer/OB-Xf",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "e524e5e",
+            "date": "2026-12-21T15:48:27-05:00",
+            "message": "Use a temporary user folder when there is no home directory (#764)"
+        },
+        {
+            "author": "EvilDragon",
+            "commit": "dbce2e0",
+            "date": "2026-12-15T16:43:31+01:00",
+            "message": "Don't crash or hang mutating with few or no patches installed (#758)"
+        },
         {
             "author": "Paul",
             "commit": "3d8505d",
@@ -22,26 +34,14 @@
             "commit": "b4a19de",
             "date": "2026-12-15T15:19:27+01:00",
             "message": "Make pan menu actions and Randomize Patch single undo steps (#757)"
-        },
-        {
-            "author": "Paul",
-            "commit": "6c1d73f",
-            "date": "2026-12-10T16:41:46-05:00",
-            "message": "Update JUCE to surge-8.0.18-security and the sst libraries (#756)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "2692126",
-            "date": "2026-12-09T01:26:14+01:00",
-            "message": "Point the About screen's Discord link at the #introduction invite (#755)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-15-3d8505d.deb",
-        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-15-3d8505d.dmg",
+        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-22-e524e5e.deb",
+        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-22-e524e5e.dmg",
         "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-15-3d8505d.exe",
-        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-15-3d8505d.zip"
+        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-22-e524e5e.exe",
+        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-22-e524e5e.zip"
     },
     "version": "main"
 }
