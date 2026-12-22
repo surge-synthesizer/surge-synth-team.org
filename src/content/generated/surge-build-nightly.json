@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-22T14:22:11.665331652",
+    "build_time": "2026-12-22T15:34:11.683651671",
     "data": {},
-    "latest_commit": "e5fa917",
+    "latest_commit": "a530cf1",
     "name": "surge-xt",
     "project_repo": "https://github.com/surge-synthesizer/surge",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "a530cf1",
+            "date": "2026-12-22T09:38:26-05:00",
+            "message": "Depend on libasound2t64 or libasound2 in the Linux deb (#8695)"
+        },
         {
             "author": "EvilDragon",
             "commit": "e5fa917",
@@ -28,19 +34,13 @@
             "commit": "93d4e2b",
             "date": "2026-12-16T13:36:11-05:00",
             "message": "[A11y] Add MIDI learn empty keybind and screen reader announcements (#8687)"
-        },
-        {
-            "author": "Brandon Cross",
-            "commit": "d7af439",
-            "date": "2026-12-15T12:59:36-05:00",
-            "message": "[A11y] Improve keyboard manager for screen reader users (#8688)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-22-e5fa917.deb",
-        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-22-e5fa917.dmg",
-        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-22-e5fa917-setup.exe",
-        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-22-e5fa917-pluginsonly.zip"
+        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-22-a530cf1.deb",
+        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-22-a530cf1.dmg",
+        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-22-a530cf1-setup.exe",
+        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-22-a530cf1-pluginsonly.zip"
     },
-    "version": "NIGHTLY-2026-12-22-e5fa917"
+    "version": "NIGHTLY-2026-12-22-a530cf1"
 }
