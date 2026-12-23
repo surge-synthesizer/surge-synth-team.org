@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-23T03:42:12.216332197",
+    "build_time": "2026-12-23T16:56:20.435980419",
     "data": {},
-    "latest_commit": "f1b2da9",
+    "latest_commit": "99b9d86",
     "name": "surge-xt",
     "project_repo": "https://github.com/surge-synthesizer/surge",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "99b9d86",
+            "date": "2026-12-23T10:57:39-05:00",
+            "message": "Sign the Windows nightly and release builds (#8698)"
+        },
         {
             "author": "Paul",
             "commit": "f1b2da9",
@@ -28,19 +34,13 @@
             "commit": "e5fa917",
             "date": "2026-12-22T14:31:02+01:00",
             "message": "Fix malformed .fxpresets (#8694)"
-        },
-        {
-            "author": "Paul",
-            "commit": "8aa5aa5",
-            "date": "2026-12-21T15:03:17-05:00",
-            "message": "Start with user data in a temp folder when there is no home directory (#8691)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-23-f1b2da9.deb",
-        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-23-f1b2da9.dmg",
-        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-23-f1b2da9-setup.exe",
-        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-23-f1b2da9-pluginsonly.zip"
+        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-23-99b9d86.deb",
+        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-23-99b9d86.dmg",
+        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-23-99b9d86-setup.exe",
+        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-23-99b9d86-pluginsonly.zip"
     },
-    "version": "NIGHTLY-2026-12-23-f1b2da9"
+    "version": "NIGHTLY-2026-12-23-99b9d86"
 }
