@@ -1,10 +1,28 @@
 {
-    "build_time": "2026-12-21T21:25:11.455311433",
+    "build_time": "2026-12-23T14:19:43.820583801",
     "data": {},
-    "latest_commit": "a7e4485",
+    "latest_commit": "f7a4700",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "f7a4700",
+            "date": "2026-12-23T08:50:46-05:00",
+            "message": "Sign the Windows plugins and installer in nightlies and releases (#2915)"
+        },
+        {
+            "author": "Paul",
+            "commit": "df10e14",
+            "date": "2026-12-22T10:22:59-05:00",
+            "message": "Build with static libraries even if BUILD_SHARED_LIBS is ON (#2914)"
+        },
+        {
+            "author": "Paul",
+            "commit": "1385c62",
+            "date": "2026-12-22T09:39:12-05:00",
+            "message": "Depend on libasound2t64 or libasound2 in the Linux deb (#2913)"
+        },
         {
             "author": "Paul",
             "commit": "a7e4485",
@@ -16,32 +34,14 @@
             "commit": "e1b8137",
             "date": "2026-12-20T23:07:32-05:00",
             "message": "Mod matrix targets no longer stay grayed after a selection or processor change (#2910)"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "44745d0",
-            "date": "2026-12-20T21:57:27-05:00",
-            "message": "Restart Sample and Restart Loop voice mod targets"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "0ce38e1",
-            "date": "2026-12-20T21:54:30-05:00",
-            "message": "Trigger and gate mod targets ignore depth"
-        },
-        {
-            "author": "Paul",
-            "commit": "42b9c62",
-            "date": "2026-12-20T19:42:58-05:00",
-            "message": "Quiet the CI compiler warnings (#2907)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-21-a7e4485.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-21-a7e4485.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-23-f7a4700.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-23-f7a4700.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-21-a7e4485.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-21-a7e4485.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-23-f7a4700.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-23-f7a4700.zip"
     },
     "version": "main"
 }
