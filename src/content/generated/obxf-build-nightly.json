@@ -1,10 +1,22 @@
 {
-    "build_time": "2026-12-22T22:48:37.640717622",
+    "build_time": "2026-12-23T01:58:04.447084433",
     "data": {},
-    "latest_commit": "b950ba0",
+    "latest_commit": "680b4d1",
     "name": "ob-xf",
     "project_repo": "https://github.com/surge-synthesizer/OB-Xf",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "680b4d1",
+            "date": "2026-12-22T19:26:39-05:00",
+            "message": "Fix races between patch loads, the MPE matrix and the audio thread (#774)"
+        },
+        {
+            "author": "Paul",
+            "commit": "4c57077",
+            "date": "2026-12-22T18:52:00-05:00",
+            "message": "Keep edits made while audio isn't running when saving (#773)"
+        },
         {
             "author": "EvilDragon",
             "commit": "b950ba0",
@@ -22,26 +34,14 @@
             "commit": "541187c",
             "date": "2026-12-22T10:23:28-05:00",
             "message": "Always link our bundled libraries statically (#771)"
-        },
-        {
-            "author": "Paul",
-            "commit": "6dbd004",
-            "date": "2026-12-22T09:37:49-05:00",
-            "message": "Depend on libasound2t64 or libasound2 in the Linux deb (#770)"
-        },
-        {
-            "author": "Paul",
-            "commit": "e524e5e",
-            "date": "2026-12-21T15:48:27-05:00",
-            "message": "Use a temporary user folder when there is no home directory (#764)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-22-b950ba0.deb",
-        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-22-b950ba0.dmg",
+        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-23-680b4d1.deb",
+        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-23-680b4d1.dmg",
         "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-22-b950ba0.exe",
-        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-22-b950ba0.zip"
+        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-23-680b4d1.exe",
+        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-23-680b4d1.zip"
     },
     "version": "main"
 }
