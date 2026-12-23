@@ -7,15 +7,18 @@ sidebar:
 date: 2026-12-23
 ---
 
+Just in time for Christmas, 1.1.1 resolves a few issues which cropped up out in the wild. Happy holidays from Surge Synth Team!
+
 # Major Bug Fixes
 
-- Fix a race condition where the default preset setting could override the state from the DAW in some DAWs (notably Cubase and FL)
-- Along with that, fix up a few smaller issues when audio thread wasn't running or raced with main thread updates
+- Fixed a race condition where the default preset setting could override the stored state in some DAWs (notably Cubase and FL Studio)
+- Fixed a few related smaller issues when audio thread wasn't running or raced with main thread updates
 
 # Infrastructure
 
-- Sign on Windows, ready for wider Win11 Smart App Control rollouts
-- Start in Unix environments which dont have `${HOME}` set
-- Provide a linux script packaged with the zip to install in `~` vs `/`
-- Install more defensively on misconfigured linux environments
-- Link statically on Linux, no matter what a packager asks us to do
+- Signed binaries on Windows, ready for wider Windows 11 Smart App Control rollouts
+- OB-Xf can now load in Unix environments which don't have `${HOME}` set
+- OB-Xf now installs more defensively on misconfigured Linux environments
+- Statically link on Linux, no matter what a packager asks us to do
+- Added a Linux script packaged with the ZIP to install in `~` vs `/`
+
