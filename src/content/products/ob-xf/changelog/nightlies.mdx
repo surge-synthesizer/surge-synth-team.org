@@ -1,9 +1,22 @@
 ---
 title: OB-Xf Nightly Changelog
-version: "1.1.x"
+version: "1.1.1"
 sidebar:
     hidden: true
-    label: 1.1.x - Unreleased
+    label: 1.1.1
     order: 94
 nightly: true
 ---
+
+# Major Bug Fixes
+
+- Fix a race condition where the default preset setting could override the state from the DAW in some DAWs (notably Cubase and FL)
+- Along with that, fix up a few smaller issues when audio thread wasn't running or raced with main thread updates
+
+# Infrastructure
+
+- Sign on Windows, ready for wider Win11 Smart App Control rollouts
+- Start in Unix environments which dont have `${HOME}` set
+- Provide a linux script packaged with the zip to install in `~` vs `/`
+- Install more defensively on misconfigured linux environments
+- Link statically on Linux, no matter what a packager asks us to do
