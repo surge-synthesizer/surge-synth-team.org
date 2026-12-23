@@ -1,23 +1,23 @@
 {
-    "build_time": "2026-12-21T00:35:16.289316273",
+    "build_time": "2026-12-23T16:27:48.763268744",
     "data": {},
-    "latest_commit": "dbce2e0",
+    "latest_commit": "eb037a7",
     "name": "ob-xf",
     "project_repo": "https://github.com/surge-synthesizer/OB-Xf",
     "recent_commits": [
         {
-            "author": "EvilDragon",
-            "commit": "dbce2e0",
-            "date": "2026-12-15T16:43:31+01:00",
-            "message": "Don't crash or hang mutating with few or no patches installed (#758)"
+            "author": "Paul Walker",
+            "commit": "eb037a7",
+            "date": "2026-12-23T11:03:53-05:00",
+            "message": "Move CMakeLists.txt version to 1.1.1"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.0/ob-xf-Linux-v1.1.0.deb",
-        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.0/ob-xf-macOS-v1.1.0.dmg",
-        "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/v1.1.0",
-        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.0/ob-xf-Windows-v1.1.0.exe",
-        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.0/ob-xf-Windows-v1.1.0.zip"
+        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.1/ob-xf-Linux-v1.1.1.deb",
+        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.1/ob-xf-macOS-v1.1.1.dmg",
+        "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/v1.1.1",
+        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.1/ob-xf-Windows-v1.1.1.exe",
+        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.1/ob-xf-Windows-v1.1.1.zip"
     },
-    "version": "v1.1.0"
+    "version": "v1.1.1"
 }
