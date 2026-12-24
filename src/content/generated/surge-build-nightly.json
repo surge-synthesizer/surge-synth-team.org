@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-23T16:56:20.435980419",
+    "build_time": "2026-12-24T15:07:07.177827164",
     "data": {},
-    "latest_commit": "99b9d86",
+    "latest_commit": "d6ee07b",
     "name": "surge-xt",
     "project_repo": "https://github.com/surge-synthesizer/surge",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "d6ee07b",
+            "date": "2026-12-24T09:23:14-05:00",
+            "message": "Fix the CLAP editor being scaled twice on Windows HiDPI displays (#8700)"
+        },
         {
             "author": "Paul",
             "commit": "99b9d86",
@@ -28,19 +34,13 @@
             "commit": "a530cf1",
             "date": "2026-12-22T09:38:26-05:00",
             "message": "Depend on libasound2t64 or libasound2 in the Linux deb (#8695)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "e5fa917",
-            "date": "2026-12-22T14:31:02+01:00",
-            "message": "Fix malformed .fxpresets (#8694)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-23-99b9d86.deb",
-        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-23-99b9d86.dmg",
-        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-23-99b9d86-setup.exe",
-        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-23-99b9d86-pluginsonly.zip"
+        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-24-d6ee07b.deb",
+        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-24-d6ee07b.dmg",
+        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-24-d6ee07b-setup.exe",
+        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-24-d6ee07b-pluginsonly.zip"
     },
-    "version": "NIGHTLY-2026-12-23-99b9d86"
+    "version": "NIGHTLY-2026-12-24-d6ee07b"
 }
