@@ -1,10 +1,28 @@
 {
-    "build_time": "2026-12-23T01:58:04.447084433",
+    "build_time": "2026-12-24T14:43:38.837418821",
     "data": {},
-    "latest_commit": "680b4d1",
+    "latest_commit": "cd57684",
     "name": "ob-xf",
     "project_repo": "https://github.com/surge-synthesizer/OB-Xf",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "cd57684",
+            "date": "2026-12-24T09:22:53-05:00",
+            "message": "Fix the CLAP editor being scaled twice on Windows HiDPI displays (#776)"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "eb037a7",
+            "date": "2026-12-23T11:03:53-05:00",
+            "message": "Move CMakeLists.txt version to 1.1.1"
+        },
+        {
+            "author": "Paul",
+            "commit": "5ebb614",
+            "date": "2026-12-23T09:41:03-05:00",
+            "message": "Sign the Windows plugins and installers (#775)"
+        },
         {
             "author": "Paul",
             "commit": "680b4d1",
@@ -16,32 +34,14 @@
             "commit": "4c57077",
             "date": "2026-12-22T18:52:00-05:00",
             "message": "Keep edits made while audio isn't running when saving (#773)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "b950ba0",
-            "date": "2026-12-22T22:53:15+01:00",
-            "message": "Restore the project's patch in VST3 hosts that load state before playing (#766)"
-        },
-        {
-            "author": "Paul",
-            "commit": "d7b28e5",
-            "date": "2026-12-22T15:51:02-05:00",
-            "message": "Add a home directory install script to the Linux zip (#772)"
-        },
-        {
-            "author": "Paul",
-            "commit": "541187c",
-            "date": "2026-12-22T10:23:28-05:00",
-            "message": "Always link our bundled libraries statically (#771)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-23-680b4d1.deb",
-        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-23-680b4d1.dmg",
+        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-24-cd57684.deb",
+        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-24-cd57684.dmg",
         "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-23-680b4d1.exe",
-        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-23-680b4d1.zip"
+        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-24-cd57684.exe",
+        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-24-cd57684.zip"
     },
     "version": "main"
 }
