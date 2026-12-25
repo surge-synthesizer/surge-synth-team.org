@@ -1,9 +1,20 @@
 ---
 title: Surge XT Nightly Changelog
-version: "1.4.x"
+version: "1.4.1"
 sidebar:
     hidden: true
-    label: 1.4.x - Unreleased
+    label: 1.4.1
     order: 85
 nightly: true
 ---
+
+1.4.1 fixes a few small bugs found early in the cycle
+
+- CLAP in windows HDPI sized incorrectly due to a version mismatch between libraries which arose in a late-in-cycle security patch
+- We begun signing binaries on Windows - this is our first Surge release signed with Azure
+- Fix a collection of infrastructure issues
+   - Start on linux systems without `${HOME}`
+   - Fix a `.deb` dependency which could trip up badly misconfigured linux devices
+   - Force a static build of dependencies in case packagers tried to override
+   - Fix a URL typo in the installer script for windows
+   - Correct a problem in the versioned-release website update scripts
