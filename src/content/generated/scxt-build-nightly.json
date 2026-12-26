@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-25T02:57:16.761436744",
+    "build_time": "2026-12-26T13:11:02.052662037",
     "data": {},
-    "latest_commit": "bcc6f75",
+    "latest_commit": "508b8eb",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "508b8eb",
+            "date": "2026-12-26T07:40:13-05:00",
+            "message": "Fix a crash restoring sessions which use a .multisample (#2918)"
+        },
         {
             "author": "Paul",
             "commit": "bcc6f75",
@@ -28,20 +34,14 @@
             "commit": "1385c62",
             "date": "2026-12-22T09:39:12-05:00",
             "message": "Depend on libasound2t64 or libasound2 in the Linux deb (#2913)"
-        },
-        {
-            "author": "Paul",
-            "commit": "a7e4485",
-            "date": "2026-12-21T15:48:56-05:00",
-            "message": "Start with a temporary user folder when there is no home directory (#2912)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-25-bcc6f75.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-25-bcc6f75.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-26-508b8eb.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-26-508b8eb.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-25-bcc6f75.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-25-bcc6f75.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-26-508b8eb.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-26-508b8eb.zip"
     },
     "version": "main"
 }
