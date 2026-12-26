@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-26T22:47:26.525246511",
+    "build_time": "2026-12-26T23:31:52.342912326",
     "data": {},
-    "latest_commit": "3af28e4",
+    "latest_commit": "7400dca",
     "name": "surge-xt",
     "project_repo": "https://github.com/surge-synthesizer/surge",
     "recent_commits": [
+        {
+            "author": "EvilDragon",
+            "commit": "7400dca",
+            "date": "2026-12-26T23:43:39+01:00",
+            "message": "Fix Neuron LFO regressions from the 1.4 cycle (#8713)"
+        },
         {
             "author": "Joseph Turian",
             "commit": "3af28e4",
@@ -28,19 +34,13 @@
             "commit": "da642a9",
             "date": "2026-12-26T04:37:44+05:30",
             "message": "Release the old oscillator when switching types (#8699)"
-        },
-        {
-            "author": "Andreya-Autumn",
-            "commit": "680f2b8",
-            "date": "2026-12-25T23:26:59+01:00",
-            "message": "move templates to new noise (#8703)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-26-3af28e4.deb",
-        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-26-3af28e4.dmg",
-        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-26-3af28e4-setup.exe",
-        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-26-3af28e4-pluginsonly.zip"
+        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-26-7400dca.deb",
+        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-26-7400dca.dmg",
+        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-26-7400dca-setup.exe",
+        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-26-7400dca-pluginsonly.zip"
     },
-    "version": "NIGHTLY-2026-12-26-3af28e4"
+    "version": "NIGHTLY-2026-12-26-7400dca"
 }
