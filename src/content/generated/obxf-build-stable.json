@@ -1,23 +1,23 @@
 {
-    "build_time": "2026-12-23T16:27:48.763268744",
+    "build_time": "2026-12-26T12:13:47.936227919",
     "data": {},
-    "latest_commit": "eb037a7",
+    "latest_commit": "cce070f",
     "name": "ob-xf",
     "project_repo": "https://github.com/surge-synthesizer/OB-Xf",
     "recent_commits": [
         {
             "author": "Paul Walker",
-            "commit": "eb037a7",
-            "date": "2026-12-23T11:03:53-05:00",
-            "message": "Move CMakeLists.txt version to 1.1.1"
+            "commit": "cce070f",
+            "date": "2026-12-25T07:26:57-05:00",
+            "message": "Move CMakeLists version to 1.1.2 ahead of point release"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.1/ob-xf-Linux-v1.1.1.deb",
-        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.1/ob-xf-macOS-v1.1.1.dmg",
-        "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/v1.1.1",
-        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.1/ob-xf-Windows-v1.1.1.exe",
-        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.1/ob-xf-Windows-v1.1.1.zip"
+        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.2/ob-xf-Linux-v1.1.2.deb",
+        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.2/ob-xf-macOS-v1.1.2.dmg",
+        "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/v1.1.2",
+        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.2/ob-xf-Windows-v1.1.2.exe",
+        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.2/ob-xf-Windows-v1.1.2.zip"
     },
-    "version": "v1.1.1"
+    "version": "v1.1.2"
 }
