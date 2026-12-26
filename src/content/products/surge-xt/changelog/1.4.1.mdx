@@ -7,26 +7,23 @@ sidebar:
 date: 2026-12-26
 ---
 
-1.4.1 fixes a few small bugs found early in the cycle
+1.4.1 fixes a few small bugs found early in the release cycle. 
 
 # Bug Fixes
 
-- CLAP in windows HDPI sized incorrectly due to a version mismatch between libraries which arose in a late-in-cycle security patch
-- Avoid a memory leak when switching oscillator types on running voices
-- Avoid an race/crash which could occur when duplicating the FX unit
-- Don't clear the patch dirty flag when cancelling a save
+- Fixed CLAP running on Windows with HiDPI monitor and OS scaling beyond 100% being sized incorrectly due to a version mismatch between libraries
+- Fixed a memory leak when switching oscillator types on running voices
+- Fixed a race condition which could occur when duplicating the FX plugin in a host
+- Fixed patch dirty flag being raised when cancelling a patch save
 
 # Content
 
-- Move the init templates to use the new tilt noise
-- Fix a few fx malformed presets
+- Updates the Init templates to use the tilt noise mode
+- Fixed a few malformed FX preset files
 
 # Infrastructure 
 
-- We begun signing binaries on Windows - this is our first Surge release signed with Azure
-- Fix a collection of infrastructure issues
-   - Start on linux systems without `${HOME}`
-   - Fix a `.deb` dependency which could trip up badly misconfigured linux devices
-   - Force a static build of dependencies in case packagers tried to override
-   - Fix a URL typo in the installer script for windows
-   - Correct a problem in the versioned-release website update scripts
+- This is our first Surge XT release that has Windows binaries signed with Azure!  - Linux systems without a  `${HOME}` folder won't crash Surge XT on startup anymore 
+- Fixed a `.deb` dependency which could trip up badly misconfigured Linux devices
+- Forced a static build of dependencies in case packagers tried to override our Cmake flags
+- Fixed a URL typo in the Windows installer script
