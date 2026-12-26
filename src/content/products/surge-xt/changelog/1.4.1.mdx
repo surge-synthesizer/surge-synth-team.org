@@ -1,0 +1,32 @@
+---
+title: Surge XT 1.4.1
+version: "1.4.1"
+sidebar:
+    label: 1.4.1 - Dec 26, 2026
+    order: 85
+date: 2026-12-26
+---
+
+1.4.1 fixes a few small bugs found early in the cycle
+
+# Bug Fixes
+
+- CLAP in windows HDPI sized incorrectly due to a version mismatch between libraries which arose in a late-in-cycle security patch
+- Avoid a memory leak when switching oscillator types on running voices
+- Avoid an race/crash which could occur when duplicating the FX unit
+- Don't clear the patch dirty flag when cancelling a save
+
+# Content
+
+- Move the init templates to use the new tilt noise
+- Fix a few fx malformed presets
+
+# Infrastructure 
+
+- We begun signing binaries on Windows - this is our first Surge release signed with Azure
+- Fix a collection of infrastructure issues
+   - Start on linux systems without `${HOME}`
+   - Fix a `.deb` dependency which could trip up badly misconfigured linux devices
+   - Force a static build of dependencies in case packagers tried to override
+   - Fix a URL typo in the installer script for windows
+   - Correct a problem in the versioned-release website update scripts
