@@ -1,10 +1,28 @@
 {
-    "build_time": "2026-12-26T13:11:02.052662037",
+    "build_time": "2026-12-26T17:52:54.149574128",
     "data": {},
-    "latest_commit": "508b8eb",
+    "latest_commit": "c0bf018",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul Walker",
+            "commit": "c0bf018",
+            "date": "2026-12-26T11:27:19-05:00",
+            "message": "Pull basic-blocks for a top of range fix in twoToThe"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "1268bf1",
+            "date": "2026-12-26T11:04:09-05:00",
+            "message": "Damaged SF2, GIG, EXS and AKP files load what they can or fail"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "70d7307",
+            "date": "2026-12-26T11:04:08-05:00",
+            "message": "Sample loaders refuse lengths they can't hold"
+        },
         {
             "author": "Paul",
             "commit": "508b8eb",
@@ -16,32 +34,14 @@
             "commit": "bcc6f75",
             "date": "2026-12-24T21:24:09-05:00",
             "message": "Clear the root key highlight when no zone is selected (#2917)"
-        },
-        {
-            "author": "Paul",
-            "commit": "f7a4700",
-            "date": "2026-12-23T08:50:46-05:00",
-            "message": "Sign the Windows plugins and installer in nightlies and releases (#2915)"
-        },
-        {
-            "author": "Paul",
-            "commit": "df10e14",
-            "date": "2026-12-22T10:22:59-05:00",
-            "message": "Build with static libraries even if BUILD_SHARED_LIBS is ON (#2914)"
-        },
-        {
-            "author": "Paul",
-            "commit": "1385c62",
-            "date": "2026-12-22T09:39:12-05:00",
-            "message": "Depend on libasound2t64 or libasound2 in the Linux deb (#2913)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-26-508b8eb.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-26-508b8eb.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2026-12-26-c0bf018.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2026-12-26-c0bf018.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-26-508b8eb.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-26-508b8eb.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-26-c0bf018.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2026-12-26-c0bf018.zip"
     },
     "version": "main"
 }
