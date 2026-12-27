@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-27T18:31:46.541306525",
+    "build_time": "2026-12-27T22:19:51.973991953",
     "data": {},
-    "latest_commit": "62436a1",
+    "latest_commit": "bde9702",
     "name": "surge-xt",
     "project_repo": "https://github.com/surge-synthesizer/surge",
     "recent_commits": [
+        {
+            "author": "EvilDragon",
+            "commit": "bde9702",
+            "date": "2026-12-27T22:27:53+01:00",
+            "message": "Restore Phaser's stereo spread from before 1.4 (#8717)"
+        },
         {
             "author": "Paul",
             "commit": "62436a1",
@@ -28,19 +34,13 @@
             "commit": "3af28e4",
             "date": "2026-12-26T16:56:03-05:00",
             "message": "Vocoder and Audio Input no longer play leftover memory in Surge XT Effects (#8709)"
-        },
-        {
-            "author": "Paul",
-            "commit": "0e34802",
-            "date": "2026-12-25T18:49:38-05:00",
-            "message": "Fix a crash when Surge XT Effects is created off the main thread (#8705)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-27-62436a1.deb",
-        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-27-62436a1.dmg",
-        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-27-62436a1-setup.exe",
-        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-27-62436a1-pluginsonly.zip"
+        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-27-bde9702.deb",
+        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-27-bde9702.dmg",
+        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-27-bde9702-setup.exe",
+        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-27-bde9702-pluginsonly.zip"
     },
-    "version": "NIGHTLY-2026-12-27-62436a1"
+    "version": "NIGHTLY-2026-12-27-bde9702"
 }
