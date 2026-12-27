@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-25T13:08:21.522101508",
+    "build_time": "2026-12-27T15:26:41.364201344",
     "data": {},
-    "latest_commit": "cce070f",
+    "latest_commit": "d82d542",
     "name": "ob-xf",
     "project_repo": "https://github.com/surge-synthesizer/OB-Xf",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "d82d542",
+            "date": "2026-12-27T10:10:54-05:00",
+            "message": "Stop Linux builds breaking x87 maths in other plugins (#778)"
+        },
         {
             "author": "Paul Walker",
             "commit": "cce070f",
@@ -28,20 +34,14 @@
             "commit": "5ebb614",
             "date": "2026-12-23T09:41:03-05:00",
             "message": "Sign the Windows plugins and installers (#775)"
-        },
-        {
-            "author": "Paul",
-            "commit": "680b4d1",
-            "date": "2026-12-22T19:26:39-05:00",
-            "message": "Fix races between patch loads, the MPE matrix and the audio thread (#774)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-25-cce070f.deb",
-        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-25-cce070f.dmg",
+        "linux64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Linux-2026-12-27-d82d542.deb",
+        "macos": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-macOS-2026-12-27-d82d542.dmg",
         "other": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-25-cce070f.exe",
-        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-25-cce070f.zip"
+        "win64": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-27-d82d542.exe",
+        "win64zip": "https://github.com/surge-synthesizer/OB-Xf/releases/download/Nightly/ob-xf-Windows-2026-12-27-d82d542.zip"
     },
     "version": "main"
 }
