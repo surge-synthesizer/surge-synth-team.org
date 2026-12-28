@@ -1,0 +1,24 @@
+---
+title: Surge XT 1.4.2
+version: "1.4.2"
+sidebar:
+    label: 1.4.2 - Dec 28, 2026
+    order: 84
+date: 2026-12-28
+---
+
+# Lua 
+
+- Lua Environment
+
+# Fix a few effects regressions
+
+- Neuron LFO waveforms were incorrect
+- Phaser Stereo Spread was incorrect
+- Modulation of Waveshaper Drive and Gain had been accidentally discarded
+- Vocoder and Audio Input reading leftover memory in the effects plugin
+
+# Infrastructure
+
+- Compile with -no-mmx with gcc to avoid a gcc simd bug observed in OB-Xf 
+
