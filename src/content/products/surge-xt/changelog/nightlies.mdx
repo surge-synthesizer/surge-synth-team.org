@@ -1,9 +1,25 @@
 ---
 title: Surge XT Nightly Changelog
-version: "1.4.x"
+version: "1.4.2"`
 sidebar:
     hidden: true
-    label: 1.4.x - Unreleased
+    label: 1.4.2
     order: 84
 nightly: true
 ---
+
+# Lua 
+
+- Lua Environment
+
+# Fix a few effects regressions
+
+- Neuron LFO waveforms were incorrect
+- Phaser Stereo Spread was incorrect
+- Modulation of Waveshaper Drive and Gain had been accidentally discarded
+- Vocoder and Audio Input reading leftover memory in the effects plugin
+
+# Infrastructure
+
+- Compile with -no-mmx with gcc to avoid a gcc simd bug observed in OB-Xf 
+
