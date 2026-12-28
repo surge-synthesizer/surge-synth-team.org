@@ -7,18 +7,31 @@ sidebar:
 date: 2026-12-28
 ---
 
-# Lua 
+Surge XT 1.4.2 fixes several regressions in certain effects introduced in 1.4.0, and tightens up the security of the Lua environment used by Formula and Wavetable scripts.
 
-- Lua Environment
+## Lua
 
-# Fix a few effects regressions
+- The sandbox environment now applies to the whole script, not just the code inside `init()`, `process()` and `generate()` functions
+  - Scripts which use functions outside of the sandbox at the top level, such as `os.time()`, will no longer load
+- Added `select` and `assert` functions to the sandbox environment
+- Precompiled Lua bytecode is no longer accepted, scripts must be plain text
 
-- Neuron LFO waveforms were incorrect
-- Phaser Stereo Spread was incorrect
-- Modulation of Waveshaper Drive and Gain had been accidentally discarded
-- Vocoder and Audio Input reading leftover memory in the effects plugin
+## Effects
 
-# Infrastructure
+- Neuron
+  - Fixed a regression which resulted in Noise, Sample & Hold and Square LFO waveforms not playing the intended waveform
+    - Patches made before 1.4.0 get their original waveforms back, while patches saved in 1.4.0 and 1.4.1 keep their waveform, now under its correct name
+  - Fixed a regression which resulted in LFO overshooting its target in every block, which slightly changes the sound of patches made in 1.4.0 and 1.4.1 that exercise the LFO Depth parameter
+  - Noise and Sample & Hold LFO waveforms now hold their value when Rate is deactivated
+  - Sawtooth LFO waveform is now called Ramp, same as in Phaser effect
+- Phaser
+  - Restored the full width of the Stereo parameter, which was accidentally halved in 1.4.0
+    - Patches saved in 1.4.0 and 1.4.1 keep their sound. If you resaved an older patch in one of those versions, double the Stereo value to get the original width back
+- Waveshaper
+  - Fixed a regression which resulted in modulation of Drive and Gain parameters being ignored
+    - Patches which already modulate these parameters, including some of the bundled ones, will sound different than in 1.4.0 and 1.4.1
+- Fixed Vocoder and Audio In effects playing back leftover memory in Surge XT Effects when sidechain is not used
 
-- Compile with -no-mmx with gcc to avoid a gcc simd bug observed in OB-Xf 
+## Infrastructure
 
+- Linux x86-64 builds no longer use MMX instructions, as a precaution against a GCC issue found in OB-Xf, which could break the audio of other plugins in the same host

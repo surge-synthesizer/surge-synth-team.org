@@ -9,19 +9,19 @@ date: 2026-12-26
 
 1.4.1 fixes a few small bugs found early in the release cycle.
 
-# Bug Fixes
+## Bug Fixes
 
 - Fixed CLAP running on Windows with HiDPI monitor and OS scaling beyond 100% being sized incorrectly due to a version mismatch between libraries
 - Fixed a memory leak when switching oscillator types on running voices
 - Fixed a race condition which could occur when duplicating the FX plugin in a host
 - Fixed patch dirty flag being raised when cancelling a patch save
 
-# Content
+## Content
 
 - Updates the Init templates to use the tilt noise mode
 - Fixed a few malformed FX preset files
 
-# Infrastructure
+## Infrastructure
 
 - Signed binaries on Windows, ready for wider Windows 11 Smart App Control rollouts
 - Surge XT can now load in Unix environments which don't have `${HOME}` set
