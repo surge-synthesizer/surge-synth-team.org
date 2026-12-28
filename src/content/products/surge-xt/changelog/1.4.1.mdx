@@ -7,7 +7,7 @@ sidebar:
 date: 2026-12-26
 ---
 
-1.4.1 fixes a few small bugs found early in the release cycle. 
+1.4.1 fixes a few small bugs found early in the release cycle.
 
 # Bug Fixes
 
@@ -21,9 +21,10 @@ date: 2026-12-26
 - Updates the Init templates to use the tilt noise mode
 - Fixed a few malformed FX preset files
 
-# Infrastructure 
+# Infrastructure
 
-- This is our first Surge XT release that has Windows binaries signed with Azure!  - Linux systems without a  `${HOME}` folder won't crash Surge XT on startup anymore 
-- Fixed a `.deb` dependency which could trip up badly misconfigured Linux devices
-- Forced a static build of dependencies in case packagers tried to override our Cmake flags
+- Signed binaries on Windows, ready for wider Windows 11 Smart App Control rollouts
+- Surge XT can now load in Unix environments which don't have `${HOME}` set
+- Surge XT now installs more defensively on misconfigured Linux environments
+- Statically link on Linux, no matter what a packager asks us to do
 - Fixed a URL typo in the Windows installer script
