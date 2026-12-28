@@ -1,52 +1,52 @@
 {
-    "build_time": "2026-12-26T12:38:19.867699851",
+    "build_time": "2026-12-28T16:29:31.282371267",
     "data": {
         "patches_3rdparty_count": "2922",
         "patches_factory_count": "641",
         "wavetables_3rdparty_count": "720",
         "wavetables_count": "201"
     },
-    "latest_commit": "0e34802",
+    "latest_commit": "3e06b21",
     "name": "surge-xt",
     "project_repo": "https://github.com/surge-synthesizer/surge",
     "recent_commits": [
         {
-            "author": "Paul",
-            "commit": "0e34802",
-            "date": "2026-12-25T18:49:38-05:00",
-            "message": "Fix a crash when Surge XT Effects is created off the main thread (#8705)"
-        },
-        {
             "author": "EliBaumgardner",
-            "commit": "71497d9",
-            "date": "2026-12-25T18:19:49-05:00",
-            "message": "Keep a patch marked as unsaved when overwriting it is declined (#8692)"
+            "commit": "3e06b21",
+            "date": "2026-12-28T09:40:55-05:00",
+            "message": "Fix modulation of Drive and Gain in the Waveshaper effect (#8718)"
         },
         {
-            "author": "Tejas Lamba",
-            "commit": "da642a9",
-            "date": "2026-12-26T04:37:44+05:30",
-            "message": "Release the old oscillator when switching types (#8699)"
-        },
-        {
-            "author": "Andreya-Autumn",
-            "commit": "680f2b8",
-            "date": "2026-12-25T23:26:59+01:00",
-            "message": "move templates to new noise (#8703)"
+            "author": "EvilDragon",
+            "commit": "bde9702",
+            "date": "2026-12-27T22:27:53+01:00",
+            "message": "Restore Phaser's stereo spread from before 1.4 (#8717)"
         },
         {
             "author": "Paul",
-            "commit": "d6ee07b",
-            "date": "2026-12-24T09:23:14-05:00",
-            "message": "Fix the CLAP editor being scaled twice on Windows HiDPI displays (#8700)"
+            "commit": "62436a1",
+            "date": "2026-12-27T12:41:19-05:00",
+            "message": "Stop Linux builds from being able to break x87 maths in other plugins (#8715)"
+        },
+        {
+            "author": "Paul",
+            "commit": "61e057d",
+            "date": "2026-12-27T11:14:06-05:00",
+            "message": "Apply the Lua environment to the whole script (#8714)"
+        },
+        {
+            "author": "EvilDragon",
+            "commit": "7400dca",
+            "date": "2026-12-26T23:43:39+01:00",
+            "message": "Fix Neuron LFO regressions from the 1.4 cycle (#8713)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.1/surge-xt-linux-x64-1.4.1.deb",
-        "macos": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.1/surge-xt-macOS-1.4.1.dmg",
-        "other": "https://github.com/surge-synthesizer/surge/releases/tag/v1.4.1",
-        "win64": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.1/surge-xt-win64-1.4.1-setup.exe",
-        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.1/surge-xt-win64-1.4.1-pluginsonly.zip"
+        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.2/surge-xt-linux-x64-1.4.2.deb",
+        "macos": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.2/surge-xt-macOS-1.4.2.dmg",
+        "other": "https://github.com/surge-synthesizer/surge/releases/tag/v1.4.2",
+        "win64": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.2/surge-xt-win64-1.4.2-setup.exe",
+        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.2/surge-xt-win64-1.4.2-pluginsonly.zip"
     },
-    "version": "1.4.1"
+    "version": "1.4.2"
 }
