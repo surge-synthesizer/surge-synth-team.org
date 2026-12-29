@@ -1,10 +1,28 @@
 {
-    "build_time": "2026-12-22T15:21:43.789903777",
+    "build_time": "2026-12-29T16:31:00.957860941",
     "data": {},
-    "latest_commit": "8a5d35c",
+    "latest_commit": "65e6248",
     "name": "spectrumworx",
     "project_repo": "https://github.com/surge-synthesizer/SpectrumWorx",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "65e6248",
+            "date": "2026-12-29T10:25:20-05:00",
+            "message": "Tell screen readers which menu has opened (#307)"
+        },
+        {
+            "author": "Paul",
+            "commit": "9f08c23",
+            "date": "2026-12-29T09:52:06-05:00",
+            "message": "Stop Linux builds from being able to break x87 maths in other plugins (#306)"
+        },
+        {
+            "author": "Paul",
+            "commit": "6398c56",
+            "date": "2026-12-23T08:51:38-05:00",
+            "message": "Sign the Windows plugins and installers in CI (#299)"
+        },
         {
             "author": "Paul",
             "commit": "8a5d35c",
@@ -16,32 +34,14 @@
             "commit": "fb0d0ee",
             "date": "2026-12-22T10:51:54+01:00",
             "message": "Update README.md"
-        },
-        {
-            "author": "Paul",
-            "commit": "986fd7c",
-            "date": "2026-12-21T15:49:41-05:00",
-            "message": "Keep user data in a temp folder when there is no home directory (#297)"
-        },
-        {
-            "author": "Paul",
-            "commit": "a2bfca0",
-            "date": "2026-12-21T08:25:29-05:00",
-            "message": "Move to 3.0.1 rather than 3.1.0 (#296)"
-        },
-        {
-            "author": "Paul",
-            "commit": "84159d5",
-            "date": "2026-12-20T19:59:40-05:00",
-            "message": "Move to 3.1.0 and tell the website about stable releases (#295)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.1-nightly-2026-12-22-8a5d35cd.zip",
-        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.1-nightly-2026-12-22-8a5d35cd.dmg",
+        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.1-nightly-2026-12-29-65e6248b.zip",
+        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.1-nightly-2026-12-29-65e6248b.dmg",
         "other": "https://github.com/surge-synthesizer/SpectrumWorx/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2026-12-22-8a5d35cd.exe",
-        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2026-12-22-8a5d35cd.zip"
+        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2026-12-29-65e6248b.exe",
+        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2026-12-29-65e6248b.zip"
     },
     "version": "main"
 }
