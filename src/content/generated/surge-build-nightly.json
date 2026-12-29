@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-28T15:49:53.515993503",
+    "build_time": "2026-12-29T15:57:32.548852536",
     "data": {},
-    "latest_commit": "3e06b21",
+    "latest_commit": "ded492a",
     "name": "surge-xt",
     "project_repo": "https://github.com/surge-synthesizer/surge",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "ded492a",
+            "date": "2026-12-29T09:53:06-05:00",
+            "message": "Combulator and Resonator no longer ring on after a reset (#8720)"
+        },
         {
             "author": "EliBaumgardner",
             "commit": "3e06b21",
@@ -28,19 +34,13 @@
             "commit": "61e057d",
             "date": "2026-12-27T11:14:06-05:00",
             "message": "Apply the Lua environment to the whole script (#8714)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "7400dca",
-            "date": "2026-12-26T23:43:39+01:00",
-            "message": "Fix Neuron LFO regressions from the 1.4 cycle (#8713)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-28-3e06b21.deb",
-        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-28-3e06b21.dmg",
-        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-28-3e06b21-setup.exe",
-        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-28-3e06b21-pluginsonly.zip"
+        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-29-ded492a.deb",
+        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-29-ded492a.dmg",
+        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-29-ded492a-setup.exe",
+        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-29-ded492a-pluginsonly.zip"
     },
-    "version": "NIGHTLY-2026-12-28-3e06b21"
+    "version": "NIGHTLY-2026-12-29-ded492a"
 }
