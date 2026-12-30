@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-29T15:57:32.548852536",
+    "build_time": "2026-12-30T13:20:58.052858038",
     "data": {},
-    "latest_commit": "ded492a",
+    "latest_commit": "870a54b",
     "name": "surge-xt",
     "project_repo": "https://github.com/surge-synthesizer/surge",
     "recent_commits": [
+        {
+            "author": "eduardopy",
+            "commit": "870a54b",
+            "date": "2026-12-30T09:15:45-03:00",
+            "message": "Make seeded Tape and Spring Reverb renders reproducible (#8721)"
+        },
         {
             "author": "Paul",
             "commit": "ded492a",
@@ -28,19 +34,13 @@
             "commit": "62436a1",
             "date": "2026-12-27T12:41:19-05:00",
             "message": "Stop Linux builds from being able to break x87 maths in other plugins (#8715)"
-        },
-        {
-            "author": "Paul",
-            "commit": "61e057d",
-            "date": "2026-12-27T11:14:06-05:00",
-            "message": "Apply the Lua environment to the whole script (#8714)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-29-ded492a.deb",
-        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-29-ded492a.dmg",
-        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-29-ded492a-setup.exe",
-        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-29-ded492a-pluginsonly.zip"
+        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-30-870a54b.deb",
+        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-30-870a54b.dmg",
+        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-30-870a54b-setup.exe",
+        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-30-870a54b-pluginsonly.zip"
     },
-    "version": "NIGHTLY-2026-12-29-ded492a"
+    "version": "NIGHTLY-2026-12-30-870a54b"
 }
