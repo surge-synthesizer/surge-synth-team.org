@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-30T20:01:53.416913395",
+    "build_time": "2026-12-30T22:52:12.8141328",
     "data": {},
-    "latest_commit": "2da039bf",
+    "latest_commit": "0eebc49e",
     "name": "monique",
     "project_repo": "https://github.com/surge-synthesizer/monique-monosynth",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "0eebc49e",
+            "date": "2026-12-30T17:40:57-05:00",
+            "message": "Keep factory and user files in the Surge Synth Team folders (#180)"
+        },
         {
             "author": "Paul",
             "commit": "2da039bf",
@@ -28,20 +34,14 @@
             "commit": "2fd4f48e",
             "date": "2024-07-30T11:37:38-04:00",
             "message": "Add a linux docker build (#138)"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "554389a5",
-            "date": "2024-07-29T12:29:11-04:00",
-            "message": "Tweak to release pipeline"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-30-2da039bf.deb",
-        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-30-2da039bf.dmg",
+        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-30-0eebc49e.deb",
+        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-30-0eebc49e.dmg",
         "other": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-30-2da039bf.exe",
-        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-30-2da039bf.zip"
+        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-30-0eebc49e.exe",
+        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-30-0eebc49e.zip"
     },
     "version": "main"
 }
