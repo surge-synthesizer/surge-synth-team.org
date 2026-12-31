@@ -1,0 +1,47 @@
+{
+    "build_time": "2026-12-31T13:34:30.404070384",
+    "data": {},
+    "latest_commit": "e85cc18",
+    "name": "b-step",
+    "project_repo": "https://github.com/surge-synthesizer/b-step",
+    "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "e85cc18",
+            "date": "2026-12-31T08:19:09-05:00",
+            "message": "Move to JUCE 8 and OB-Xf's build infrastructure (2.2.0) (#113)"
+        },
+        {
+            "author": "Paul",
+            "commit": "3f935f8",
+            "date": "2024-07-27T20:40:37-04:00",
+            "message": "Move from Azure to Github Actions (#101)"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "edc3f3f",
+            "date": "2024-07-27T20:11:27-04:00",
+            "message": "Add a github action so i can start action ports"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "3e7d24f",
+            "date": "2023-07-22T14:51:54-04:00",
+            "message": "Upgrade plugin-infra and altool to notarytool"
+        },
+        {
+            "author": "haenkel",
+            "commit": "4c4ada9",
+            "date": "2022-12-09T01:06:15+01:00",
+            "message": "Use clang-format-12 in pipeline (#100)"
+        }
+    ],
+    "releases": {
+        "linux64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Linux-2026-12-31-e85cc18.deb",
+        "macos": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-macOS-2026-12-31-e85cc18.dmg",
+        "other": "https://github.com/surge-synthesizer/b-step/releases/tag/Nightly",
+        "win64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-e85cc18.exe",
+        "win64zip": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-e85cc18.zip"
+    },
+    "version": "main"
+}
