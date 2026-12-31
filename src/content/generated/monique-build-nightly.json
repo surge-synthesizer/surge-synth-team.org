@@ -1,10 +1,28 @@
 {
-    "build_time": "2026-12-31T01:46:47.292607278",
+    "build_time": "2026-12-31T02:08:13.03389302",
     "data": {},
-    "latest_commit": "a1fcb95b",
+    "latest_commit": "1dae5da2",
     "name": "monique",
     "project_repo": "https://github.com/surge-synthesizer/monique-monosynth",
     "recent_commits": [
+        {
+            "author": "Paul Walker",
+            "commit": "1dae5da2",
+            "date": "2026-12-30T20:48:19-05:00",
+            "message": "Fix a crash opening the editor with no display"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "e906b357",
+            "date": "2026-12-30T20:48:18-05:00",
+            "message": "Fix a crash when the sample rate drops with chorus on"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "00e7acab",
+            "date": "2026-12-30T20:48:18-05:00",
+            "message": "Remove the crash handler"
+        },
         {
             "author": "Paul",
             "commit": "a1fcb95b",
@@ -16,32 +34,14 @@
             "commit": "0eebc49e",
             "date": "2026-12-30T17:40:57-05:00",
             "message": "Keep factory and user files in the Surge Synth Team folders (#180)"
-        },
-        {
-            "author": "Paul",
-            "commit": "2da039bf",
-            "date": "2026-12-30T14:51:48-05:00",
-            "message": "Move to JUCE 8, OB-Xf's build infrastructure and named parameter ids (1.3.0) (#140)"
-        },
-        {
-            "author": "baconpaul",
-            "commit": "df7d3395",
-            "date": "2024-07-30T11:39:44-04:00",
-            "message": "More docker corrections"
-        },
-        {
-            "author": "baconpaul",
-            "commit": "11003df0",
-            "date": "2024-07-30T11:38:59-04:00",
-            "message": "Correct the docker release action"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-31-a1fcb95b.deb",
-        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-31-a1fcb95b.dmg",
+        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-31-1dae5da2.deb",
+        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-31-1dae5da2.dmg",
         "other": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-a1fcb95b.exe",
-        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-a1fcb95b.zip"
+        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-1dae5da2.exe",
+        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-1dae5da2.zip"
     },
     "version": "main"
 }
