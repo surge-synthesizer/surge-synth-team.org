@@ -1,10 +1,28 @@
 {
-    "build_time": "2026-12-31T15:14:53.866093852",
+    "build_time": "2026-12-31T18:30:08.543808523",
     "data": {},
-    "latest_commit": "3eee2ec2",
+    "latest_commit": "9557d646",
     "name": "monique",
     "project_repo": "https://github.com/surge-synthesizer/monique-monosynth",
     "recent_commits": [
+        {
+            "author": "Paul Walker",
+            "commit": "9557d646",
+            "date": "2026-12-31T12:01:30-05:00",
+            "message": "Show and read real values for every host parameter"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "7a67beb7",
+            "date": "2026-12-31T12:01:29-05:00",
+            "message": "Stop hosts and controllers setting stepped controls one step low"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "a03de557",
+            "date": "2026-12-31T10:10:47-05:00",
+            "message": "Call the next release 2.0.0"
+        },
         {
             "author": "Paul Walker",
             "commit": "3eee2ec2",
@@ -16,32 +34,14 @@
             "commit": "6a7d37c6",
             "date": "2026-12-31T09:27:54-05:00",
             "message": "Keep a renamed sound selected when its new name is in use"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "53d2cd0e",
-            "date": "2026-12-30T22:46:52-05:00",
-            "message": "Stop audio from using a deleted scope or level meter"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "ac02f2f7",
-            "date": "2026-12-30T21:51:25-05:00",
-            "message": "Make deleting a program or a theme work again"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "33bafd9e",
-            "date": "2026-12-30T21:51:24-05:00",
-            "message": "Fix unreadable alerts"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-31-3eee2ec2.deb",
-        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-31-3eee2ec2.dmg",
+        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-31-9557d646.deb",
+        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-31-9557d646.dmg",
         "other": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-3eee2ec2.exe",
-        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-3eee2ec2.zip"
+        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-9557d646.exe",
+        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-9557d646.zip"
     },
     "version": "main"
 }
