@@ -1,10 +1,22 @@
 {
-    "build_time": "2026-12-31T02:08:13.03389302",
+    "build_time": "2026-12-31T03:29:16.372756351",
     "data": {},
-    "latest_commit": "1dae5da2",
+    "latest_commit": "ac02f2f7",
     "name": "monique",
     "project_repo": "https://github.com/surge-synthesizer/monique-monosynth",
     "recent_commits": [
+        {
+            "author": "Paul Walker",
+            "commit": "ac02f2f7",
+            "date": "2026-12-30T21:51:25-05:00",
+            "message": "Make deleting a program or a theme work again"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "33bafd9e",
+            "date": "2026-12-30T21:51:24-05:00",
+            "message": "Fix unreadable alerts"
+        },
         {
             "author": "Paul Walker",
             "commit": "1dae5da2",
@@ -22,26 +34,14 @@
             "commit": "00e7acab",
             "date": "2026-12-30T20:48:18-05:00",
             "message": "Remove the crash handler"
-        },
-        {
-            "author": "Paul",
-            "commit": "a1fcb95b",
-            "date": "2026-12-30T20:35:10-05:00",
-            "message": "Fix a crash when a panel closes under an open popup (#181)"
-        },
-        {
-            "author": "Paul",
-            "commit": "0eebc49e",
-            "date": "2026-12-30T17:40:57-05:00",
-            "message": "Keep factory and user files in the Surge Synth Team folders (#180)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-31-1dae5da2.deb",
-        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-31-1dae5da2.dmg",
+        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-31-ac02f2f7.deb",
+        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-31-ac02f2f7.dmg",
         "other": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-1dae5da2.exe",
-        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-1dae5da2.zip"
+        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-ac02f2f7.exe",
+        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-ac02f2f7.zip"
     },
     "version": "main"
 }
