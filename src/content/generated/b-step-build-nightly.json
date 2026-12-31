@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-31T15:11:12.085872064",
+    "build_time": "2026-12-31T16:44:58.585498572",
     "data": {},
-    "latest_commit": "120e53a",
+    "latest_commit": "06a9d38",
     "name": "b-step",
     "project_repo": "https://github.com/surge-synthesizer/b-step",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "06a9d38",
+            "date": "2026-12-31T11:31:19-05:00",
+            "message": "Fix the standalone crashing when an audio output is chosen (#170)"
+        },
         {
             "author": "Paul",
             "commit": "120e53a",
@@ -28,20 +34,14 @@
             "commit": "edc3f3f",
             "date": "2024-07-27T20:11:27-04:00",
             "message": "Add a github action so i can start action ports"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "3e7d24f",
-            "date": "2023-07-22T14:51:54-04:00",
-            "message": "Upgrade plugin-infra and altool to notarytool"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Linux-2026-12-31-120e53a.deb",
-        "macos": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-macOS-2026-12-31-120e53a.dmg",
+        "linux64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Linux-2026-12-31-06a9d38.deb",
+        "macos": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-macOS-2026-12-31-06a9d38.dmg",
         "other": "https://github.com/surge-synthesizer/b-step/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-120e53a.exe",
-        "win64zip": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-120e53a.zip"
+        "win64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-06a9d38.exe",
+        "win64zip": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-06a9d38.zip"
     },
     "version": "main"
 }
