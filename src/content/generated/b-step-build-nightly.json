@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-31T16:44:58.585498572",
+    "build_time": "2026-12-31T18:09:59.567599545",
     "data": {},
-    "latest_commit": "06a9d38",
+    "latest_commit": "03243ea",
     "name": "b-step",
     "project_repo": "https://github.com/surge-synthesizer/b-step",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "03243ea",
+            "date": "2026-12-31T12:51:22-05:00",
+            "message": "Stop saving and copying from losing people's work (#171)"
+        },
         {
             "author": "Paul",
             "commit": "06a9d38",
@@ -28,20 +34,14 @@
             "commit": "3f935f8",
             "date": "2024-07-27T20:40:37-04:00",
             "message": "Move from Azure to Github Actions (#101)"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "edc3f3f",
-            "date": "2024-07-27T20:11:27-04:00",
-            "message": "Add a github action so i can start action ports"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Linux-2026-12-31-06a9d38.deb",
-        "macos": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-macOS-2026-12-31-06a9d38.dmg",
+        "linux64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Linux-2026-12-31-03243ea.deb",
+        "macos": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-macOS-2026-12-31-03243ea.dmg",
         "other": "https://github.com/surge-synthesizer/b-step/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-06a9d38.exe",
-        "win64zip": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-06a9d38.zip"
+        "win64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-03243ea.exe",
+        "win64zip": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-03243ea.zip"
     },
     "version": "main"
 }
