@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-31T03:29:16.372756351",
+    "build_time": "2026-12-31T13:41:48.083508071",
     "data": {},
-    "latest_commit": "ac02f2f7",
+    "latest_commit": "53d2cd0e",
     "name": "monique",
     "project_repo": "https://github.com/surge-synthesizer/monique-monosynth",
     "recent_commits": [
+        {
+            "author": "Paul Walker",
+            "commit": "53d2cd0e",
+            "date": "2026-12-30T22:46:52-05:00",
+            "message": "Stop audio from using a deleted scope or level meter"
+        },
         {
             "author": "Paul Walker",
             "commit": "ac02f2f7",
@@ -28,20 +34,14 @@
             "commit": "e906b357",
             "date": "2026-12-30T20:48:18-05:00",
             "message": "Fix a crash when the sample rate drops with chorus on"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "00e7acab",
-            "date": "2026-12-30T20:48:18-05:00",
-            "message": "Remove the crash handler"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-31-ac02f2f7.deb",
-        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-31-ac02f2f7.dmg",
+        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-31-53d2cd0e.deb",
+        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-31-53d2cd0e.dmg",
         "other": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-ac02f2f7.exe",
-        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-ac02f2f7.zip"
+        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-53d2cd0e.exe",
+        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-53d2cd0e.zip"
     },
     "version": "main"
 }
