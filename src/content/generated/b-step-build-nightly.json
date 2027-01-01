@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-31T18:26:49.6146096",
+    "build_time": "2027-01-01T01:32:52.147172134",
     "data": {},
-    "latest_commit": "8ff7247",
+    "latest_commit": "7760ba7",
     "name": "b-step",
     "project_repo": "https://github.com/surge-synthesizer/b-step",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "7760ba7",
+            "date": "2026-12-31T20:14:31-05:00",
+            "message": "Fix crashes when a window closes or a preset is deleted (#173)"
+        },
         {
             "author": "Paul",
             "commit": "8ff7247",
@@ -28,20 +34,14 @@
             "commit": "120e53a",
             "date": "2026-12-31T09:55:11-05:00",
             "message": "Keep user files in the Surge Synth Team folder, 3.0.0 (#169)"
-        },
-        {
-            "author": "Paul",
-            "commit": "e85cc18",
-            "date": "2026-12-31T08:19:09-05:00",
-            "message": "Move to JUCE 8 and OB-Xf's build infrastructure (2.2.0) (#113)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Linux-2026-12-31-8ff7247.deb",
-        "macos": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-macOS-2026-12-31-8ff7247.dmg",
+        "linux64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Linux-2027-01-01-7760ba7.deb",
+        "macos": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-macOS-2027-01-01-7760ba7.dmg",
         "other": "https://github.com/surge-synthesizer/b-step/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-8ff7247.exe",
-        "win64zip": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2026-12-31-8ff7247.zip"
+        "win64": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2027-01-01-7760ba7.exe",
+        "win64zip": "https://github.com/surge-synthesizer/b-step/releases/download/Nightly/b-step-Windows-2027-01-01-7760ba7.zip"
     },
     "version": "main"
 }
