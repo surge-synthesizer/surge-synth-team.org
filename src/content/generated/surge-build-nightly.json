@@ -1,10 +1,16 @@
 {
-    "build_time": "2026-12-30T15:27:55.551475532",
+    "build_time": "2027-01-01T17:11:54.994514975",
     "data": {},
-    "latest_commit": "a6e80aa",
+    "latest_commit": "7671e95",
     "name": "surge-xt",
     "project_repo": "https://github.com/surge-synthesizer/surge",
     "recent_commits": [
+        {
+            "author": "Tncraft2011",
+            "commit": "7671e95",
+            "date": "2027-01-01T08:14:00-08:00",
+            "message": "Keep patches intact when a save is declined or fails (#8723)"
+        },
         {
             "author": "Paul",
             "commit": "a6e80aa",
@@ -28,19 +34,13 @@
             "commit": "ded492a",
             "date": "2026-12-29T09:53:06-05:00",
             "message": "Combulator and Resonator no longer ring on after a reset (#8720)"
-        },
-        {
-            "author": "EliBaumgardner",
-            "commit": "3e06b21",
-            "date": "2026-12-28T09:40:55-05:00",
-            "message": "Fix modulation of Drive and Gain in the Waveshaper effect (#8718)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2026-12-30-a6e80aa.deb",
-        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-30-a6e80aa.dmg",
-        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-30-a6e80aa-setup.exe",
-        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2026-12-30-a6e80aa-pluginsonly.zip"
+        "linux64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-linux-x64-NIGHTLY-2027-01-01-7671e95.deb",
+        "macos": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2027-01-01-7671e95.dmg",
+        "win64": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2027-01-01-7671e95-setup.exe",
+        "win64zip": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-win64-NIGHTLY-2027-01-01-7671e95-pluginsonly.zip"
     },
-    "version": "NIGHTLY-2026-12-30-a6e80aa"
+    "version": "NIGHTLY-2027-01-01-7671e95"
 }
