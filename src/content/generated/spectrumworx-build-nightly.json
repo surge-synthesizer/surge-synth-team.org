@@ -1,10 +1,16 @@
 {
-    "build_time": "2027-01-01T16:32:04.009123997",
+    "build_time": "2027-01-01T20:03:55.891835879",
     "data": {},
-    "latest_commit": "95c51db",
+    "latest_commit": "f852f4b",
     "name": "spectrumworx",
     "project_repo": "https://github.com/surge-synthesizer/SpectrumWorx",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "f852f4b",
+            "date": "2027-01-01T14:46:31-05:00",
+            "message": "Shorter spoken names, and seconds for times over 1000 ms (#310)"
+        },
         {
             "author": "Paul",
             "commit": "95c51db",
@@ -28,20 +34,14 @@
             "commit": "9f08c23",
             "date": "2026-12-29T09:52:06-05:00",
             "message": "Stop Linux builds from being able to break x87 maths in other plugins (#306)"
-        },
-        {
-            "author": "Paul",
-            "commit": "6398c56",
-            "date": "2026-12-23T08:51:38-05:00",
-            "message": "Sign the Windows plugins and installers in CI (#299)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.1-nightly-2027-01-01-95c51db8.zip",
-        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.1-nightly-2027-01-01-95c51db8.dmg",
+        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.1-nightly-2027-01-01-f852f4b8.zip",
+        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.1-nightly-2027-01-01-f852f4b8.dmg",
         "other": "https://github.com/surge-synthesizer/SpectrumWorx/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2027-01-01-95c51db8.exe",
-        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2027-01-01-95c51db8.zip"
+        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2027-01-01-f852f4b8.exe",
+        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2027-01-01-f852f4b8.zip"
     },
     "version": "main"
 }
