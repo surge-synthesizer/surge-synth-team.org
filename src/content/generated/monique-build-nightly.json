@@ -1,10 +1,22 @@
 {
-    "build_time": "2026-12-31T18:30:08.543808523",
+    "build_time": "2027-01-01T01:24:50.731690717",
     "data": {},
-    "latest_commit": "9557d646",
+    "latest_commit": "f5812c2c",
     "name": "monique",
     "project_repo": "https://github.com/surge-synthesizer/monique-monosynth",
     "recent_commits": [
+        {
+            "author": "Paul Walker",
+            "commit": "f5812c2c",
+            "date": "2026-12-31T15:54:59-05:00",
+            "message": "Stop the editor and audio racing on shared values"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "d87788e6",
+            "date": "2026-12-31T15:54:59-05:00",
+            "message": "End the note when the sequencer is turned off"
+        },
         {
             "author": "Paul Walker",
             "commit": "9557d646",
@@ -22,26 +34,14 @@
             "commit": "a03de557",
             "date": "2026-12-31T10:10:47-05:00",
             "message": "Call the next release 2.0.0"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "3eee2ec2",
-            "date": "2026-12-31T09:27:55-05:00",
-            "message": "Stop save overwriting an unrelated sound after a restore"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "6a7d37c6",
-            "date": "2026-12-31T09:27:54-05:00",
-            "message": "Keep a renamed sound selected when its new name is in use"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2026-12-31-9557d646.deb",
-        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2026-12-31-9557d646.dmg",
+        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2027-01-01-f5812c2c.deb",
+        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2027-01-01-f5812c2c.dmg",
         "other": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-9557d646.exe",
-        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2026-12-31-9557d646.zip"
+        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-f5812c2c.exe",
+        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-f5812c2c.zip"
     },
     "version": "main"
 }
