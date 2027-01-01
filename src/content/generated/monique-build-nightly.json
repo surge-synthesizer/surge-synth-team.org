@@ -1,47 +1,47 @@
 {
-    "build_time": "2027-01-01T17:31:03.720663706",
+    "build_time": "2027-01-01T22:07:56.141276122",
     "data": {},
-    "latest_commit": "48f588bf",
+    "latest_commit": "b2ff10c3",
     "name": "monique",
     "project_repo": "https://github.com/surge-synthesizer/monique-monosynth",
     "recent_commits": [
         {
             "author": "Paul Walker",
-            "commit": "48f588bf",
-            "date": "2027-01-01T12:09:19-05:00",
-            "message": "Use Unix line endings everywhere"
+            "commit": "b2ff10c3",
+            "date": "2027-01-01T16:35:08-05:00",
+            "message": "Run the tests under AddressSanitizer in CI"
         },
         {
             "author": "Paul Walker",
-            "commit": "778b5b8e",
-            "date": "2027-01-01T10:59:49-05:00",
-            "message": "Make the standalone's audio settings readable"
+            "commit": "48a9e550",
+            "date": "2027-01-01T16:35:08-05:00",
+            "message": "Test random clicks in the editor while audio plays"
         },
         {
             "author": "Paul Walker",
-            "commit": "914804d0",
-            "date": "2027-01-01T10:27:33-05:00",
-            "message": "Learn MIDI controllers without audio touching the UI"
+            "commit": "4a367818",
+            "date": "2027-01-01T16:35:07-05:00",
+            "message": "Free what the plugin and editor leaked"
         },
         {
             "author": "Paul Walker",
-            "commit": "f5812c2c",
-            "date": "2026-12-31T15:54:59-05:00",
-            "message": "Stop the editor and audio racing on shared values"
+            "commit": "318abd8c",
+            "date": "2027-01-01T16:35:07-05:00",
+            "message": "Keep values finite when the glide time changes during a glide"
         },
         {
             "author": "Paul Walker",
-            "commit": "d87788e6",
-            "date": "2026-12-31T15:54:59-05:00",
-            "message": "End the note when the sequencer is turned off"
+            "commit": "f288e42a",
+            "date": "2027-01-01T16:35:07-05:00",
+            "message": "Draw the envelope and LFO curves from the slider values"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2027-01-01-48f588bf.deb",
-        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2027-01-01-48f588bf.dmg",
+        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2027-01-01-b2ff10c3.deb",
+        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2027-01-01-b2ff10c3.dmg",
         "other": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-48f588bf.exe",
-        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-48f588bf.zip"
+        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-b2ff10c3.exe",
+        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-b2ff10c3.zip"
     },
     "version": "main"
 }
