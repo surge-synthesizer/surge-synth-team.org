@@ -25,17 +25,17 @@ To select a group instead of a patch using the direct access buttons, click on t
 
 As mentioned earlier, clicking on the **Browse** menu will open the patch browser, which will outline Factory and User patches, as well as a few housekeeping functions described below:
 
-- <oscase>Initialize Patch</oscase>: Resets the current state of the synthesizer to the internally specified initial patch, which will output a basic, unfiltered sawtooth waveform. Also available via the **Init** button directly on the user interface.
-- <oscase>Set Current Patch as Default</oscase>: Makes the current patch the one that is loaded whenever a new instance of OB-Xf is opened.
-- <oscase>Load Patch…</oscase>: Opens a dialog for loading `.fxp` files created by OB-Xf or OB-Xd. OB-Xd patches are converted to OB-Xf automatically.
-- <oscase>Save Patch…</oscase>: Opens the [Save Patch dialog](#save-patch-dialog). Also available via the **Save** button directly on the user interface.
+- <oscase>**Initialize Patch**</oscase>: Resets the current state of the synthesizer to the internally specified initial patch, which will output a basic, unfiltered sawtooth waveform. Also available via the **Init** button directly on the user interface.
+- <oscase>**Set Current Patch as Default**</oscase>: Makes the current patch the one that is loaded whenever a new instance of OB-Xf is opened.
+- <oscase>**Load Patch…**</oscase>: Opens a dialog for loading `.fxp` files created by OB-Xf or OB-Xd. OB-Xd patches are converted to OB-Xf automatically (supported up to and including OB-Xd v3.x).
+- <oscase>**Save Patch…**</oscase>: Opens the [Save Patch dialog](#save-patch-dialog). Also available via the **Save** button directly on the user interface.
 - **Import OB-Xd Bank…:** Opens a dialog for importing an OB-Xd bank (`.fxb` file). Every patch in the bank is converted and saved as a User patch.
   Init patches found in the bank are skipped, and the bank's filename is used as the **Project** of the imported patches, so they end up in their own folder.
   Once done, a dialog reports how many patches were imported.
-- <oscase>Delete Patch</oscase>: Deletes the currently selected User patch after asking for confirmation, then refreshes the Patch Browser. This option is only shown when a User patch is selected.
-- <oscase>Copy Patch</oscase>: Copies the current state of the synthesizer into the clipboard.
-- <oscase>Paste Patch</oscase>: Pastes the synthesizer state stored in the clipboard, as the current state of the synthesizer.
-- <oscase>Refresh Patch Browser</oscase>: In case you've brought in additional patches from third parties _while_ OB-Xf was running, you will need to execute this command in order to be able to browse through those patches.
+- <oscase>**Delete Patch**</oscase>: Deletes the currently selected User patch after asking for confirmation, then refreshes the Patch Browser. This option is only shown when a User patch is selected.
+- <oscase>**Copy Patch**</oscase>: Copies the current state of the synthesizer into the clipboard.
+- <oscase>**Paste Patch**</oscase>: Pastes the synthesizer state stored in the clipboard, as the current state of the synthesizer.
+- <oscase>**Refresh Patch Browser**</oscase>: In case you've brought in additional patches from third parties _while_ OB-Xf was running, you will need to execute this command in order to be able to browse through those patches.
 
 Patches and banks can also be loaded by drag&dropping them onto the OB-Xf user interface: dropping an `.fxp` file loads that patch (both OB-Xf and OB-Xd patches are supported),
 while dropping an `.fxb` file imports it as an OB-Xd bank, as described above.
