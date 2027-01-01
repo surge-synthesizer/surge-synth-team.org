@@ -1,10 +1,28 @@
 {
-    "build_time": "2027-01-01T01:24:50.731690717",
+    "build_time": "2027-01-01T17:31:03.720663706",
     "data": {},
-    "latest_commit": "f5812c2c",
+    "latest_commit": "48f588bf",
     "name": "monique",
     "project_repo": "https://github.com/surge-synthesizer/monique-monosynth",
     "recent_commits": [
+        {
+            "author": "Paul Walker",
+            "commit": "48f588bf",
+            "date": "2027-01-01T12:09:19-05:00",
+            "message": "Use Unix line endings everywhere"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "778b5b8e",
+            "date": "2027-01-01T10:59:49-05:00",
+            "message": "Make the standalone's audio settings readable"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "914804d0",
+            "date": "2027-01-01T10:27:33-05:00",
+            "message": "Learn MIDI controllers without audio touching the UI"
+        },
         {
             "author": "Paul Walker",
             "commit": "f5812c2c",
@@ -16,32 +34,14 @@
             "commit": "d87788e6",
             "date": "2026-12-31T15:54:59-05:00",
             "message": "End the note when the sequencer is turned off"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "9557d646",
-            "date": "2026-12-31T12:01:30-05:00",
-            "message": "Show and read real values for every host parameter"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "7a67beb7",
-            "date": "2026-12-31T12:01:29-05:00",
-            "message": "Stop hosts and controllers setting stepped controls one step low"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "a03de557",
-            "date": "2026-12-31T10:10:47-05:00",
-            "message": "Call the next release 2.0.0"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2027-01-01-f5812c2c.deb",
-        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2027-01-01-f5812c2c.dmg",
+        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2027-01-01-48f588bf.deb",
+        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2027-01-01-48f588bf.dmg",
         "other": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-f5812c2c.exe",
-        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-f5812c2c.zip"
+        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-48f588bf.exe",
+        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-48f588bf.zip"
     },
     "version": "main"
 }
