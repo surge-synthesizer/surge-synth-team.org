@@ -1,10 +1,22 @@
 {
-    "build_time": "2026-12-29T16:31:00.957860941",
+    "build_time": "2027-01-01T16:32:04.009123997",
     "data": {},
-    "latest_commit": "65e6248",
+    "latest_commit": "95c51db",
     "name": "spectrumworx",
     "project_repo": "https://github.com/surge-synthesizer/SpectrumWorx",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "95c51db",
+            "date": "2027-01-01T11:13:06-05:00",
+            "message": "Reach any module's mix and LFO from the keyboard (#309)"
+        },
+        {
+            "author": "Paul",
+            "commit": "80daefc",
+            "date": "2026-12-29T12:59:45-05:00",
+            "message": "Start the keyboard on a control, so the tab key works at once (#308)"
+        },
         {
             "author": "Paul",
             "commit": "65e6248",
@@ -22,26 +34,14 @@
             "commit": "6398c56",
             "date": "2026-12-23T08:51:38-05:00",
             "message": "Sign the Windows plugins and installers in CI (#299)"
-        },
-        {
-            "author": "Paul",
-            "commit": "8a5d35c",
-            "date": "2026-12-22T09:39:40-05:00",
-            "message": "Depend on libasound2t64 or libasound2 in the Linux deb (#298)"
-        },
-        {
-            "author": "EvilDragon",
-            "commit": "fb0d0ee",
-            "date": "2026-12-22T10:51:54+01:00",
-            "message": "Update README.md"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.1-nightly-2026-12-29-65e6248b.zip",
-        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.1-nightly-2026-12-29-65e6248b.dmg",
+        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.1-nightly-2027-01-01-95c51db8.zip",
+        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.1-nightly-2027-01-01-95c51db8.dmg",
         "other": "https://github.com/surge-synthesizer/SpectrumWorx/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2026-12-29-65e6248b.exe",
-        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2026-12-29-65e6248b.zip"
+        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2027-01-01-95c51db8.exe",
+        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2027-01-01-95c51db8.zip"
     },
     "version": "main"
 }
