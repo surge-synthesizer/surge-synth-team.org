@@ -1,10 +1,16 @@
 {
-    "build_time": "2027-01-01T20:03:55.891835879",
+    "build_time": "2027-01-02T01:08:35.25211524",
     "data": {},
-    "latest_commit": "f852f4b",
+    "latest_commit": "ff74dd0",
     "name": "spectrumworx",
     "project_repo": "https://github.com/surge-synthesizer/SpectrumWorx",
     "recent_commits": [
+        {
+            "author": "Paul",
+            "commit": "ff74dd0",
+            "date": "2027-01-01T19:51:13-05:00",
+            "message": "Make the LFO's N, T and D one control for the keyboard and screen readers (#311)"
+        },
         {
             "author": "Paul",
             "commit": "f852f4b",
@@ -28,20 +34,14 @@
             "commit": "65e6248",
             "date": "2026-12-29T10:25:20-05:00",
             "message": "Tell screen readers which menu has opened (#307)"
-        },
-        {
-            "author": "Paul",
-            "commit": "9f08c23",
-            "date": "2026-12-29T09:52:06-05:00",
-            "message": "Stop Linux builds from being able to break x87 maths in other plugins (#306)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.1-nightly-2027-01-01-f852f4b8.zip",
-        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.1-nightly-2027-01-01-f852f4b8.dmg",
+        "linux64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Linux-3.0.1-nightly-2027-01-02-ff74dd08.zip",
+        "macos": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-macOS-3.0.1-nightly-2027-01-02-ff74dd08.dmg",
         "other": "https://github.com/surge-synthesizer/SpectrumWorx/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2027-01-01-f852f4b8.exe",
-        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2027-01-01-f852f4b8.zip"
+        "win64": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2027-01-02-ff74dd08.exe",
+        "win64zip": "https://github.com/surge-synthesizer/SpectrumWorx/releases/download/Nightly/spectrumworx-Windows-3.0.1-nightly-2027-01-02-ff74dd08.zip"
     },
     "version": "main"
 }
