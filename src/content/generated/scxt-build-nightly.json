@@ -1,10 +1,16 @@
 {
-    "build_time": "2027-01-01T16:42:58.95377894",
+    "build_time": "2027-01-02T15:40:56.784456764",
     "data": {},
-    "latest_commit": "923543b",
+    "latest_commit": "7ebe8d5",
     "name": "shortcircuit-xt",
     "project_repo": "https://github.com/surge-synthesizer/shortcircuit-xt",
     "recent_commits": [
+        {
+            "author": "Paul Walker",
+            "commit": "7ebe8d5",
+            "date": "2027-01-02T09:41:47-05:00",
+            "message": "Custom envelope triggers for piano, mono and legato modes"
+        },
         {
             "author": "Paul Walker",
             "commit": "923543b",
@@ -28,20 +34,14 @@
             "commit": "70d7307",
             "date": "2026-12-26T11:04:08-05:00",
             "message": "Sample loaders refuse lengths they can't hold"
-        },
-        {
-            "author": "Paul",
-            "commit": "508b8eb",
-            "date": "2026-12-26T07:40:13-05:00",
-            "message": "Fix a crash restoring sessions which use a .multisample (#2918)"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2027-01-01-923543b.zip",
-        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2027-01-01-923543b.dmg",
+        "linux64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-linux-2027-01-02-7ebe8d5.zip",
+        "macos": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-macOS-2027-01-02-7ebe8d5.dmg",
         "other": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2027-01-01-923543b.exe",
-        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2027-01-01-923543b.zip"
+        "win64": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2027-01-02-7ebe8d5.exe",
+        "win64zip": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/download/Nightly/shortcircuit-xt-win64-2027-01-02-7ebe8d5.zip"
     },
     "version": "main"
 }
