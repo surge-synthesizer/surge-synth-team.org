@@ -1,133 +1,90 @@
 ---
-title: 'The SST Libraries'
-repo: 'surge-synthesizer/surge-synthesizer/tuning-library'
-url: 'https://github.com/surge-synthesizer/tuning-library'
+title: "The SST Libraries"
 ---
 
-import { Image } from "astro:assets";
-import twsMainUi from "./screenshots/TWS-MainUI.png";
+# Tuning Library
 
-## Tuning Library
+The [Tuning Library](https://github.com/surge-synthesizer/tuning-library) is the SCL/KBM microtuning engine from Surge XT, available as a standalone, header-only C++20 library.
 
-We've added microtuning support to several instruments. Our core SCL/KBM calculation engine is available as a standalone C++ header.
+Supporting alternate tunings is tricky. You have to parse and interpret SCL and KBM files, test in a bunch of ranges, and think about edge cases. When we first did it in Surge, we got it wrong more often than we got it right, so we turned what we learned into a library anyone can use.
 
-Supporting alternate tunings is tricky. You have to parse and interpret SCL and KBM files, you need to test in a bunch of ranges, you need to think
-about edge cases. When we turned to do it in Surge, we got it wrong more often than we got it right. And, since we are committed to
-open source, we thought about sharing that experience.
-
-So we took our core tuning implementation from Surge and converted it into a standalone MIT licensed C++-14 header-only library.
-We used this to build the [Tuning Workbench Synth](#tuning-workbench-synth).
-Soon we will also backport it into Surge!
-
-But you can use it today!
-
-So if you are a developer writing a virtual instrument, and you want to add support for SCL/KBM tuning, simply add our code to
-your source tree and use our data structures. We provide functions that given an SCL and KBM file or data source will give you
-an object which tells you the frequency of the entire keyboard in a mapping-aware fashion.
-
-The details are at [our GitHub repository for the project](https://github.com/surge-synthesizer/tuning-library) but the short version is:
+If you are writing a virtual instrument and want to support SCL/KBM tuning, give the library an SCL and KBM file or data source and it will give you an object which tells you the frequency of every key on the keyboard, mapping included.
 
 1. Add our code as a submodule and adjust your include paths
 2. `#include "Tunings.h"`
 3. Write code in your synth to handle getting SCL and KBM files
-4. Use the API as [documented in our header](https://github.com/surge-synthesizer/tuning-library/blob/master/include/Tunings.h)
-   and as [exercised in our tests](https://github.com/surge-synthesizer/tuning-library/blob/master/tests/alltests.cpp) to find
-   the frequency for your note. Adjust your oscillators accordingly and go.
+4. Use the API as [documented in our header](https://github.com/surge-synthesizer/tuning-library/blob/main/include/Tunings.h) and as [exercised in our tests](https://github.com/surge-synthesizer/tuning-library/blob/main/tests/alltests.cpp) to find the frequency for your note. Adjust your oscillators accordingly and go.
 
-## Tuning Workbench Synth
+The library is MIT licensed, so you can use it in commercial and closed source projects, and you don't have to contribute your changes back. If you do use it in your synth, we'd love to hear about it!
 
-The [Tuning Workbench Synth](https://github.com/surge-synthesizer/tuning-workbench-synth) provides a complete working example of doing this in a JUCE plugin.
+There are also [Python bindings](https://github.com/surge-synthesizer/tuning-library-python), which you can install with `pip install tuning-library`.
 
-Tuning Workbench Synth is a synthesizer which lets you experiment with virtual tunings in realtime, allowing you to edit
-mappings and tunings and hear a synthesizer change as you adjust individual notes. It also serves as an example of using
-our tuning library to add tuning to a virtual instruments.
+# Other core team libraries
 
-The synth is entirely free and open source software, released under the GPL3. We welcome pull requests and API enhancements and discussions about what to do next. Our plans
-for new features are in the [issue list](https://github.com/surge-synthesizer/tuning-library/issues) and we welcome any and
-all participants!
+These are the building blocks we share between our own plugins. They are open source and you are welcome to use them, but they change as our products need them to. Check the license in each repository before you do: some are MIT and some are GPL3.
 
-Finally, we licensed the project under an MIT license to allow a broader group of users to add alternative tunings to their code.
-You can include this library in commercial projects and closed source; you can make changes and not contribute them back;
-you can do all the things the MIT license allows. We made this choice since we want to see microtunable virtual instruments flourish!
-But while there is no obligation to do so, if you would like to let us know when you integrate the library with your synth
-that would be super polite, and if you want to add the project to the list of open source libraries you consume, you
-can do so using the URL for this page.
+### [sst-basic-blocks](https://github.com/surge-synthesizer/sst-basic-blocks)
 
-Enjoy!
+The bottom of our stack: parameter metadata, envelopes and LFOs, a modulation matrix, lookup tables, SIMD helpers and base level DSP.
 
-### Get TWS
+License: GPL3, with a few individual headers also available under MIT
 
-The Tuning Workbench Synth is currently in a late alpha / early beta release. We release each commit to our repo
-as a nightly.
+### [sst-filters](https://github.com/surge-synthesizer/sst-filters)
 
-You can download the [current nightly from our github](https://github.com/surge-synthesizer/tuning-workbench-synth/releases/tag/Nightly).
+The filters from Surge XT and more, including ladder, comb, K35, diode ladder, OB-Xd and Cytomic SVF models. Header-only.
 
-We distribute a standalone for Linux, a VST3 and Standalone for Windows, and a VST3, AU and Standalone for macOS.
-If you are a VST2 licensee and would like to build a VST2, you may do so using the instructions on our github.
+License: GPL3
 
-### Using TWS
+### [sst-waveshapers](https://github.com/surge-synthesizer/sst-waveshapers)
 
-When you launch the tuning workbench synth, you will see the UI below. The main UI is divided into two sections,
-the generator section (at the top) and tuning section (at the bottom).
+The waveshapers from Surge XT: saturators, rectifiers, wavefolders, fuzzes, and harmonic and trigonometric shapers. Header-only.
 
-<Image src={twsMainUi} alt="The TWS Main Screen" quality="100" format="png" />
+License: GPL3
 
-### The Generator Section
+### [sst-effects](https://github.com/surge-synthesizer/sst-effects)
 
-The generator section controls the sound source. Reading from left to right, it contains the following
+Reverbs, delays, chorus, flanger, phaser, rotary speaker and other effects, along with the per-voice effects used in Shortcircuit XT. Header-only templates.
 
-- Oscillators
-    - The VCO provides a set of analog-style oscillators in sine, square, saw, and triangle waves
-      with a level for each of the waveforms and up to 10 unison voices with a spread. The spread
-      is expressed in percentages of a single note, and is tuning aware.
-    - The Sub-oscillator adds a square wave dropped 1-3 octaves (frequency halvings)
-    - The Pluck oscillator provides a simple karplus-strong style attack generator
-    - Each can be turned on or off using the power button in the upper right corner of the group boundary
-- Modulators
-    - The filter envelope is an ADSR envelope which modulates the filter cutoff frequency to depth mod
-    - The amplitude envelope is an ADSR envelope applied to the VCO and Sub oscillators but not the Pluck oscillator
-    - The LFO is a per-voice low frequency oscillator with a rate, delay before onset, and attack ramp up time.
-        - The vertical sliders assign the LFO modulation to the pitch of the playing note, the level of each oscillator,
-          and the cutoff of the filter, respectively
-        - The 'wheel' power button determines whether to use the MIDI mod wheel as an amplitude modulator for the
-          LFO. If it is on, the LFO is scaled by the mod wheel; if it is off the LFO is unscaled, equivalent to the
-          mod wheel being permanently opeion
-    - The pitch bend control determines how many notes up and down the pitch bend moves. The pitch bend is expressed
-      in notes and is tuning aware.
-- The output section
-    - The filter is a filter-per-voice which can be a simple low-pass, high-pass or band-pass filter
-    - The delay is a global effect with standard delay controls
-    - The master stage sets a global output level and a saturation level. We send the entire synth through
-      a soft clipper at the output stage, so saturation drives us into the soft clip for a warming effect
-      at lower levels and a distortion effect at higher levels.
-- The top buttons
-    - Presets opens a menu which lets you choose a few factory presets we put together, and save your presets as a separate file if you wish
-    - Help opens this page
-    - About gives you a screen with version numbers and links to source and so on.
+License: GPL3
 
-### The tuning section
+### [sst-voicemanager](https://github.com/surge-synthesizer/sst-voicemanager)
 
-The tuning section shows the current result of the scale and keyboard mapping, and allows you to edit those mappings.
+Voice management for synths, driven by MIDI and CLAP events. It handles polyphony, voice stealing, mono and legato modes, and MPE, while your synth keeps ownership of its voices. Header-only.
 
-The table shows the standard midi keyboard with frequencies and log frequencies. The SCL and KBM files allow you to see
-and edit an SCL or KBM file. When you edit a file, the apply button will become active; press it to apply the tuning change.
+License: MIT
 
-You can import an SCL or KBM file by drag&dropping a file onto any part of the UI or by using the "Load" button in the tabs.
+### [sst-jucegui](https://github.com/surge-synthesizer/sst-jucegui)
 
-### The Advanced Editor
+JUCE components for plugin interfaces: knobs, sliders, panels, menus, meters and more, with stylesheets and accessibility support.
 
-Documentation forthcoming. But you can drag the knobs and graph to retune. Try it!
+License: MIT
 
-### Add a feature, Report a Bug
+### [sst-plugininfra](https://github.com/surge-synthesizer/sst-plugininfra)
 
-The tuning workbench synth is GPL3 open source software. We welcome contributors who want to build it, expand it, modify it,
-and otherwise help us make it cool. Probably the best thing if you want to do this is join our slack or drop an issue on our github.
+The parts of a plugin that aren't sound or interface: finding the right folders on each platform, user preferences, key bindings, patch support and version information.
 
-And if you find a bug, please do let us know!
+License: MIT, except for the bundled TinyXML and natural sort code, which is zlib
 
-#### Reviews
+### [sst-clap-helpers](https://github.com/surge-synthesizer/sst-clap-helpers)
 
-- [Freebie(s) of the Month](https://soundbytesmag.net/freebies-of-the-month-surge-and-others/)
-  , SoundBytes net music magazine
-- [Synth Time (ft. Vito Sicurella)](https://www.patreon.com/posts/034b-bonus-synth-35474052)
-  , Now&Xen podcast
+Helpers for writing a CLAP-first plugin with a JUCE interface, built with CMake.
+
+License: MIT
+
+### [sst-cpputils](https://github.com/surge-synthesizer/sst-cpputils)
+
+General C++ utilities we use across our products, such as ring buffers, an LRU cache, iterators and scope guards.
+
+License: MIT
+
+### [sst-rackhelpers](https://github.com/surge-synthesizer/sst-rackhelpers)
+
+Header-only helpers for VCV Rack modules, including menus which connect neighboring modules and MixMaster.
+
+License: MIT
+
+### [sst-cmake](https://github.com/surge-synthesizer/sst-cmake)
+
+The CMake we share between plugins, which currently builds Windows installers with Inno Setup.
+
+License: MIT
