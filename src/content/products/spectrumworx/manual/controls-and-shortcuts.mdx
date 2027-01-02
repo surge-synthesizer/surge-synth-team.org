@@ -68,6 +68,17 @@ window in this order:
 
 <kbd>Ctrl+N</kbd> opens a navigation menu, which jumps straight to any of these places.
 
+These keys take you straight to a module's or a control's settings, and back:
+
+| Key | From | To |
+| --- | --- | --- |
+| <kbd>Enter</kbd> | A module | Its **Gain** |
+| <kbd>Ctrl+L</kbd> | A control on a module, or **Gain**, **Wet** or **Frequency Range** | Its LFO |
+| <kbd>Ctrl+L</kbd> or <kbd>Escape</kbd> | An LFO | The control it belongs to |
+| <kbd>Escape</kbd> | **Gain**, **Wet** or **Frequency Range** | The module |
+
+And these change the control you are on:
+
 | Key | Knob or slider | Switch | Combo box |
 | --- | --- | --- | --- |
 | <kbd>Up</kbd> / <kbd>Down</kbd> | Step up or down | On / off | Next / previous value |
@@ -90,7 +101,47 @@ Modules cannot yet be moved from the keyboard.
 
 ## Screen readers
 
-SpectrumWorx works with screen readers. Each control reads out its name, such as
-"Module 2 - Gain", and its current value. Each module reads out as a group, with its name and a
-description of the effect. A value only reads out when you change it yourself, never when an LFO,
-the host or a preset changes it, so a modulated control does not talk over everything else.
+Everything in SpectrumWorx can be reached and read with a screen reader, apart from the text on
+the About tab. The keys are the ones [above](#keyboard).
+
+### Before you start
+
+On the [GUI](/spectrumworx/manual/settings/#gui) tab of the settings, turn off **Hover shows LFO
+settings**. With it on, the LFO section can change to whatever the mouse happens to be resting on.
+
+### What you will hear
+
+- A control says its name, its module, then its value: "Gain Module 2" or "LFO Phase Module 2",
+  for example.
+- A module says its number, its name and what the effect does.
+- Values read out only when you change them, never when an LFO, your host or a preset does, so a
+  modulated control does not talk over everything else.
+
+### Getting around
+
+Press <kbd>Ctrl+N</kbd> for the navigation menu. It lists the preset browser, the settings, every
+module and its controls, the selected module's settings, the LFO and the sidechain source. Choose
+one to go there.
+
+<kbd>Tab</kbd> also reaches everything, but it selects each module it passes. So to change a
+module's **Gain** or **Wet**, press <kbd>Enter</kbd> on that module rather than tabbing on to
+them.
+
+### Adding and changing modules
+
+1. Go to <oscase>Add Module</oscase>, in the navigation menu or with <kbd>Tab</kbd>, and press
+   <kbd>Enter</kbd>.
+2. Choose a category, then a module.
+3. <kbd>Tab</kbd> through its controls, and use the arrow keys to change them.
+4. To replace a module, press <kbd>Shift+F10</kbd> on the module itself.
+
+### Editing an LFO
+
+1. On the control you want to modulate, press <kbd>Ctrl+L</kbd>. You land on the LFO's on/off
+   switch. Press <kbd>Enter</kbd> to turn it on.
+2. Press <kbd>Tab</kbd> to move through **Sync**, **Period**, **Range**, **Waveform** and
+   **Phase**.
+3. Press <kbd>Ctrl+L</kbd> or <kbd>Escape</kbd> to go back to the control.
+
+**Range** has two ends. <kbd>Left</kbd> selects the lowest value and <kbd>Right</kbd> the highest.
+<kbd>Up</kbd> and <kbd>Down</kbd> then move that end. **Frequency Range** works the same way.
