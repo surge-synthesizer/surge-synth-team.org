@@ -2,7 +2,7 @@
     "title": "The SST Libraries",
     "slug": "sst-libraries",
     "order": 9,
-    "summary": "Much of our code is set up as libraries to be used across all our projects. These open source libraries provide a variety of tools making it easier for us to write plugins, and are all open source under a variety of licenses.",
+    "summary": "Much of our code is in libraries used across all our projects. These open source libraries provide a variety of infrastructure, DSP, and programming tools making it easier for us to write consistent robust plugins.",
     "cover": "./images/sst-libraries.png",
     "categories": ["Synth", "Microtuning"],
     "issue_tracker": "https://github.com/surge-synthesizer/tuning-library/issues",

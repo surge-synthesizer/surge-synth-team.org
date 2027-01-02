@@ -2,6 +2,8 @@
 title: "The SST Libraries"
 ---
 
+import LibraryHeading from "~/components/LibraryHeading.astro";
+
 # Tuning Library
 
 The [Tuning Library](https://github.com/surge-synthesizer/tuning-library) is the SCL/KBM microtuning engine from Surge XT, available as a standalone, header-only C++20 library.
@@ -23,68 +25,46 @@ There are also [Python bindings](https://github.com/surge-synthesizer/tuning-lib
 
 These are the building blocks we share between our own plugins. They are open source and you are welcome to use them, but they change as our products need them to. Check the license in each repository before you do: some are MIT and some are GPL3.
 
-### [sst-basic-blocks](https://github.com/surge-synthesizer/sst-basic-blocks)
+<LibraryHeading name="sst-basic-blocks" license="GPL3" />
 
-The bottom of our stack: parameter metadata, envelopes and LFOs, a modulation matrix, lookup tables, SIMD helpers and base level DSP.
+The bottom of our stack: parameter metadata, envelopes and LFOs, a modulation matrix, lookup tables, SIMD helpers and base level DSP. A few individual headers are also available under MIT.
 
-License: GPL3, with a few individual headers also available under MIT
-
-### [sst-filters](https://github.com/surge-synthesizer/sst-filters)
+<LibraryHeading name="sst-filters" license="GPL3" />
 
 The filters from Surge XT and more, including ladder, comb, K35, diode ladder, OB-Xd and Cytomic SVF models. Header-only.
 
-License: GPL3
-
-### [sst-waveshapers](https://github.com/surge-synthesizer/sst-waveshapers)
+<LibraryHeading name="sst-waveshapers" license="GPL3" />
 
 The waveshapers from Surge XT: saturators, rectifiers, wavefolders, fuzzes, and harmonic and trigonometric shapers. Header-only.
 
-License: GPL3
-
-### [sst-effects](https://github.com/surge-synthesizer/sst-effects)
+<LibraryHeading name="sst-effects" license="GPL3" />
 
 Reverbs, delays, chorus, flanger, phaser, rotary speaker and other effects, along with the per-voice effects used in Shortcircuit XT. Header-only templates.
 
-License: GPL3
-
-### [sst-voicemanager](https://github.com/surge-synthesizer/sst-voicemanager)
+<LibraryHeading name="sst-voicemanager" license="MIT" />
 
 Voice management for synths, driven by MIDI and CLAP events. It handles polyphony, voice stealing, mono and legato modes, and MPE, while your synth keeps ownership of its voices. Header-only.
 
-License: MIT
-
-### [sst-jucegui](https://github.com/surge-synthesizer/sst-jucegui)
+<LibraryHeading name="sst-jucegui" license="MIT" />
 
 JUCE components for plugin interfaces: knobs, sliders, panels, menus, meters and more, with stylesheets and accessibility support.
 
-License: MIT
+<LibraryHeading name="sst-plugininfra" license="MIT" />
 
-### [sst-plugininfra](https://github.com/surge-synthesizer/sst-plugininfra)
+The parts of a plugin that aren't sound or interface: finding the right folders on each platform, user preferences, key bindings, patch support and version information. The bundled TinyXML and natural sort code is zlib licensed.
 
-The parts of a plugin that aren't sound or interface: finding the right folders on each platform, user preferences, key bindings, patch support and version information.
-
-License: MIT, except for the bundled TinyXML and natural sort code, which is zlib
-
-### [sst-clap-helpers](https://github.com/surge-synthesizer/sst-clap-helpers)
+<LibraryHeading name="sst-clap-helpers" license="MIT" />
 
 Helpers for writing a CLAP-first plugin with a JUCE interface, built with CMake.
 
-License: MIT
-
-### [sst-cpputils](https://github.com/surge-synthesizer/sst-cpputils)
+<LibraryHeading name="sst-cpputils" license="MIT" />
 
 General C++ utilities we use across our products, such as ring buffers, an LRU cache, iterators and scope guards.
 
-License: MIT
-
-### [sst-rackhelpers](https://github.com/surge-synthesizer/sst-rackhelpers)
+<LibraryHeading name="sst-rackhelpers" license="MIT" />
 
 Header-only helpers for VCV Rack modules, including menus which connect neighboring modules and MixMaster.
 
-License: MIT
-
-### [sst-cmake](https://github.com/surge-synthesizer/sst-cmake)
+<LibraryHeading name="sst-cmake" license="MIT" />
 
 The CMake we share between plugins, which currently builds Windows installers with Inno Setup.
-
-License: MIT
