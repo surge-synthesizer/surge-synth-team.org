@@ -1,47 +1,47 @@
 {
-    "build_time": "2027-01-01T22:07:56.141276122",
+    "build_time": "2027-01-02T01:36:54.170814157",
     "data": {},
-    "latest_commit": "b2ff10c3",
+    "latest_commit": "9947487c",
     "name": "monique",
     "project_repo": "https://github.com/surge-synthesizer/monique-monosynth",
     "recent_commits": [
         {
             "author": "Paul Walker",
+            "commit": "9947487c",
+            "date": "2027-01-01T19:45:50-05:00",
+            "message": "Keep the arp and LFOs on the host's beat"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "7eae7ff2",
+            "date": "2027-01-01T19:45:50-05:00",
+            "message": "Start arp steps on their own sample"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "e3afbecc",
+            "date": "2027-01-01T19:45:50-05:00",
+            "message": "Start and end notes on their own sample"
+        },
+        {
+            "author": "Paul Walker",
+            "commit": "3a425076",
+            "date": "2027-01-01T19:45:49-05:00",
+            "message": "Play arp steps at the played velocity, and the first from step one"
+        },
+        {
+            "author": "Paul Walker",
             "commit": "b2ff10c3",
             "date": "2027-01-01T16:35:08-05:00",
             "message": "Run the tests under AddressSanitizer in CI"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "48a9e550",
-            "date": "2027-01-01T16:35:08-05:00",
-            "message": "Test random clicks in the editor while audio plays"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "4a367818",
-            "date": "2027-01-01T16:35:07-05:00",
-            "message": "Free what the plugin and editor leaked"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "318abd8c",
-            "date": "2027-01-01T16:35:07-05:00",
-            "message": "Keep values finite when the glide time changes during a glide"
-        },
-        {
-            "author": "Paul Walker",
-            "commit": "f288e42a",
-            "date": "2027-01-01T16:35:07-05:00",
-            "message": "Draw the envelope and LFO curves from the slider values"
         }
     ],
     "releases": {
-        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2027-01-01-b2ff10c3.deb",
-        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2027-01-01-b2ff10c3.dmg",
+        "linux64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Linux-2027-01-02-9947487c.deb",
+        "macos": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-macOS-2027-01-02-9947487c.dmg",
         "other": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
-        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-b2ff10c3.exe",
-        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-01-b2ff10c3.zip"
+        "win64": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-02-9947487c.exe",
+        "win64zip": "https://github.com/surge-synthesizer/monique-monosynth/releases/download/Nightly/moniquemonosynth-Windows-2027-01-02-9947487c.zip"
     },
     "version": "main"
 }
